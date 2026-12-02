@@ -1,0 +1,258 @@
+Large first-landing fibers with logarithmically long finite first descents
+
+1. Result
+
+Use the shortcut T(n)=n/2 for even n and T(n)=(3n+1)/2 for odd n.
+A unit is a positive integer prime to 3. Write sigma(n) for the
+first positive time at which the orbit falls strictly below n, and
+L_m(n) for its first value at or below m. Two vertices are incomparable
+when neither occurs on the other's forward orbit.
+
+Use any exponent alpha and constant K>0 for which every nonperiodic
+unit m and every Z>=m have at least K(Z/m)^alpha first inverse
+crossings of Z in (Z,2Z]. Their paths through m stay <=Z after the
+initial state. Such a uniform estimate was proved in the checkpoint's
+inverse-cut note, with a checked alpha=0.88124804. An optional strict
+witness supplies at least half as many crossings reaching m within
+C log(2Z) steps, with C independent of the root.
+
+Let theta=log_2(3), h(q)=-q log_2(q)-(1-q)log_2(1-q) and p0=1/theta.
+For 0<tau<1, p0<=p<=1 and 0<q<1 define
+  A=tau h(p)+(1-tau)h(q),        B=theta(tau p+(1-tau)q).
+Take h(1)=0. Assume A>B. Fix also 0<gamma<1 and Y=X^gamma. For every
+sufficiently large real X, there are at least Y^(A-o(1)) distinct
+odd unit targets m with the following properties.
+
+  (a) Y^(A-o(1)) <= m <= Y. Each m has a finite first descent, with
+      sigma(m) >= (theta p tau-o(1)) log_2 Y.
+      Its orbit actually enters [1,Y^(B+o(1))], strictly below m.
+  (b) Each m is the first landing L_m(n)=m for at least
+      K (X/(2Y))^alpha unit starts X/2<n<=X. All the starts for all
+      targets can be taken as one antichain. With the strict witness
+      at least half the asserted count reaches its target within O(log X).
+  (c) All the chosen starts visit a value strictly smaller than their
+      respective landing target later on the same physical orbit.
+
+Each exponent error is uniform over the asserted families for fixed
+parameters. The result certifies finite first descent without deciding
+the later evolution of the small values visited. In particular no
+assumption about divergence, cycles or convergence to 1 is used.
+
+For p=p0 and q=1/4, the entropy condition reduces to
+  tau < tau0=(2-theta)/(2-theta+1-h(1/theta))=0.8923964466...
+and the coefficient in (a) is tau. Thus a target can pass any test
+that ignores future descents until C log_2(m) for fixed C<tau0,
+while carrying a large first-landing fiber. For example take tau=.88,
+gamma=.03. Then A=.9333142388..., B=.9275488750..., so the targets
+are >=X^(.0279994-o(1)) in number and lower size, each with
+>=K 2^(-alpha) X^(.8548105988) starts at the checked exponent.
+All targets have sigma(m)>=(.0264-o(1)) log_2 X and eventually
+fall below X^(.0278265+o(1)). A large first-landing fiber together
+with this logarithmic future window therefore does not certify an
+actual forward-orbit minimum. More generally the construction works for
+any Y=Y(X) tending to infinity with Y<=X/2, with the same scale-Y
+counts and the exact cut factor (X/(2Y))^alpha. At Y=X^o(1) the
+forced future is measured in log Y, which is then o(log X).
+
+2. A finite graph pruning lemma
+
+Let a deterministic map act on a countable set and let D be a finite
+set of states. Consider a finite set C of seeds outside D, each visiting
+D within t steps. At most t|D| seeds are on the forward orbit of ANY
+state of D. Indeed, take an orbit from D to such a seed. From its last
+visit to D before the seed, continue until the next visit to D, which
+exists because of the seed's hypothesis. For each possible starting
+point in D this segment to its first positive return is unique, even
+when the return is to a different member of D. All eligible seeds
+on it lie in the last t positions strictly before the endpoint.
+This proves the bound over all trajectories from D simultaneously.
+
+The remaining seeds have at least (|C|-t|D|)/t members in one common
+first-hit-time class. Distinct members of that class are incomparable
+even on the full forward orbits. Indeed, if a second seed occurs after
+the first seed reaches D, it is on the forward orbit of D and has
+already been removed. If it occurs strictly earlier than that first
+hit, its remaining time to D is strictly smaller. Each retained seed
+is nonperiodic because it hits D and cannot be reached back from D.
+This proof uses the actual map and permits arbitrary behavior after
+the first visit to D.
+
+3. Constructing the seeds
+
+Put t=floor(log_2(Y/8)), k=floor(tau t), u=ceil(pk) and
+v=floor(q(t-k)). Work at large Y, so 1<=k<t. Use first k parity bits
+with exactly u odds for which every prefix of length i and a_i odds
+satisfies 3^a_i/2^i>=1. There are at least binom(k,u)/k such words.
+Given any of the binom(k,u) arrangements, rotate after a minimum of
+its partial sums of the log-increments log(3)*bit-log(2), including
+the empty sum and excluding the endpoint. The total is nonnegative
+because u>=k/theta. Each prefix of the rotated word has nonnegative
+sum and at most k original words can give any one rotation.
+
+Follow this block by any t-k bits with v odds. The t-bit parity map on
+residues modulo 2^t is bijective: the two lifts of any j-bit residue
+produce identical first j parities and jth iterates differing by odd
+3^(number of odd bits), hence opposite next bits. Each residue has at
+least four consecutive progression representatives in (Y/2,Y] since
+2^t<=Y/8. At least two of them are units as the progression step is
+prime to 3. Use all unit representatives as seeds c. By Stirling's
+formula (or the exact counts when p=1) their number is at least
+Y^(A-o(1)). No statistical model for actual long trajectories is
+being used.
+
+For any prefix of j steps with a_j odd bits, the exact affine formula
+is
+  T^j(c)=(3^a_j/2^j)(c+sum_{i<j,bit_i=1} 2^i/3^(a_i+1)),
+where a_i counts odds strictly before index i. The sum lies in
+[0,(2^j-1)/3]. The chosen first block therefore stays >=c. At its
+end T^k(c)>=c*3^u/2^k. At time t every seed is at most the integer
+
+   D = ceil((Y+(2^t-1)/3) * 3^(u+v)/2^t) = Y^(B+o(1)).
+
+As A<=1 and A>B, we have D<Y/2 for all sufficiently large Y.
+A new descent below any b<=c after the first block takes strictly
+more than log_2(3^u/2^k) steps from its end, since T(x)>=x/2.
+First descent from c itself is thus later than theta*u steps.
+In particular all seeds hit [1,D] within t; until their first drop
+below c they need not have a monotone orbit.
+
+4. Transferring the finite future to a large landing fiber
+
+Apply Section 2 to the finite positive-integer set [1,D]. Since
+tD=Y^(B+o(1)), this leaves an antichain of at least Y^(A-o(1))
+nonperiodic unit seeds c. Each c lies outside every forward orbit
+starting in [1,D]. Let b(c) be its least unit ancestor, allowing c
+itself. No such ancestor can be <=D, hence D<b(c)<=c<=Y. It is an
+odd unit: if it were even, its halving would still be a unit ancestor
+unless b(c)=c. In that exceptional case c itself is odd because its
+first parity block stays above its start. All ancestor paths through c
+consist of units since a unit remains a unit under the forward map.
+The incomparable seeds have disjoint full ancestor sets, so the b(c)
+are distinct and incomparable. A periodic b(c) could only reach
+periodic vertices and cannot reach c.
+
+There are N>=Y^(A-o(1)) such labels. Discard those <=N/2, at most
+floor(N/2) in number. The retained ones satisfy the claimed lower
+size and count. The path from b(c) through c stays >=b(c) because
+each visited vertex is a unit ancestor of c. Its subsequent first
+k steps stay >=c, reaching >=c 3^u/2^k. A drop below b(c) can
+occur only later than k+log_2(3^u/2^k)=theta*u steps after the
+visit to c, and must eventually occur because c has an actual
+iterate <=D<b(c). This proves (a) and (c), including when b(c)=c.
+
+Apply the inverse cut at b(c) and Z=X/2 for large X. Every unit
+ancestor on a selected route through b(c) is again an ancestor of c,
+so its minimum through b(c) equals b(c); thus the first landing at or below b(c) is b(c).
+Different seeds have disjoint ancestor sets and within each cut the
+leaves form an antichain. The optional short cut clock concerns the
+time to b(c). The theorem supplies no common upper bound on the time
+from that globally least ancestor through c. The next lemma gives a
+finite-clock version by changing the target selection.
+
+5. Best delay in this two-block counting argument
+
+For fixed p, the condition A>B says
+ tau(theta p-h(p)) < (1-tau)(h(q)-theta q).
+The maximum on the right per step is log_2(1+2^(-theta))=2-theta,
+attained at q=1/4, by differentiation (or binary relative entropy).
+As p>=p0, theta p-h(p)>0. Write b0=2-theta. The supremum of the
+certified delay coefficient theta p tau for each p is
+  b0 theta p/(b0+theta p-h(p)).
+The derivative on (p0,1) has the sign of b0+log_2(1-p), which is
+negative there since p0>1/4. By continuity at 1 this proves the
+supremum over the entire two-constant-frequency ansatz is tau0,
+approached at p=p0. This is an optimization of this counting
+argument only. For the special choice p=1 the result already gives
+the smaller coefficient theta(1-theta/2)=.32890... from a first
+block consisting solely of odd steps.
+
+6. Bounded-clock variant of the target selection
+
+Fix a strict inverse witness supplying the short cut noted in Section 1.
+Retain the antichain C from Section 4 before taking least ancestors and
+write N=|C|. Let L be a positive integer bounding the cutoff guarantee
+C log(2X) for any of its prospective roots of size <=Y. For c in C put
+ b_j(c)=min{v a unit: T^i(v)=c for some 0<=i<=jL}.
+Then D<b_j(c)<=c. Its value decreases strictly from one index to the
+next whenever it changes. Across all c the total number of changes is
+at most floor(Y), since every new low value is a distinct integer
+<=Y in that seed's ancestor set, and different basins are disjoint.
+With J=ceil(2Y/N)+1, at least N/2 seeds admit an equality
+b_j(c)=b_(j+1)(c) for some 0<=j<J: even J changes per failing seed
+would otherwise exceed floor(Y). Choose one such j separately per
+seed and denote the repeated value by m.
+
+If m=c then m is odd. Otherwise either m first hits c at depth <=jL-1
+or at depth jL. In either case halving an even m would produce a
+strictly smaller unit ancestor of c at a shorter depth, contradicting
+minimality. Hence all m are odd. They are distinct and >D. One may
+further discard those of size at most N/4 while keeping at least N/4.
+The route from each retained m to c takes <=jL steps, stays >=m
+and then follows the same k-step rise and the visit to [1,D] by t.
+Thus the earlier lower bound on sigma(m) still holds and now
+
+    sigma(m) <= jL+t <= (ceil(2Y/N)+1)L+t
+              <= Y^(1-A+o(1)) O(log X) + O(log Y).
+
+For any short-cut ancestor n reaching m in <=L steps, its full route
+through c takes at most (j+1)L steps. All states through m are unit
+ancestors of c within that horizon and hence >=b_(j+1)(c)=m. It
+follows that L_m(n)=m and the antichain and count in (b) hold with
+the short-cut factor 1/2. The resulting targets all have a common
+polynomial upper deadline for the visit to [1,D] from the shell
+starts, namely (J+1)L+t. The global least ancestors need not
+equal these bounded-depth labels.
+
+There is a sharper common-clock bound. Increase L if necessary so that
+L>=ceil(log_2 Y); it still has size O(log X). For any strict decrease
+at an index j>=1, the new label w=b_(j+1)(c) first hits c after time
+jL and by time (j+1)L. Its trajectory up to c stays >=w by its
+definition at the larger depth. Thus sigma(w)>jL>=L. The number of
+eligible new labels over ALL basins and all j>=1 is at most
+
+        #{w<=Y: sigma(w)>L} <= Y^(h(p0)+o(1)).                 (7)
+
+For completeness consider a dyadic shell Z/2<w<=Z with Z<=2Y,
+and let s=floor(log_2(Z/8)), omitting the bounded small shells.
+Then s<=L. If sigma(w)>L and the first s bits have a odd letters,
+the affine formula and T^s(w)>=w show 3^a/2^s >=
+w/(w+(2^s-1)/3)>12/13. Thus a>=s/theta-O(1). Counting words by
+the parity bijection and using the O(1) representatives per cylinder
+on this shell gives Z^(h(p0)+o(1)) by the upper binomial tail,
+since p0>1/2. Summing over dyadic scales proves (7). The zero-index
+change can use at most N more labels. Consequently choosing J two
+larger than twice the bound in (7) divided by N guarantees a usable
+plateau for at least N/2 seeds. After discarding small labels as
+before, all chosen physical shell starts reach [1,D] within
+
+         O(log X) [1+Y^(h(p0)-A+o(1))] + O(log Y).             (8)
+
+For the numerical example h(p0)-A=.01664128..., compared with
+1-A=.06668576... in the first elementary clock estimate. These are
+upper bounds for the selected finite first-descent fibers, and
+(8) concerns no hypothetical divergent orbit. A choice e.g. p=3/4,
+q=1/4, tau=1/2 yields an initial peak at least
+Y^(1+(3 theta/4-1)/2-o(1)) for every retained target's future,
+followed by its guaranteed visit below Y^(theta/2+o(1)).
+
+Verification and relation to earlier work
+
+check_logarithmic_minima.py exhaustively follows all unit shell starts
+in six finite examples from Y=2^11 through 2^17, including every
+low-to-next-low return segment, first-hit antichain checks, selected
+bounded-depth labels and their unit ancestors through depth five.
+Its three additional calculations use binomial coefficients and
+integer powers directly at log_2(Y)=16384,32768,65536. In each,
+the lower bound on the number of seeds already exceeds tD and gives
+a nonempty certified antichain. These finite checks exercise the
+pruning and the endpoint inequalities; the asymptotics use the proof.
+
+The checkpoint's terminating_landing_atoms.txt gives large first-landing
+fibers in the basin of 1 with a guaranteed log log X finite descent
+window. Here the low endpoints need only be below the chosen label.
+The longer delay follows by using a finite, clocked population of
+seeds together with the low-return removal lemma. The parity bijection,
+prefix rotation and elementary binomial bounds are classical. The
+inverse-cut population input is as stated in Section 1. No priority
+claim for those ingredients or for a first-descent estimate alone
+is needed.

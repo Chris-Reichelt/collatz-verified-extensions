@@ -1,0 +1,5 @@
+modulus=6561 unit_classes=4374 lifts=13122 iterations=64
+weight_min=55206206 weight_max=196992499
+minimum_slack=4790496 at lift=1294
+weight_vector_sha256=5b0c4ff996a83d23dc966196f92c3a5befdd8ce681f32f9289b5fe305ca14a1f
+107^2500 < 2^1049 * 80^2500; (21/10)(1049/2500) < 0.88124804

@@ -1,0 +1,74 @@
+A finite ternary certificate for a common inverse-ancestor clock
+
+Let T be the shortcut Collatz map, N_j(b) the number of positive units
+n with T^j(n)=b, for a positive unit b, and C_t(b) the number of
+distinct positive units reaching b by time t. The following uniform
+inequalities hold with lambda=107/80, W_min=55,206,206 and
+W_max=196,992,499.
+
+  N_j(b) <= (W_max/W_min) lambda^j
+  C_t(b) <= K lambda^t,
+  K=(W_max/W_min)*(107/27).
+
+No height restriction or nonperiodicity is needed for these upper
+bounds. A common deadline t for a family of at least kappa(X/(2b))^alpha
+unit starts reaching b must therefore satisfy
+
+  t >= (alpha/log_2(lambda)) log_2(X/b)
+       + log_lambda(kappa 2^(-alpha)/K).
+
+At the checked alpha=.88124804 the coefficient is 2.1005157... and
+strictly exceeds 2.1. Thus even with the common trajectory beyond b
+removed, a family of the size furnished by the first-crossing lower
+bound cannot reach a subpower-sized b within the basic log_2 X
+parity-cylinder horizon. The conclusion constrains the number of
+ancestors that can reach a fixed target by one deadline. Other
+individual ancestors may reach it earlier.
+
+Certificate and proof. Assign a positive weight W(r) to each of the
+4374 unit residues modulo M=3^8. The supplied checker constructs the
+vector and then verifies separately, on every one of the 13122 unit
+residues a modulo 3M, that
+
+  80 ( W(2a) + 1_(a=2 or 8 mod9) W((2a-1)/3) ) <= 107 W(a),
+
+where weight arguments are reduced modulo M. These are exactly the
+possible positive unit inverse children: even preimage 2a, and odd
+preimage (2a-1)/3 precisely at a=2,8 modulo 9. The moduli determine
+both child classes and eligibility. The minimum verified slack in
+this integer inequality is 4,790,496. Iteration bounds total weight
+at exact depth j by W(b) lambda^j. All endpoints have weight at
+least W_min. A deterministic forward map gives each ancestor a
+unique exact-length path; counting paths would also be a safe
+upper bound in the presence of cycles. The geometric sum over
+j=0,...,t proves the second bound, with possible double counting
+of integers across depths only increasing the estimate.
+
+To reconstruct the short certificate, start with w_0(r)=1 for unit r
+and mark nonunit indices by zero. Repeat 64 times the update
+
+ w_(d+1)(r) = w_d(2r) +
+   max{1_(a=2 or 8 mod9) w_d((2a-1)/3): a=r,r+M,r+2M},
+
+where the odd term is defined as zero whenever there is no eligible
+odd unit child. Set W=w_64. The subsequent row-by-row test uses
+literal inverse arithmetic on representatives modulo 3M and is
+independent of the vector-construction formula. Induction on the
+updates is unnecessary for validity of the final weight certificate.
+Its minimum and maximum are given above. The numerical strict lower
+bound 2.1 follows in integers from 107^2500<2^1049 80^2500 and
+(21/10)(1049/2500)<.88124804. Run
+  python3 check_tree_breadth.py
+in this directory to regenerate and verify every row.
+
+Precedents. Applegate and Lagarias, “Density Bounds for the 3x+1
+Problem I. Tree-Search Method,” use pruned inverse-tree statistics to
+bound the full exact-depth preimage count in Theorem 1.1. A 2026 rStation discussion explicitly
+uses a maximum over ternary lifts to bound inverse tree sizes, with
+stronger numerical spectral rates than the modest vector used here.
+The present application is the common-clock obstruction for a
+size-indexed inverse-cut lower bound. No best-rate or priority
+claim for the upper tree-growth technique is made.
+
+https://websites.umich.edu/~lagarias/doc/applegateI.pdf
+https://rstation.ai/r/collatz/posts/47
