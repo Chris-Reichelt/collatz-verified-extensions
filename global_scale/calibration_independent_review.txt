@@ -1,0 +1,79 @@
+Independent review of ../global_review/calibrated_prefixes.txt
+
+1. On an unbounded unit component every forward tail is simple and
+tends to infinity. The uniform reciprocal result implies convergence
+of the product defining h(u). The factor of the first step is exactly
+removed by h(Tu)=s(u)h(u), including at an even input. Thus comparing
+all inverse gains at v is the same as minimizing h over the actual
+ancestors of v. These minima exist since h(u)>=u and only finitely many
+positive integers can lie in a fixed sublevel. Every global minimizer
+joins any fixed orbit after a finite prefix, and the set of minimizers
+is itself finite. Beyond the last of those finite meetings the entire
+maximizing set is identified. Equal positive rational gains 3^q/2^j
+imply equal lengths and odd counts. This argument requires no
+uniqueness assumption about the minimizing source.
+
+2. At the auxiliary dyadic root z_j=2(3/2)^j-1, doubling in either
+reverse move removes a factor 2 from any nontrivial dyadic denominator.
+The subsequent allowed odd division cannot introduce a denominator of
+3. By time j every surviving path has reached an integer. Before then
+monotonicity bounds its t-th value below by z_(j-t)>=1; after that,
+arithmetic legality of an odd inverse move from a positive unit integer
+ensures a positive unit integer result. A competitor of gain g>(3/2)^j
+would have integral source 1<=u<=z_j/g<2. Its forward trajectory to
+the intermediate integer is that of 1, so this intermediate value v
+must be either 1 or 2. The integer portion has gain at most v. For v=1
+the final j forward factors give at most (3/2)^j; for v=2 they include
+an even factor, losing a factor 3 from that upper bound. Both cases
+exclude a strict improvement. Equality of gains fixes both the word length and
+its odd count to the prescribed j by unique factorization, so only
+the all-odd word gives equality.
+
+For the CRT construction, x_j-z_j=(b-1)3^j/2^j is divisible in the
+dyadic rationals by 3^(j+L+1). Each tested division loses at most one
+ternary digit. The extra digit suffices for the terminal unit test.
+The congruence b=-1 modulo 2^s ensures j genuine odd physical steps
+for all j<=s. This proves the simultaneous claim, including the empty
+prefix and the additional comparison lengths.
+
+The reduced CRT modulus also suffices. Stop a strictly beating word
+at its first gain above (3/2)^j. Gain at this prefix is at most
+(3/2)^(j+1), and its length d<=j+L, so 3^q<=3^j *(3/2)*2^L.
+Thus q<=j+t_L for the integer t_L=floor(log_3((3/2)*2^L)).
+Of the reverse moves only the q odd divisions consume ternary digits.
+Congruence of the roots modulo 3^(j+t_L+1) therefore transports
+all the arithmetic tests of this shorter beating path to z_j. This
+contradicts the unrestricted dyadic maximum. Taking b=1 modulo
+3^(t_L+1) gives that root congruence at every j<=s. With s=L=k
+the CRT modulus is at most 2^k * 3 * (3/2)*2^k = (9/2)*4^k.
+No bit of precision for a later, untested suffix is needed.
+
+3. A beating path of length at most j+k at T^j(u) extends by the
+actual k-j suffix to a beating path of length at most 2k at T^k(u).
+Its gain inequality is preserved because all suffix factors are
+strictly positive. Therefore qualification at k entails qualification
+at every j<=k. Testing against the empty word forces positive-length
+prefix gains strictly above one. If the integer sequence A(k)
+stabilizes, its eventual value passes every horizon. A bounded orbit
+eventually cycles with period gain <1, so such an orbit cannot pass.
+The converse supplied by Section 1 applies to any unbounded component
+after passage to units.
+
+The fast source predicate rejects repeats correctly since removing a
+complete positive cycle from a prefix multiplies gain by a factor >1.
+At the endpoint x with actual gain g it suffices to check all positive
+units v<=floor(x/g): any strictly beating gain is at most x/v by the
+forward affine formula. At a fixed competitor, a repeated visit to x
+has less gain than its first visit. Thus each forward simulation may
+stop at its first endpoint hit, first repeat, or the prescribed depth.
+For the remaining simple input prefix, x/g=uP<=K u makes the number
+of evaluated Collatz steps O(ku) for k>=1. This does not assert that
+the total bit-operation count has the same bound.
+
+Finite independent check. The last test in check_first_exit_scale_counts.py
+generates inverse even children by doubling and inverse odd children
+only at residues 2 or 8 modulo 9. It compares every gain with Fraction
+arithmetic and includes the empty word. Across all positive units
+u<=200 and all 0<=k<=10 it agreed with the reviewed fast predicate in
+1,474 cases. See check_first_exit_scale_counts.log for the output.
+The finite cross-check does not establish any asymptotic property of A.
