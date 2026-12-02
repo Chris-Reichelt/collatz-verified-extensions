@@ -1,0 +1,242 @@
+Collatz research checkpoint: finite calibration and counts across scales
+
+Status. These are checked partial results, not a proof or disproof of general
+positive Collatz convergence. Baseline companion revision:
+5180c60369253657ed6a04d1c70e09b42087f9c6.
+The conditional cycle exclusion through 137 local minima is unchanged.
+All preceding sources and verification records are retained.
+
+1. An exact monotone finite target
+
+Use T(n)=n/2 on even n and (3n+1)/2 on odd n. A unit is a positive
+integer coprime to 3. A route of j steps with q odd inputs has gain 3^q/2^j.
+
+For a unit u and k>=0, let x=T^k(u) and g be its actual route gain.
+Define Q(k,u) to mean that no positive unit route to x of length at most
+2k has gain larger than g. Let A(k) be the least unit satisfying Q(k,u).
+
+Every test is finite. A Chinese remainder construction proves
+A(k)<=(9/2)*4^k, so A(k) is determined by a finite search.
+
+Theorem. A(k) is nondecreasing, and
+  A(k)->infinity iff every positive Collatz orbit is bounded.
+
+Nesting follows by appending the actual suffix to any competing route
+at an earlier endpoint. A competitor at time i<=k of length at most i+k
+then has length at most 2k. Thus Q(k,u) implies Q(i,u). The empty
+competitor forces every nonempty actual prefix gain to exceed one.
+
+If A(k) remains bounded, its nondecreasing integer values stabilize
+at u. All prefix gains from this u exceed one. A bounded orbit would
+eventually enter a positive cycle. Its period gain is below one by
+the positive additive correction, and repeated periods force prefix
+gain to zero, a contradiction.
+
+For the converse, on an unbounded unit component define
+  h(u)=u*product over all future odd inputs x of (1+1/(3x)).
+Uniform reciprocal summability makes h finite, with u<=h(u)<=K*u,
+and h(Tu)=s(u)h(u), where s is 3/2 or 1/2. Since h(u)>=u, h has a
+nonempty finite set B of global minimizers on the component. The gain
+from an ancestor v to x is h(x)/h(v). Every b in B therefore maximizes
+gain at every endpoint of its own orbit, against competitors of all
+lengths. It passes every Q test, so A(k)<=b for all k.
+
+Moreover B is exactly the eventual set of all maximizing sources on
+any orbit in that component. This strengthens the earlier single-source
+stabilization statement. It does not assert that an unbounded component
+exists. The full proof is in global_review/calibrated_prefixes.txt.
+
+The missing assertion remains A(k)->infinity. Monotonicity, decidability
+and the existence of arbitrarily long finite examples do not prove it.
+Boundedness also leaves nontrivial cycles as a separate obligation.
+
+2. Finite models and exact checking
+
+For s,L>=0 put t_L=max{t>=0:2*3^t<=3*2^L}. Every positive solution of
+  b=-1 mod 2^s,  b=1 mod 3^(t_L+1)
+has s initial odd steps. At every x_j=T^j(b), j<=s, its actual route
+uniquely maximizes gain among inverse words of length at most j+L.
+The least positive solution is at most 2^s*3^(t_L+1); s=L=k gives
+the upper bound on A(k).
+
+The proof compares with the virtual dyadic roots z_j=2(3/2)^j-1.
+Their unrestricted legal inverse gains are at most (3/2)^j. After
+j inverse steps denominators clear, and the known integer orbit of
+1 supplies the decisive bound. A word first crossing the target
+gain has at most j+t_L odd steps, so only that ternary precision
+plus one is needed. Positivity and unit tests are handled explicitly.
+
+The source changes with the horizon. These finite models provide
+neither an infinite physical calibrated path nor a Collatz counterexample.
+
+A route beating the actual gain g at endpoint x starts at v<x/g.
+Hence Q(k,u) can be tested by tracing sources only through floor(x/g)
+for at most 2k steps each. First visits suffice, since return cycles
+reduce gain. Repeats in the actual prefix or any prefix gain below
+one already reject the candidate. On simple prefixes x/g=uP<=Ku,
+so this takes O(k*u) iterations per candidate with an absolute constant.
+This counts iterations, leaving large-integer bit costs separate.
+
+The exact computed least-source values are:
+  k=0..1       A(k)=1
+  k=2..6       A(k)=7
+  k=7..55      A(k)=31
+  k=56..80     A(k)=703
+  k=81..107    A(k)=45055
+  k=108..128   A(k)=45127
+  k=129        A(k)>99999 (lower bound only).
+
+These values concern the finite calibration test, not a new convergence
+verification range. Two examples show the added force of inverse
+comparison: the 81-step route 10087->26963 is beaten by 2215->26963
+in 17 steps; the 108-step route 45055->115850 is beaten by
+30511->115850 in six steps. Both rejected routes have every nonempty
+coefficient prefix gain greater than one, and all four sources are
+positive units.
+
+3. Lean scope
+
+global_formal/Calibration.lean proves:
+  calibrated_mono: later success implies earlier success;
+  prefix_gain_gt_one: each nonempty tested prefix has gain >1;
+  better_source_bound: a beating actual route from v satisfies
+    3^(reference odd count)*v < 2^k*(reference endpoint).
+
+Lean 4.35.0 with warnings as errors, leanchecker replay and
+con-ron --verified passed. The export contains 2596 declarations
+and uses only a subset of propext, Classical.choice and Quot.sound.
+An independent agent replayed the verification and checked the
+formal predicate against the mathematical definition.
+
+The boundedness equivalence, CRT construction and A(k)->infinity
+are not claimed as Lean theorems. The last statement remains unproved.
+
+4. A stronger physical count and exact branch lifetimes
+
+Retain D(Y) from the previous checkpoint: distinct first-exit heights
+H>Y from unit sources with gain g^3>=H^2. Every witness has
+u^3<=H<=(3Y+1)/2. Put p=log_3 2 and h=H_2(p)=0.9499555... .
+
+The new self-contained estimate is
+  D(Y)=O(Y^(h/3)/(1+ln Y)^(3/2)).
+The preceding bound had denominator sqrt(ln Y). Each prefix from the
+least state of a first-exit path stays above that state. Centered
+Bernoulli tilting, bounded optional stopping and a three-block
+argument give the needed ballot estimate. Probability counts finite
+parity words exactly; it is not assumed to model an individual orbit.
+
+It follows that sum_k 2^(-kh/3)D(2^k) converges, with tail O(K^-1/2).
+The exponential weights still permit D(2^k)>=1 at every large k.
+A matching lower bound proves sharpness of the early-prefix filter;
+it is not a lower bound on actual first exits.
+
+For a fixed source cap X let E_X(Y) count ordinary distinct first
+exits from units u<=X, Y>=X. E_X(Y) is nonincreasing: branches merge
+or end but cannot split as Y rises. Eventually it equals the number
+of unbounded components represented under X. For Y>=(KX)^3 all
+these ordinary exits meet the gain threshold as well.
+
+For each unit u there is B(u)>=u, possibly infinity, such that its
+exit is new relative to all smaller sources precisely for u<=Y<B(u).
+Thus
+  E_X(Y)=sum_(unit u<=X)1_(Y<B(u)).
+B(u)=infinity exactly when u is the least unit of an unbounded
+component. For Y>=3 the gain-filtered count satisfies
+  sum_(K^3u^3<=Y)1_(Y<B(u)) <=D(Y)
+       <=sum_((2u^3-1)/3<=Y)1_(Y<B(u)).
+The sums are over units. This counts each exit only once despite
+coalescence. With K=2^17 below, the two predicted birth cutoffs for
+each source differ by at most 53 dyadic scales. The lifetimes B(u)
+are still uncontrolled, including whether any are infinite.
+
+The proofs, finite tests and attribution are in global_scale/.
+A separately labelled transfer from an externally reported stronger
+stopping-time theorem is conditional. No unreviewed external theorem
+is used in the unconditional results or the new Lean lemmas.
+
+5. Exact interval compression and an explicit correction bound
+
+For any finite simple positive path and any interval of R consecutive
+integers, global_window/window_bound.txt proves the bound, at any j>=0,
+  min(R,j+sum_(q=0)^j min(ceil(R/M)*binom(j,q),
+       floor(3^q*[3(R-1)+M-1]/(3M))+1)),  M=2^j.
+
+The first count uses parity residue classes. The second counts the
+distinct j-step images of retained path states in a short interval.
+At most j terminal states are removed. The result holds in translated
+windows and does not require coprimality with 3.
+
+Let alpha in (1/2,1) solve H_2(alpha)=alpha log_2 3. Then
+  delta=1-H_2(alpha)=0.0346155583...,
+  beta=ln3/(2ln(3alpha/(1-alpha)))=0.3562065654... .
+The reciprocal tail is O(r^-delta/(1+ln r)^beta), improving the
+explicit exponent 0.012899... in our preceding inverse-moment proof.
+This comparison is with that proof, not with the strongest literature.
+
+Exact rational summation on shells 0 through 512, followed by a
+proved geometric bound for all remaining shells, gives
+  sum of reciprocals of all states on any finite simple path <34.
+The certified upper value is 33.696703242001... . Hence P<2^17.
+The bound is deliberately loose. It requires no large convergence
+verification or external sharp-constant claim. An independent
+integer-binomial recurrence reproduced the entire certificate.
+
+The checker additionally validates 4095 parity residues, 102345
+literal affine paths, 275 grouped image windows and 34020
+path/window/depth combinations. The note credits earlier sparsity
+and endpoint-counting work; no priority claim is made for these
+underlying mechanisms or reciprocal summability.
+
+6. The critical first-exit operator
+
+For a unit n>=2, let F(n) be its first actual iterate above n^3,
+undefined if a repeated state occurs first. Each query terminates,
+and n^3<F(n)<2n^3. An infinite F-chain is equivalent to an unbounded
+positive orbit. At every endpoint, retain the incoming edge belonging
+to its least F-ancestor. This computable pruning produces disjoint
+paths, retains a complete tail of every infinite chain, and preserves
+the longest tower ending at every endpoint.
+
+On retained edges n->H define the forward shift
+  S_p e_n = g(n)*(n/H)^(p/2)*e_H, p>=2,
+and use zero at terminal vertices. At p=2 the coefficient is the
+inverse correction product. Uniform boundedness of the product on
+whole simple segments gives a bounded diagonal similarity to the
+unweighted forward shift on those paths. Consequently
+  S_2^j tends strongly to zero iff every positive orbit is bounded.
+
+Its spectral radius is below one iff it is nilpotent, iff all towers
+have uniformly bounded length, iff orbit peaks satisfy M(n)<=C*n^d
+with fixed C,d. Orbitwise boundedness is not asserted to imply this
+uniform polynomial bound. For every p>2, however, S_p is compact and
+  ||S_p^j|| <= 2^(-(p/2-1)*(3^j-1)), j>=1.
+It is therefore quasinilpotent regardless of whether an infinite
+tower exists. The extra weight can create decay along a divergent
+path, so this stronger contraction does not solve the orbit problem.
+
+The note in global_stopped/ proves these statements and distinguishes
+raw cube exits from the gain-filtered D(Y) witnesses. Its finite tests
+include genuine cubic exits, a relaxed physical threshold with 1382
+edges, and a separately labelled synthetic cubic graph with merges.
+The genuine test finds no cubic exit from unit starts through 4096;
+this is only a finite example, not an infinite emptiness theorem.
+
+7. Reproduction and remaining obligations
+
+From the project root with official Lean 4.35.0 tools on PATH:
+  bash global_formal/verify.sh
+  python3 global_review/check_calibrated_prefixes.py
+  python3 global_scale/check_first_exit_scale_counts.py
+  python3 global_window/check_window_bound.py
+  python3 global_stopped/check_cube_exit_shift.py
+
+Each directory includes its statements, scope and recorded evidence.
+SCALE_VERIFICATION.json records hashes; MANIFEST.sha256 covers all
+files. Finite tests validate interfaces and certificates, while
+infinite assertions rely on the written mathematical proofs.
+
+There is still no proved bound forcing A(k)->infinity, no proof of
+arbitrarily large empty D(Y) cutoffs, and no exclusion of every larger
+positive cycle. The new finite criteria expose those requirements.
+The non-Lean mathematics has separate agent reviews, but no external
+human peer review is claimed.
