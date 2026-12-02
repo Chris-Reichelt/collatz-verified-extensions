@@ -1,0 +1,46 @@
+{
+  "cycle134_root_replay": "PASS; byte-for-byte match",
+  "cycle134_report_sha256": "3961454236ed0a280bbd5cf8471f97131468fd32a1941a3afa81492f02e36135",
+  "cycle135_necessary_condition_root_replay": "PASS; byte-for-byte match; 135 not excluded",
+  "cycle135_report_sha256": "b6ef30032f883bd9c745391dbbfff0b0904d8cb3fd126e398c0e298334896393",
+  "root_lean_replay": {
+    "version": "4.35.0",
+    "warnings_as_errors": true,
+    "leanchecker": "PASS",
+    "con_ron_verified_accepted_declarations": 2251,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "root_finite_excursion_checks": {
+    "peak_record_certificates": 1932,
+    "legal_shield_words": 5658,
+    "shifted_height_gap": 447,
+    "survivors_at_X500_b30": 12
+  },
+  "independent_27_residue_certificate": {
+    "checked_unit_rows": 18,
+    "minimum_gain": 4,
+    "maximum_weight": 20
+  },
+  "general_collatz_solution": false,
+  "publication_status": "Reproducibility checkpoint accompanying the repository sources.",
+  "packaging_changes": {
+    "cycle_auditor_default_release": "parent of the cycle source directory (companion repository root)",
+    "audited_checkpoint_sha256": {
+      "audit134.py": "4e4c8852d6680dc5c66907f3c17f6840fb83574905adaea06694373aa7352628",
+      "audit135_frontier.py": "3d63ebf67d24660f7ee4dded139eed714213fe98d88f593613e85d7d9c30704c"
+    },
+    "repository_sha256": {
+      "audit134.py": "9e2b06713af1128643619a49c72be9b5f9c1f2e4bfadf2ddfcac9cfa274c3805",
+      "audit135_frontier.py": "b1fd6e97fe659addda13b2d6dca29b613cda269a8c84e78cd001f8917f4158f6"
+    }
+  },
+  "repository_replay": {
+    "audits_134_and_135": "Both packaged defaults matched the recorded JSON byte for byte using the pinned upstream checkout.",
+    "lean": "Warnings-as-errors compilation and leanchecker replay passed; con-ron --verified accepted 2251 declarations.",
+    "finite_excursion_tests": "1932 peak and record certificates, 5658 nonempty shield words; 12 survivors and gap 447 at the example cutoff."
+  }
+}

@@ -1,19 +1,23 @@
 # Collatz cycles and ancestor counts
 
-For the shortcut Collatz map, any nontrivial positive cycle must have **at least 134 local minima**, subject to the published convergence threshold and logarithmic-form bounds used in the computation. A separate Lean theorem proves that **at least one seventh of the positive unit ancestors up to any cutoff lie in its upper half**. The cycle result is a computer-assisted exclusion. The shell inequality has a machine-checked proof for all natural-number targets and cutoffs.
+Any nontrivial positive cycle of the shortcut Collatz map must have **at least 135 local minima**, under the published convergence threshold and logarithmic-form inputs used by the computer-assisted exclusion. The case of exactly 135 remains open. Independently, a Lean proof shows that **at least one fifth of all positive unit ancestors up to any cutoff lie in its upper half**. [Research checkpoint](RESEARCH_CHECKPOINT.txt) · [Verification results](RESEARCH_VERIFICATION.json)
 
-The map is `T(n) = n/2` for even inputs and `T(n) = (3n+1)/2` for odd inputs. A unit is a positive integer coprime to 3. An ancestor of a target is a starting integer that visits the target along a forward orbit, with time zero allowed. These results do not settle the full convergence conjecture. The numerical comparison here is with Brian Daley’s pinned repository and carries no claim of literature priority.
+The map is `T(n) = n/2` for even inputs and `T(n) = (3n+1)/2` for odd inputs. A unit is a positive integer coprime to 3. An ancestor reaches its target after zero or more steps. General convergence of positive integers remains open. The numerical comparison uses Brian Daley’s pinned baseline. [Earlier report through 133 local minima](REPORT.txt)
 
-[Detailed research report](REPORT.txt)
+If a positive orbit is unbounded, then at every sufficiently large cutoff X, at least $(0.08-o(1))\ln X$ distinct attained orbit minima exceed $(\ln X)^{1.05}$. Each such minimum is attained by at least $X^{0.85}$ unit starts in $(X/2,X]$. The starts can be selected so that no one reaches another. This implication uses the verified inverse-tree bound and elementary parity counting. [High-minimum theorem, §5](collatz_research_density/high_floor_branches.txt) · [Independent audit](collatz_research_lean/high_floor_independent_audit.txt)
 
 ## Results and evidence
 
 | Result | Scope and evidence |
 | --- | --- |
+| Cycle exclusion through 134 minima | At 134, only one interval survives the previous bounds. Its exact step totals and necessary size bounds reduce the search to 46,978,771 direct checks, all rejected. [Proof](collatz_research_cycle/cycle134_proof.txt) · [Integer result](collatz_research_cycle/verified_134.json) · [Independent source audit](collatz_research_lean/cycle134_independent_audit.txt) |
+| Necessary condition at 135 minima | The surviving interval forces one pair of total step counts. A 135-minimum cycle remains unexcluded. [Frontier proof](collatz_research_cycle/cycle135_frontier.txt) · [Recorded result](collatz_research_cycle/verified_135_frontier.json) · [Remaining obstruction](collatz_research_cycle/terminal135_obstruction.txt) |
+| One-fifth shell bound | At least one fifth of the distinct positive unit ancestors up to X lie in (X/2, X]. This holds for every target and every set closed under unit predecessor steps below the cutoff. A twelve-vertex set forces a factor of at least four in this latter setting. [Shell proof](collatz_research_lean/ShellFive.lean) · [Method optimality](collatz_research_lean/ShellOptimal.lean) · [Lower example](collatz_research_lean/CutoffExample.lean) |
+| Finite high excursions | A finite path to a sufficiently high peak forces a cover by intervals from long first-descent survivors and a population of unit starts that reach the peak above a common floor. [Interval cover](collatz_research_density/excursion_bridge.txt) · [Finite amplification](collatz_research_density/finite_high_floor_excursions.txt) · [Lean crossing lemma](collatz_research_lean/ExcursionCore.lean) |
 | Cycle exclusion through 132 minima | The 20 reproduced prefix searches starting at the 81-bit cutoff and two extra zero-hit rows give an exclusion through 132 by the forward and multiple-minimum argument. [Integer audit](collatz_extension/verified_132.json) |
 | Cycle exclusion through 133 minima | A 3-adic bound on the odd run leading back to a small minimum closes the remaining interval at 133. The audit covers 29,127 finite cases plus the infinite tail. [Proof](collatz_extension/padic_endpoint.txt) · [Numerical result](collatz_extension/verified_padic_133.json) · [Independent endpoint audit](collatz_extension/cycle_cross_audit.txt) |
 | Faster exact prefix search | The independent scanner examines a 16-bit sample every 32 positions for the two new 52-bit-wide searches. A full-width comparison and exact integer check resolve candidates. On row 21, the upstream scanner took 145.57 seconds and the independent scanner took 23.69 seconds at four threads. On row 22, both returned zero in 343.61 and 57.75 seconds respectively. Timings describe these runs. [Completeness argument](collatz_extension/dev/sampled_method.txt) · [Positive-window tests](collatz_extension/dev/check_sampled_window.log) |
-| Unit ancestors in dyadic intervals | If νₐ(X) counts distinct unit ancestors up to X, then νₐ(X) ≤ 7[νₐ(X) − νₐ(⌊X/2⌋)]. The theorem includes periodic roots and empty counts and uses no cycle-search or density data. [Lean source](collatz_extension/lean/UnitAncestorShell.lean) · [Verification log](collatz_extension/lean/verify.log) · [Semantic audit](collatz_extension/semantic_audit.txt) |
+| Earlier one-seventh dyadic bound | If νₐ(X) counts distinct unit ancestors up to X, then νₐ(X) ≤ 7[νₐ(X) − νₐ(⌊X/2⌋)]. The theorem includes periodic roots and empty counts and uses no cycle-search or density data. [Lean source](collatz_extension/lean/UnitAncestorShell.lean) · [Verification log](collatz_extension/lean/verify.log) · [Semantic audit](collatz_extension/semantic_audit.txt) |
 | Ceiling for the finite residue criterion | At every level k ≥ 2 the specified Bellman criterion requires $\alpha\le 1-\log_2(1+1/(4\cdot2^k-2))$. At level 15, integer witnesses bracket its supremum strictly between 0.881248 and 0.881249. The ceiling concerns the criterion’s attainable exponent. [Proof, §4](collatz_extension/substantialresultproof.txt) · [Level-15 witness check](collatz_followup/density_bracket.log) |
 | Ancestors in shrinking intervals | For every positive unit a and sufficiently large z = X/a, the interval $(X-X/(\ln z)^{1/5},X]$ contains at least $c z^{0.881248}$ pairwise incomparable unit ancestors. Each reaches a in at most C·ln(2X) steps with every later value through that visit at most X/2. The constants and onset in this asymptotic statement are uniform in a. [Derivation and hypotheses, §§1–3](collatz_extension/substantialresultproof.txt) · [Independent review](collatz_extension/density_independent_audit.txt) |
 
@@ -29,11 +33,16 @@ The first-stage sources and logs are in `collatz_followup/`. The additional rows
 
 ## Reproduce the cycle audit
 
-Run these commands from the release root with Git and Python 3. The auditor checks the upstream commit, source hashes, parameters and zero-hit completions before testing its integer inequalities.
+Run these commands from the release root with Git, Python 3, g++ supporting unsigned 128-bit integers, and the GMP C and C++ development libraries. The auditor checks the upstream commit, source hashes, parameters and zero-hit completions before testing its integer inequalities.
 
 ```bash
 git clone https://github.com/brian-egra/collatz-m130-k23-records.git collatz-m130-k23-records
 git -C collatz-m130-k23-records checkout --detach 805ba3ef5342cab52f725ab7944cf4a8d321fac4
+
+python3 collatz_research_cycle/audit134.py --repo collatz-m130-k23-records --output /tmp/reproduced_134.json
+cmp /tmp/reproduced_134.json collatz_research_cycle/verified_134.json
+python3 collatz_research_cycle/audit135_frontier.py --repo collatz-m130-k23-records --output /tmp/reproduced_135.json
+cmp /tmp/reproduced_135.json collatz_research_cycle/verified_135_frontier.json
 
 python3 collatz_extension/cycle_extension_audit.py \
   --repo collatz-m130-k23-records --logs collatz_followup \
@@ -70,10 +79,11 @@ python3 collatz_extension/cycle_extension_audit.py \
 
 ## Verify the shell theorem and density estimates
 
-Put the official Linux Lean 4.35.0 distribution on `PATH`. The shell proof imports only `Init`. The script checks it with Lean, replays the module with `leanchecker`, then exports the theorems and runs `con-ron --verified`. [Lean verification notes](collatz_extension/lean/README.txt)
+Put the official Linux Lean 4.35.0 `bin` directory on `PATH`. The verification script uses `lean`, `leanchecker`, `leanexport`, and `con-ron` from that distribution, plus Bash and Python 3. Its combined export contains 2,251 declarations. [Formal theorem scope](collatz_research_lean/README.txt) · [Verification log](collatz_research_lean/verify.log)
 
 ```bash
-bash collatz_extension/lean/verify.sh
+bash collatz_research_lean/verify.sh
+python3 collatz_research_density/check_excursions.py
 ```
 
 The base level-15 witness check and the narrow-window examples run with the Python standard library. Reconstructing the two bracketing vectors also requires NumPy. Their final inequalities are checked with integer arithmetic. [Density certificate and constants](collatz_followup/density_proof.txt)

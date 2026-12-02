@@ -1,0 +1,273 @@
+Collatz research checkpoint: cycle exclusion, shell concentration,
+and exceptional orbits at increasing minimum heights
+
+STATUS
+
+This checkpoint advances the published companion at commit
+601651da7173e9c2d3e440c0f60c8f90e70a53b5. The new work contains proved
+structural statements, formally checked counting lemmas, and a reproduced
+computer-assisted exclusion of cycles with 134 local minima. It does not
+prove or disprove the full positive-integer Collatz conjecture.
+
+The original comparison repository is brian-egra/collatz-m130-k23-records
+at 805ba3ef5342cab52f725ab7944cf4a8d321fac4. Its bound is 130 minima;
+the preceding companion bound is 133. No literature-priority or world-record
+claim is made. These results have undergone independent AI mathematical
+and code audits and the stated mechanical checks, but no human peer review.
+OpenAI Codex and the user's requested 6.2 agents assisted with the deductions,
+implementation, verification, and exposition.
+
+Use the shortcut map T(n)=n/2 for even n and T(n)=(3n+1)/2 for odd n.
+A unit is a positive integer coprime to 3. An ancestor of a reaches a
+after a nonnegative number of steps. An attained minimum is
+mu(n)=min_{j>=0} T^j(n); well-ordering ensures that this minimum is visited.
+
+1. CHECKED CYCLE EXCLUSION THROUGH 134 LOCAL MINIMA
+
+Any nontrivial positive cycle has at least 135 local minima under the same
+published computational and logarithmic-form inputs as the 133-minimum
+companion result. Here a local minimum marks an odd run followed by an even
+run. This counts runs, not total Collatz steps.
+
+No extra large prefix ladder row was scanned. The new argument couples
+three existing kinds of information more tightly:
+
+  * split a hypothetical cycle at each successive minimum and bound both
+    complementary chains;
+  * use an integer determinant to fix the exact continued-fraction lattice
+    point, rather than only bounding its denominator;
+  * telescope the remaining positive logarithmic form and intersect its
+    numerical interval with exact parity-prefix residue classes.
+
+For m=134, all but one of 219 finite continued-fraction intervals were
+already excluded. In the remaining interval the new split inequalities
+force x_1,...,x_4 >=2^81, x_5>=2^91, and x_6,...,x_133>=2^144, when
+x_0 is the global minimum. The determinant fixes
+
+  K       = 205632218873398596256,
+  K+L     = 325919355854421968365,
+  Lambda  = (K+L)ln2-Kln3 > 0.
+
+If a parity prefix has t total steps and s odd steps, write
+2^t x_j = 3^s(x_0+D), u=2^t/3^s. At a local minimum the exact identity is
+
+  Lambda = ln(1+(D+u)/x_0)
+    + sum_{i>j} [ln(1+1/x_i)-ln(1+1/peak_{i-1})]
+    - ln(1+1/peak_last).
+
+The paired summands are positive and the gate bounds make them small.
+D+u stays unchanged during an odd run. These facts give narrow necessary
+intervals for x_0 while the parity prefix simultaneously fixes x_0 modulo
+2^t. Directed integer rounding keeps every mathematically possible start.
+
+The final search visited 188,892,260 prefix nodes and directly checked
+46,978,771 integers. Every candidate failed a necessary condition within
+six local minima. Maximum prefix depth was 67. All 133 split positions
+and the remaining infinite Laurent tail were checked. A root-process
+replay matched the recorded result byte-for-byte.
+
+The external inputs are the published verification below 2^71, the 22
+previously verified prefix rows, the cycle product/growth inequalities,
+Laurent's logarithmic-form estimate, and the specialized 3-adic theorem
+of Bennett, Bugeaud and Mignotte used in the companion. The new cycle
+argument and its C++ search are not formalized end to end in Lean.
+
+See collatz_research_cycle/cycle134_proof.txt, audit134.py, prefix134.cpp,
+verified_134.json, and the independent source audit in collatz_research_lean.
+
+2. THE PRECISE REMAINING 135-MINIMUM CASE
+
+A separate complete interval and tail audit shows that a hypothetical
+135-minimum cycle must have exactly
+
+  K = 205632218873398596256 odd steps,
+  L = 120287136981023372109 even steps.
+
+The only other possible lattice multiple was excluded by 21,196,571
+direct candidate checks. The displayed pair remains unexcluded; no cycle
+with those parameters has been found. Both neighbors of the selected
+global minimum can still be too small for the 134-minimum gate argument.
+The terminal-run refinement and its remaining numerical deficit are
+recorded separately in terminal135_obstruction.txt.
+
+This identifies the next finite-cycle obstacle. It does not rule out
+cycles with still more minima, and cycle exclusions alone cannot rule
+out divergent orbits.
+
+3. LEAN: ONE FIFTH OF UNIT ANCESTORS LIE IN THE UPPER HALF
+
+Let N_P(X) count positive units n<=X in a set P, and let S_P(X) count
+those with X/2<n<=X. Suppose P is closed under unit predecessor edges
+whose two endpoints are at most X. Then, for every natural X,
+
+  N_P(X) <= 5 S_P(X).
+
+In particular, if nu_a(X) counts unit ancestors of any natural target a,
+
+  nu_a(X) <= 5[nu_a(X)-nu_a(floor(X/2))].
+
+This improves the companion's constant 7 to 5. It includes periodic roots,
+time-zero visits, empty sets, and every cutoff. The same theorem applies
+directly to the set of units that never reach 1, without assuming that
+such a unit exists.
+
+The proof uses a nonnegative weight W modulo 27. Its largest value is 20.
+For each unit n, the sum of its unit predecessor weights is at least
+W(n)+4. Summing over P up to X cancels all retained internal contributions:
+every child has one forward parent. The missing edges are precisely
+doubles of members in the upper half, with weight at most 20. Therefore
+4 N_P(X)<=20 S_P(X). The full table and its exact row checks are supplied.
+
+There is also an exact barrier for this proof method. If a periodic
+nonnegative additive potential modulo 3^k has row surplus d and maximum
+B, then B>=5d. Choose u with 13u congruent to 1 modulo 3^(k+1). Add the
+five inequalities at u,2u,4u,8u,16u. The odd child at 8u has the same
+weight as u, and every term cancels except W(32u). Thus 5d<=W(32u)<=B.
+For every k>=3, lifting the explicit table achieves equality in the
+optimal ratio. Increasing this modulus alone cannot improve the constant.
+
+This modular identity is related to the rational 1/13 and does not produce
+a positive integer cycle. Its limitation concerns the specified periodic
+additive certificate, not all possible proofs about ancestor sets.
+
+A separate formal example establishes that the optimal universal constant
+for sets closed only below the cutoff lies in [4,5]. At X=1000 the set
+{58,77,116,154,205,232,308,410,464,616,820,928} is closed in that sense,
+has twelve members, and has only three members above 500. For complete
+ancestor sets the established interval remains [3,5], with lower example
+a=1,X=4. Neither lower example asserts a failure of Collatz convergence.
+
+The four new Lean modules are ShellFive.lean, ShellOptimal.lean,
+ExcursionCore.lean, and CutoffExample.lean. Lean 4.35.0, leanchecker,
+and con-ron in verified mode checked the combined export. The exact log
+records the declarations and axioms; no sorry, custom axiom, or native_decide
+is used. The broad analytic and cycle statements have distinct verification
+scope and are not represented as fully formalized results.
+
+4. A DIVERGENT ORBIT WOULD FORCE MANY DISTINCT HIGH MINIMA
+
+The main structural advance concerns an obstacle in the earlier work:
+large numbers of ancestors might all merge into one small exceptional
+minimum. The following construction controls that possibility explicitly.
+
+Assume one positive orbit is unbounded. After entering the units, it has
+no repeated states and tends to infinity. Let r_0<r_1<... be its successive
+suffix minima. They are odd, have infinite first-descent time, and satisfy
+
+  r_{j+1}+1 <= (3/2)(r_j+1).
+
+For each r_j, c_j=3r_j+1 is the even sibling that maps to T(r_j). These
+siblings lie off the original orbit, and their unit ancestor basins are
+pairwise disjoint. Set
+
+  b_j=min Anc_U(c_j),   m_j=min(b_j,r_{j+1}).
+
+Every unit ancestor of b_j attains exactly m_j as its full forward-orbit
+minimum. All the m_j are distinct: b_j belong to disjoint off-orbit basins,
+and r_{j+1} are distinct points of the original orbit.
+
+Write D(F) for the number of unit starts <=F that never fall below their
+own starting value. At most D(F) of these distinct labels can be <=F.
+Among D(F)+1 suitable consecutive attachments there is therefore a pair
+(b,m) with
+
+  F<m<=b<=3(F+1)(3/2)^(D(F)+1),
+
+and every unit ancestor of b stays above F forever and attains minimum m.
+The published inverse-tree estimate can now be applied to this selected
+root, with its dependence on root size kept explicit.
+
+An elementary parity argument bounds
+
+  D(F) << F^h(1+ln F)^(1-h),
+  h=H_2(ln2/ln3) < 20/21.
+
+Consequently, for F=floor((ln X)^1.05), D(F)=o(ln X) and the selected
+root is X^o(1). Using the strict checked exponent 0.88124804 absorbs
+that loss. Existence of an unbounded orbit would imply that, for every
+sufficiently large X, some attained minimum m>(ln X)^1.05 has at least
+
+  c X^0.881248
+
+distinct unit starting values in (X/2,X]. They can be chosen pairwise
+incomparable. The onset may depend on the hypothetical orbit. No
+Conjecture E is assumed in this implication.
+
+More strongly, choose the first floor(delta ln X) attachments. For any
+beta<alpha and delta<(1-beta/alpha)/ln(3/2), all but o(ln X) of their
+labels exceed the floor, and each surviving label receives at least
+X^beta starts. With the checked alpha, a readable numerical version is:
+
+  at least (0.08-o(1)) ln X distinct attained minima m>(ln X)^1.05,
+  each attained by at least X^0.85 unit starts in (X/2,X].
+
+The starts are in the displayed interval; their minima need not be.
+The starts across all these families can form one antichain. This gives
+many separate large families instead of relying on a single fixed minimum.
+The optional narrower-window version uses the earlier logarithmic-form
+input; the dyadic version needs only the finite inverse witness and
+elementary reasoning.
+
+What remains missing is a contradictory upper bound for these same
+high-minimum families. A statement that exceptional starts have density
+zero permits all the displayed sublinear populations. The construction
+does not assert that a divergent orbit exists.
+
+5. FINITE EXCURSIONS AND A CHECKABLE HEIGHT TEST
+
+Let sigma(n) be the first strict-descent time and
+N(X,b)=#{n<=X:sigma(n)>=b}. Define
+
+  c=1/ln(3/2)+1/ln2,
+  V_D(r)=min_{1<=j<=D} T^j(r),
+  I_D(r)=[r+1,V_D(r)+1], discarding reversed intervals.
+
+For b>=2 and 1<=D<=floor(b ln2/ln3), if the orbit of a<=X reaches
+height at least (X+1)exp(b/c), the intervals I_D(r) for all counted
+survivors must cover [a+1,X+1]. Any uncovered point therefore gives
+a rigorous finite bound on the relevant orbits. The interval union
+can be stronger than its cardinality alone. The manuscript supplies
+integer variants and a sharpened endpoint convention; a discrete
+crossing core is checked in Lean.
+
+As one exact demonstration, X=500,b=30,D=18 gives twelve survivors,
+but shifted height 447 is uncovered. This certifies a peak below
+1,110,635 for every a<=446. The count-only sufficient test at these
+parameters covers only a<=2. The check is a finite illustration, not
+an asymptotic proof. A separate explicit progression shows why the
+interval test is automatically covered at sufficiently short horizons.
+
+The disjoint-branch argument also has a finite version. Put s=N(F,b)
+and R=3(F+1)(3/2)^(s+2). If 2R<=X<H and
+H>=(F+1)exp(b/c), then any unit start a<=F that reaches >=H forces
+at least gamma(X/(2R))^alpha unit starts in (X/2,X] to reach >=H
+before visiting [1,F]. This latter event is decidable at finite F,H:
+stop at either threshold or a repeated state in the finite interval.
+The argument and its independent audit distinguish the first crossing
+of a threshold from the first visit to the same exact peak.
+
+6. WHAT A FULL PROOF STILL NEEDS
+
+There are two separate possibilities to exclude: nontrivial finite cycles
+and unbounded orbits. The new cycle result handles one more finite range;
+the excursion and high-minimum results turn divergence into specific
+counting and interval-cover requirements. Their required upper bounds
+or arbitrarily high gaps are still unproved.
+
+For example, an upper bound smaller than X^beta, beta<0.88124804, for
+every individual attained-minimum fiber above (ln X)^1.05 along an
+unbounded sequence of X would contradict the high-minimum theorem.
+Alternatively, a suitable sequence of uncovered shifted heights in
+the finite interval-cover test would prove all positive orbits bounded.
+Boundedness must still be combined with a complete cycle classification.
+
+The supplied conjectural count law E has an additive X^o(1) allowance.
+Such an allowance can hide a logarithmic number of infinite-descent
+starts and does not give the claimed pointwise stopping bound by itself.
+Its relative asymptotics also require matching the physical and slope
+survival step conventions. The detailed obstruction note separates
+valid consequences, abstract countermodels, and actual Collatz claims.
+
+The root README links the sources, proofs and replay commands. MANIFEST.sha256
+covers the checkpoint and the evidence retained from the earlier release.
+RESEARCH_VERIFICATION.json records the independent replay results.
