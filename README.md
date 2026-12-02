@@ -1,6 +1,6 @@
 # Collatz cycles and ancestor counts
 
-Any nontrivial positive cycle of the shortcut Collatz map must have **at least 135 local minima**, under the published convergence threshold and logarithmic-form inputs used by the computer-assisted exclusion. The case of exactly 135 remains open. Independently, a Lean proof shows that **at least one fifth of all positive unit ancestors up to any cutoff lie in its upper half**. [Research checkpoint](RESEARCH_CHECKPOINT.txt) · [Verification results](RESEARCH_VERIFICATION.json)
+Any nontrivial positive cycle of the shortcut Collatz map must have **at least 136 local minima**, under the published convergence threshold and logarithmic-form inputs used in the exclusion. The last possible step-count pair at 135 minima is excluded by checking both arrangements of small minima. Independently, a Lean proof shows that **at least one fifth of all positive unit ancestors up to any cutoff lie in its upper half**. [Follow-up checkpoint](FOLLOWUP_CHECKPOINT.txt) · [Verification results](FOLLOWUP_VERIFICATION.json) · [Earlier checkpoint through 134](RESEARCH_CHECKPOINT.txt)
 
 The map is `T(n) = n/2` for even inputs and `T(n) = (3n+1)/2` for odd inputs. A unit is a positive integer coprime to 3. An ancestor reaches its target after zero or more steps. General convergence of positive integers remains open. The numerical comparison uses Brian Daley’s pinned baseline. [Earlier report through 133 local minima](REPORT.txt)
 
@@ -10,9 +10,12 @@ If a positive orbit is unbounded, then at every sufficiently large cutoff X, at 
 
 | Result | Scope and evidence |
 | --- | --- |
+| Cycle exclusion through 135 minima | Five bounds on consecutive minima reduce the last pair to two arrangements. The checker rejected all 6,081,501 direct candidates in the adjacent-pair search and all 493,102,513 in the singleton search. [Proof](collatz_research_135/cycle135_proof.txt) · [Exact result](collatz_research_135/verified_135.json) · [Independent source audit](collatz_research_135/cycle135_independent_audit.txt) · [Independent implementation checks](collatz_research_135/implementation_audit.txt) |
 | Cycle exclusion through 134 minima | At 134, only one interval survives the previous bounds. Its exact step totals and necessary size bounds reduce the search to 46,978,771 direct checks, all rejected. [Proof](collatz_research_cycle/cycle134_proof.txt) · [Integer result](collatz_research_cycle/verified_134.json) · [Independent source audit](collatz_research_lean/cycle134_independent_audit.txt) |
-| Necessary condition at 135 minima | The surviving interval forces one pair of total step counts. A 135-minimum cycle remains unexcluded. [Frontier proof](collatz_research_cycle/cycle135_frontier.txt) · [Recorded result](collatz_research_cycle/verified_135_frontier.json) · [Remaining obstruction](collatz_research_cycle/terminal135_obstruction.txt) |
+| Historical frontier at 135 minima | The earlier proof reduced this case to a single pair of step counts. The new exclusion closes that pair. [Frontier proof](collatz_research_cycle/cycle135_frontier.txt) · [Earlier result](collatz_research_cycle/verified_135_frontier.json) |
 | One-fifth shell bound | At least one fifth of the distinct positive unit ancestors up to X lie in (X/2, X]. This holds for every target and every set closed under unit predecessor steps below the cutoff. A twelve-vertex set forces a factor of at least four in this latter setting. [Shell proof](collatz_research_lean/ShellFive.lean) · [Method optimality](collatz_research_lean/ShellOptimal.lean) · [Lower example](collatz_research_lean/CutoffExample.lean) |
+| First landings on convergent orbits | Every sufficiently large shell supplies unit starts for polynomially many odd targets whose sizes grow with X. Each target has polynomially many such starts that first land there and later reach 1. Even requiring a growing finite first-descent time at the target can leave such families. [Proof, §§1–3](collatz_research_density/terminating_landing_atoms.txt) · [Independent audit](collatz_research_density/landing_atoms_independent_audit.txt) |
+| Height counts with a finite deadline | For unit starts in $(X/2,X]$ and floors $0<F\le X/8$, the count reaching $H$ before the floor by $t=\lfloor\log_2(X/8)\rfloor$ has order $X^2/H$ uniformly for $X\le H\le X^{(3/4)\log_2 3}$. The note gives the higher-height exponent through the last reachable range. [Proof](collatz_research_density/finite_clock_height_counts.txt) · [Independent audit](collatz_research_density/finite_clock_independent_audit.txt) |
 | Finite high excursions | A finite path to a sufficiently high peak forces a cover by intervals from long first-descent survivors and a population of unit starts that reach the peak above a common floor. [Interval cover](collatz_research_density/excursion_bridge.txt) · [Finite amplification](collatz_research_density/finite_high_floor_excursions.txt) · [Lean crossing lemma](collatz_research_lean/ExcursionCore.lean) |
 | Cycle exclusion through 132 minima | The 20 reproduced prefix searches starting at the 81-bit cutoff and two extra zero-hit rows give an exclusion through 132 by the forward and multiple-minimum argument. [Integer audit](collatz_extension/verified_132.json) |
 | Cycle exclusion through 133 minima | A 3-adic bound on the odd run leading back to a small minimum closes the remaining interval at 133. The audit covers 29,127 finite cases plus the infinite tail. [Proof](collatz_extension/padic_endpoint.txt) · [Numerical result](collatz_extension/verified_padic_133.json) · [Independent endpoint audit](collatz_extension/cycle_cross_audit.txt) |
@@ -33,7 +36,7 @@ The first-stage sources and logs are in `collatz_followup/`. The additional rows
 
 ## Reproduce the cycle audit
 
-Run these commands from the release root with Git, Python 3, g++ supporting unsigned 128-bit integers, and the GMP C and C++ development libraries. The auditor checks the upstream commit, source hashes, parameters and zero-hit completions before testing its integer inequalities.
+Run these commands from the release root with Git, Python 3.9 or later, GCC with OpenMP, a C++17 compiler supporting unsigned 128-bit integers, and the GMP C and C++ development libraries. The auditor checks the upstream commit, source hashes, parameters and zero-hit completions before testing its integer inequalities.
 
 ```bash
 git clone https://github.com/brian-egra/collatz-m130-k23-records.git collatz-m130-k23-records
@@ -43,6 +46,8 @@ python3 collatz_research_cycle/audit134.py --repo collatz-m130-k23-records --out
 cmp /tmp/reproduced_134.json collatz_research_cycle/verified_134.json
 python3 collatz_research_cycle/audit135_frontier.py --repo collatz-m130-k23-records --output /tmp/reproduced_135.json
 cmp /tmp/reproduced_135.json collatz_research_cycle/verified_135_frontier.json
+python3 collatz_research_135/audit135.py --repo collatz-m130-k23-records --prior collatz_research_cycle --output /tmp/reproduced_135_final.json
+cmp /tmp/reproduced_135_final.json collatz_research_135/verified_135.json
 
 python3 collatz_extension/cycle_extension_audit.py \
   --repo collatz-m130-k23-records --logs collatz_followup \
@@ -84,6 +89,8 @@ Put the official Linux Lean 4.35.0 `bin` directory on `PATH`. The verification s
 ```bash
 bash collatz_research_lean/verify.sh
 python3 collatz_research_density/check_excursions.py
+python3 collatz_research_density/check_landing_atoms.py
+python3 collatz_research_density/check_finite_clock.py
 ```
 
 The base level-15 witness check and the narrow-window examples run with the Python standard library. Reconstructing the two bracketing vectors also requires NumPy. Their final inequalities are checked with integer arithmetic. [Density certificate and constants](collatz_followup/density_proof.txt)

@@ -1,0 +1,157 @@
+{
+  "base_checkpoint": "1f52cd27961bc263d7b894a1cea487b1bb98452b",
+  "cycle_135": {
+    "conclusion": "Conditional exclusion of exactly 135 odd local minima. Combined conditional lower bound on nontrivial positive cycles: 136.",
+    "proof": "collatz_research_135/cycle135_proof.txt",
+    "proof_sha256": "7bc4966f07d28751de49b8ec7a53f386547e79ace27cd3bb808078a14a9ab6a8",
+    "recorded_result": "collatz_research_135/verified_135.json",
+    "root_replay": {
+      "status": "PASS",
+      "byte_identical_to_recorded_result": true,
+      "sha256": "dedfc2bb174911c3a885a1bbbb293f96ecef00677bcc48369a5ee2223c4a38f2"
+    },
+    "independent_source_review": {
+      "file": "collatz_research_135/cycle135_independent_audit.txt",
+      "sha256": "bace2dcdc27ae15461c77a9ac7d1d6b778c8a38e8c5d4ef4b432e417648f8609",
+      "replay_byte_identical": true
+    },
+    "independent_implementation_review": {
+      "file": "collatz_research_135/implementation_audit.txt",
+      "sha256": "ddaccd1ce6b7fcb1a9e2f26ca4f9acb3297639ff5fe25dd48575be52db1b1e98",
+      "exact_local_log_sha256": "c7b334422e8d1156d55203b5e5ccd32d36061053dda1f721e64aaf5b8bd8534b",
+      "implementation_log_sha256": "863081f833f6ec3a1ce92dce9c9c990e1d1ccd93e9e2e1d97e36da918343e2bd",
+      "source_sha256": {
+        "independent_implementation_check.py": "3bb8f02ff4c32c2478353c3452b8185ab81d09ec5178e8138a198b53774d4fbf",
+        "independent_local.cpp": "734e20473753951278daf373c4d7db53188cf38eb30ddf7dbc6413f8cb155217"
+      },
+      "production_r2_to_r5_accepted_starts": [
+        1033,
+        107646,
+        173763,
+        1246845
+      ],
+      "production_r2_to_r5_large_endpoints": [
+        13,
+        65,
+        6,
+        2
+      ]
+    },
+    "searches": {
+      "pair": {
+        "classes": 541,
+        "nodes": 761730,
+        "direct": 6081501,
+        "survivors": 0
+      },
+      "singleton": {
+        "classes": 1,
+        "nodes": 65697989,
+        "direct": 493102513,
+        "survivors": 0
+      }
+    },
+    "one_run_and_predecessor_gates": [
+      {
+        "minimum_k": 81,
+        "starts": 131072,
+        "reached_144": 32590,
+        "unresolved": 0,
+        "max_extra_steps": 734,
+        "r": 1,
+        "B": 98
+      },
+      {
+        "r": 2,
+        "B": 92,
+        "M": 94,
+        "hits": 1033,
+        "trajectories": 1033,
+        "reached_144": 13,
+        "unresolved": 0,
+        "max_extra_steps": 422
+      },
+      {
+        "r": 3,
+        "B": 92,
+        "M": 97,
+        "hits": 107646,
+        "trajectories": 107646,
+        "reached_144": 65,
+        "unresolved": 0,
+        "max_extra_steps": 519
+      },
+      {
+        "r": 4,
+        "B": 90,
+        "M": 103,
+        "hits": 173763,
+        "trajectories": 173763,
+        "reached_144": 6,
+        "unresolved": 0,
+        "max_extra_steps": 399
+      },
+      {
+        "r": 5,
+        "B": 89,
+        "M": 107,
+        "hits": 1246845,
+        "trajectories": 1246845,
+        "reached_144": 2,
+        "unresolved": 0,
+        "max_extra_steps": 501
+      }
+    ],
+    "packaged_replay": {
+      "status": "PASS",
+      "json_and_four_logs_byte_identical": true
+    },
+    "lean_formalized": false
+  },
+  "first_landing": {
+    "reviewed_sections": [
+      1,
+      2,
+      3
+    ],
+    "proof": "collatz_research_density/terminating_landing_atoms.txt",
+    "audit": "collatz_research_density/landing_atoms_independent_audit.txt",
+    "audit_sha256": "0bfcc4e7a4a0ecdea119a0e28d7cbc5695e3bd64c5f45d374297617ae7352df9",
+    "status": "PASS; uses the prior checked inverse-tree cut bound",
+    "optional_section_4": "Conditional on an external analytic theorem whose proof was not independently verified.",
+    "finite_replay": {
+      "least_labels": 64,
+      "even_source_landings": 3664,
+      "odd_source_landings": 240,
+      "delayed_routes_per_k": [
+        27,
+        27,
+        27,
+        27,
+        27
+      ],
+      "recorded_log_sha256": "b6c99fb66a6d2836b18609dd147a3ffd5ddc34bb5b57f5acf095bb8759e666c2",
+      "byte_identical": true
+    }
+  },
+  "finite_clock": {
+    "reviewed_sections": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "proof": "collatz_research_density/finite_clock_height_counts.txt",
+    "audit": "collatz_research_density/finite_clock_independent_audit.txt",
+    "audit_sha256": "54866d05cad4510a678dfa57829b2acb88f70ffe98665cbe90978fa608c95f3c",
+    "status": "PASS; bounds use the deadline floor(log_2(X/8))",
+    "finite_replay": {
+      "shell_floor_height_cases": 90,
+      "rotation_classes": 35,
+      "exact_tilted_binomial_tail_checks": 4,
+      "recorded_log_sha256": "9d4686ffcae5c02a7b75cf7df3cfa5ecceca038651e2930fd442566e1017bb46",
+      "byte_identical": true
+    }
+  }
+}

@@ -1,0 +1,25 @@
+Follow-up checkpoint: the 135-minimum cycle case, first landings, and finite-clock heights
+
+Cycle exclusion
+
+Any nontrivial positive cycle of the shortcut Collatz map must have at least 136 odd local minima under the analytic and computational inputs of this work. The previous checkpoint reduced the 135-minimum case to K=205632218873398596256 odd steps and K+L=325919355854421968365 total steps. The new proof excludes that pair.
+
+There is either a unique minimum below 2^81 or a single adjacent pair of them. Five new bounds on predecessors of a minimum at least 2^144 restrict the trajectory in each arrangement. These bounds use exact finite parity-prefix searches and verify that every listed large-endpoint exception actually enters the previously verified region below 2^71. For the adjacent pair the proof accounts exactly for the contribution of the sequence from the first small minimum to the second. Bounds on the remaining logarithmic sum then constrain the possible starts. All 6,081,501 direct candidates in 541 adjacent-pair classes and all 493,102,513 direct candidates in the singleton class were rejected.
+
+The numerical result and reproduction instructions are in collatz_research_135/verified_135.json and collatz_research_135/README.md. The proof is collatz_research_135/cycle135_proof.txt. The source audit covers the new argument, directed numerical bounds, enumeration and integer widths. A separate implementation audit verifies the predecessor search and checks additional parity and bound calculations. The root replay and independent source-audit replay matched the recorded JSON byte for byte.
+
+The conclusion uses the earlier interval and tail certificate, 22 prefix rows, Bařina's verified range, Laurent's logarithmic-form bound and the Bennett–Bugeaud–Mignotte 3-adic endpoint estimate. The numerical cycle argument has no Lean formalization in this release. The earlier one-fifth shell theorem has its own Lean verification.
+
+First landings on convergent orbits
+
+For every fixed 0<gamma<1 and every sufficiently large cutoff X, there are at least c X^(alpha gamma) distinct odd targets m in (c X^(alpha gamma), X^gamma]. Each target has at least c' X^(alpha(1-gamma)) unit starts in (X/2,X] whose first value at or below m is m. All selected starts subsequently reach 1 and may be chosen mutually incomparable. The result uses the previously checked inverse-tree certificate, with alpha=0.88124804 available. In a refinement one can require a finite first-descent time of at least (1-o(1)) log_2 ln X at the target, while retaining X^(alpha gamma-o(1)) such targets.
+
+These families obstruct an approach that tries to detect divergence by bounding every large first-landing fiber purely from the initial segment through landing. The actual attained minimum of each constructed orbit is 1. Sections 1–3 of collatz_research_density/terminating_landing_atoms.txt give the proof. Section 4's optional upper bound is conditional on an external analytic theorem whose proof has not been independently verified here. The source and scope review is collatz_research_density/landing_atoms_independent_audit.txt.
+
+Physical heights within a finite deadline
+
+For X>=16, let t=floor(log_2(X/8)). Count unit starts n in (X/2,X] that attain height at least H by time t before entering [1,F], with H>=X and 0<F<=X/8. The count is at most X(X+t/4)/H. For all sufficiently large X and X<=H<=X^((3/4)log_2 3), the count is at least X^2/(192H), uniformly in the floor and height. Inside a fixed smaller power range the constant 192 improves to 48.
+
+Writing H=X^(1+rho), theta=log_2 3 and rho_*=(3/4)theta-1, the count has exponent 1-rho for 0<=rho<=rho_*, and binary-entropy exponent h_2((1+rho)/theta) for rho_*<=rho<theta-1. At and above theta-1 the exact deadline allows zero hits for sufficiently large X. The lower bound also applies to the unrestricted hitting count by inclusion. Extending the finite-clock upper bound to unrestricted hitting would require additional control after the deadline.
+
+The proof, hypotheses and finite binomial bound are in collatz_research_density/finite_clock_height_counts.txt. The mathematical review is collatz_research_density/finite_clock_independent_audit.txt. Finite checks cover 90 shell/floor/height cases, 35 rotation classes and four exact binomial endpoint tails. The earlier one-fifth shell and high-floor conditional results remain documented in RESEARCH_CHECKPOINT.txt at the prior public checkpoint 1f52cd27961bc263d7b894a1cea487b1bb98452b. General Collatz convergence remains open.
