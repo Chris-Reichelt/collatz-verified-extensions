@@ -1,6 +1,6 @@
 # Collatz cycles and ancestor counts
 
-Any nontrivial positive cycle of the shortcut Collatz map must have **at least 136 local minima**, under the published convergence threshold and logarithmic-form inputs used in the exclusion. The last possible step-count pair at 135 minima is excluded by checking both arrangements of small minima. Independently, a Lean proof shows that **at least one fifth of all positive unit ancestors up to any cutoff lie in its upper half**. [Follow-up checkpoint](FOLLOWUP_CHECKPOINT.txt) · [Verification results](FOLLOWUP_VERIFICATION.json) · [Earlier checkpoint through 134](RESEARCH_CHECKPOINT.txt)
+Any nontrivial positive cycle of the shortcut Collatz map must have **at least 137 local minima**, under the published convergence threshold and logarithmic-form inputs used in the exclusion. A new six-sequence prefix bound and three exhaustive searches exclude the 136-minimum case. Independently, a Lean proof now transfers the **one-fifth ancestor-shell bound to finite deadlines**, with an explicit time allowance. [Current checkpoint](CONTINUATION_CHECKPOINT.txt) · [Verification results](CONTINUATION_VERIFICATION.json) · [Earlier checkpoint through 135](FOLLOWUP_CHECKPOINT.txt)
 
 The map is `T(n) = n/2` for even inputs and `T(n) = (3n+1)/2` for odd inputs. A unit is a positive integer coprime to 3. An ancestor reaches its target after zero or more steps. General convergence of positive integers remains open. The numerical comparison uses Brian Daley’s pinned baseline. [Earlier report through 133 local minima](REPORT.txt)
 
@@ -10,6 +10,10 @@ If a positive orbit is unbounded, then at every sufficiently large cutoff X, at 
 
 | Result | Scope and evidence |
 | --- | --- |
+| Cycle exclusion through 136 minima | A cycle minimum below 2^86 has at most 108 odd steps in its next six sequences. Two implementations enumerate the same 250,258 exceptional starts, all entering the verified region. Three residual searches reject 194,025,550 direct candidates. [Proof](cycle_next/cycle136_proof.txt) · [Exact result](cycle_next/verified_136.json) · [Independent audit](formal_next/cycle136_independent_audit.txt) · [Second complete enumeration](formal_next/independent_six_method.txt) |
+| One-fifth shell bound with a deadline | If N_t unit starts up to X hit any target set by time t, then at least N_t/5 shell starts hit it by t+k whenever (6/5)^k>X. A floor adds an explicit boundary term. [Lean source](formal_next/ClockShell.lean) · [Theorems and verification](formal_next/README.txt) |
+| Long finite futures after first landing | Many distinct targets have large first-landing fibers and survive for a number of steps proportional to their logarithm, but later descend strictly below themselves. A bounded-clock variant also controls that eventual descent time. [Proof](density_next/logarithmic_false_minima.txt) · [Independent audit](formal_next/logarithmic_landing_audit.txt) |
+| A quantified obstacle to matching clocks | A finite ternary potential bounds all unit ancestors reaching a target by t by C(107/80)^t. A family of the certified inverse-cut size needs at least 2.1005 log2(X/b)−O(1) steps to reach b. [Certificate and consequence](density_next/tree_breadth_clock.txt) · [Independent audit](clock_next/breadth_independent_audit.txt) · [Hand-checkable size-and-time bound](clock_next/ancestor_clock_barrier.txt) |
 | Cycle exclusion through 135 minima | Five bounds on consecutive minima reduce the last pair to two arrangements. The checker rejected all 6,081,501 direct candidates in the adjacent-pair search and all 493,102,513 in the singleton search. [Proof](collatz_research_135/cycle135_proof.txt) · [Exact result](collatz_research_135/verified_135.json) · [Independent source audit](collatz_research_135/cycle135_independent_audit.txt) · [Independent implementation checks](collatz_research_135/implementation_audit.txt) |
 | Cycle exclusion through 134 minima | At 134, only one interval survives the previous bounds. Its exact step totals and necessary size bounds reduce the search to 46,978,771 direct checks, all rejected. [Proof](collatz_research_cycle/cycle134_proof.txt) · [Integer result](collatz_research_cycle/verified_134.json) · [Independent source audit](collatz_research_lean/cycle134_independent_audit.txt) |
 | Historical frontier at 135 minima | The earlier proof reduced this case to a single pair of step counts. The new exclusion closes that pair. [Frontier proof](collatz_research_cycle/cycle135_frontier.txt) · [Earlier result](collatz_research_cycle/verified_135_frontier.json) |
@@ -48,6 +52,8 @@ python3 collatz_research_cycle/audit135_frontier.py --repo collatz-m130-k23-reco
 cmp /tmp/reproduced_135.json collatz_research_cycle/verified_135_frontier.json
 python3 collatz_research_135/audit135.py --repo collatz-m130-k23-records --prior collatz_research_cycle --output /tmp/reproduced_135_final.json
 cmp /tmp/reproduced_135_final.json collatz_research_135/verified_135.json
+python3 cycle_next/audit136.py --repo collatz-m130-k23-records --output /tmp/reproduced_136.json
+cmp /tmp/reproduced_136.json cycle_next/verified_136.json
 
 python3 collatz_extension/cycle_extension_audit.py \
   --repo collatz-m130-k23-records --logs collatz_followup \
@@ -88,10 +94,17 @@ Put the official Linux Lean 4.35.0 `bin` directory on `PATH`. The verification s
 
 ```bash
 bash collatz_research_lean/verify.sh
+bash formal_next/verify.sh
 python3 collatz_research_density/check_excursions.py
 python3 collatz_research_density/check_landing_atoms.py
 python3 collatz_research_density/check_finite_clock.py
+python3 density_next/check_logarithmic_minima.py
+python3 density_next/check_tree_breadth.py
+python3 clock_next/check_ancestor_clock.py
+python3 clock_next/check_breadth_independent.py
 ```
+
+The new finite-deadline Lean export has 2,173 declarations, checked with `leanchecker` and `con-ron --verified`. This is a separate export from the 2,251-declaration earlier package. The numerical cycle exclusions and the analytic density notes are not formalized in Lean. The new six-sequence input also has a complete second enumeration, with its [source, method and commands](formal_next/independent_six_method.txt).
 
 The base level-15 witness check and the narrow-window examples run with the Python standard library. Reconstructing the two bracketing vectors also requires NumPy. Their final inequalities are checked with integer arithmetic. [Density certificate and constants](collatz_followup/density_proof.txt)
 

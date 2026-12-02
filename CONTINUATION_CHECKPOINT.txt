@@ -1,0 +1,245 @@
+Continuation checkpoint: exclusion through 136 local minima and control of time
+
+This checkpoint builds on companion commit
+e326c17deeeac866a7c116d980a7463c035ec29a.
+
+Main result and scope
+
+Under the computational and analytic inputs already stated in the companion,
+any nontrivial positive Collatz cycle must have at least 137 local minima.
+The new work excludes exactly 136, in addition to the previous exclusions.
+The map throughout is shortcut Collatz: halve an even n and send an odd n
+to (3n+1)/2. A sequence is an odd run followed by an even run; its initial
+value is a local minimum. The result does not exclude cycles with more
+minima and does not exclude a divergent positive orbit.
+
+There are also three separate advances in the analysis of exceptional
+integers. A Lean theorem controls the additional time needed to transfer
+a finite hitting population into an upper shell. A construction proves
+that even a logarithmically long finite survival test can coexist with
+large first-landing populations and an eventual strict descent. Finally,
+an exact positive weight bounds how rapidly an inverse tree can supply
+ancestors; combined with the previously checked population lower bound,
+it proves that the large families cannot fit into the earlier one-digit
+parity deadline. These statements identify which proposed comparisons
+are justified and which still need new information.
+
+1. The 136-minimum cycle certificate
+
+Repeating the interval audit at 136 initially leaves two ranges for K,
+the number of odd shortcut steps. Four cycle-specific prefix ceilings
+remove one range. They are stronger uses of the previous short-prefix
+queries: every positive exceptional start is iterated into the verified
+range below 2^71, without filtering by the endpoint size. The four
+queries contain 1,033; 107,646; 173,763; and 1,246,845 starts.
+
+The next query proves that a cycle minimum below 2^86 has at most 108
+odd steps across its next six sequences, whose endpoint is below 2^144.
+For the new part, the program exhaustively enumerates 114-bit parity
+words starting odd with exactly ten or eleven runs. It finds 250,258
+positive starts below 2^86. Every one reaches [1,2^71) in at most 672
+shortcut steps. Words with fewer runs are covered by an earlier row.
+
+An independent C++ implementation fixes a different coordinate of the
+word, reverses which part is indexed, and uses exact modular buckets.
+It makes 2,141,851,635 queries. Its complete sorted 4,004,128-byte list
+agrees with the first implementation byte for byte. The list hash is
+e8058d174b6dc833efede609dabb17416ee6c5c6e4ede3b247b5904131fefabf.
+A further literal check of every accepted start finds 21,663 ten-run
+words and 228,595 eleven-run words and verifies all their descents.
+
+With this prefix ceiling, all 219 finite convergent intervals and the
+infinite tail reduce to the same base step pair as at 135, or its double:
+
+ K=a*205632218873398596256,
+ K+L=a*325919355854421968365,                 a in {1,2}.
+
+Necessary bounds on the positions of small minima give three residual
+cases. The exact checker reports:
+
+ case                 classes        nodes        direct starts     survivors
+ doubled pair               1        54,770              426,811             0
+ single small minimum       1    15,206,938          139,607,737             0
+ adjacent small pair      899     6,796,384           53,991,002             0
+
+The total direct candidate count is 194,025,550. The final numerical
+result was independently replayed against the pinned published prior,
+and the root replay matched it byte for byte. The numerical exclusion
+depends on the prior prefix ladder, cycle inequalities, Bařina's verified
+range, Laurent's logarithmic-form tail bound, and the Bennett--Bugeaud--
+Mignotte 3-adic endpoint estimate. These dependencies are explicit in
+cycle_next/cycle136_proof.txt; source hashes are recorded by audit136.py.
+
+Reproduction and evidence:
+ cycle_next/README.md
+ cycle_next/cycle136_proof.txt
+ cycle_next/verified_136.json
+ formal_next/cycle136_independent_audit.txt
+ formal_next/independent_six_method.txt
+ cycle_next/six_run_source_audit.txt
+
+2. A finite-deadline shell theorem, checked in Lean
+
+For any set of targets A, let N_t(X) count the positive units n<=X
+reaching A by time t, including a visit at time zero. Let S_t(X)
+count the same property restricted to X/2<n<=X. Then
+
+     N_t(X) <=5 S_(t+k)(X)       whenever (6/5)^k>X.
+
+An explicit sufficient allowance is k=4(floor(log2 X)+1) for X>=1.
+The formal statement includes X=0. There is also a sharper finite
+threshold: if
+  6^k max(0,N_t-5s)>5^k max(0,X-5s),
+then S_(t+k)>s. Thus a smaller time allowance is enough when a
+fraction slightly below one fifth suffices and N_t is already large.
+
+This follows from a one-step count inequality
+  6N_t <=5N_(t+1)+5S_t.
+The published mod-27 potential has local additive surplus four and
+maximum twenty. A predecessor of a time-t start is a time-(t+1)
+start; only the doubled predecessors of shell vertices escape the
+cutoff. If the final shell remains too small, the integer excess of
+the cumulative count over five times the shell grows by at least 6/5
+per step, eventually contradicting the finite number of possible starts.
+
+If the entire path must stay strictly above a floor F, the same argument
+gives
+  N^F_t(X) <=5[S^F_(t+k)(X)+b(F)],
+where b(F) is the number of unit y<=F with T(y)>F. Those are precisely
+the possible inverse children lost across the lower boundary. In
+ordinary integers b(F)=F/9+O(1), with an exact formula in the note.
+
+The official Lean 4.35.0 toolchain compiled the proof, leanchecker
+replayed it, and con-ron --verified accepted 2,173 declarations. The
+displayed theorems use only the standard axioms propext, choice and
+Quot.sound. The proof contains no Collatz-convergence assumption,
+no custom axiom asserting the desired conclusion, and no sorry.
+This formalization is separate from the computer-assisted cycle bound.
+
+ formal_next/ClockShell.lean
+ formal_next/README.txt
+ formal_next/verify.sh
+ formal_next/verify.log
+
+3. Large first-landing families can survive a logarithmic future test
+
+A first landing at m means an orbit first enters [1,m] at m. An actual
+attained minimum additionally requires the future of m never to fall
+below m. The preceding checkpoint produced large first-landing families
+that later reached 1, with a guaranteed finite survival window of order
+log log X. The present construction forces a window of order log m
+and certifies the later strict descent. It does not need to determine
+whether the orbit subsequently reaches 1.
+
+Write theta=log2(3), p0=1/theta, and h for binary entropy. For a first
+parity block occupying a fraction tau of the available digits, choose
+enough odd steps that every prefix has slope at least one. Follow it
+by a second block with one quarter odd steps. The number of seeds has
+exponent
+  A=tau*h(p0)+(1-tau)*h(1/4),
+and their final height has exponent
+  B=tau+(1-tau)*theta/4.
+The useful range A>B is exactly
+  tau<(2-theta)/(2-theta+1-h(p0))=0.8923964466....
+
+The finite graph step is important. If seeds all hit [1,D] within t,
+at most tD lie anywhere on a forward orbit starting in [1,D]: each
+eligible seed must be in the last t positions of a unique low-to-next-low
+return segment. Remove these seeds and select one common first-hit-time
+class. The remaining seeds form an antichain of nonperiodic vertices.
+Their distinct least unit ancestors are above D and inherit the long
+initial survival, but subsequently enter [1,D] and therefore descend.
+The inverse-cut theorem supplies a large first-landing fiber at each.
+
+For example, tau=.88 and Y=X^.03 give at least
+X^(.0279994-o(1)) distinct large odd targets m, each carrying at
+least c X^.8548105988 shell starts whose first landing is m. Every
+such m survives at least (.0264-o(1))log2 X steps before its finite
+first descent. Thus neither the large first-landing count nor this
+future test certifies a permanent exception.
+
+A refined choice uses minima among ancestors at successively larger
+bounded depths. A plateau in these minima supplies the same first
+landing property while controlling the full remaining time. Counting
+changes with the ordinary first-descent entropy bound gives, for the
+example, a common upper deadline of order
+  O(log X)[1+Y^(.01664128+o(1))]+O(log Y)
+for the selected shell starts to reach the lower set.
+
+The theorem can also use Y=X^o(1), but then its forced survival is
+measured in log Y, which is o(log X). This distinction matters because
+the hypothetical divergent-orbit construction in the earlier checkpoint
+selected targets of subpower size. The new obstruction does not show
+that every stronger future test is ineffective.
+
+The independent audit reproduced all nine recorded finite checks. Six
+small cases test the actual deterministic pruning and selected ancestor
+paths; three exact binomial calculations at much larger digit lengths
+verify that the seed count exceeds the entire return-segment deletion.
+
+ density_next/logarithmic_false_minima.txt
+ density_next/check_logarithmic_minima.py
+ formal_next/logarithmic_landing_audit.txt
+
+4. A common deadline must exceed twice the digit scale
+
+The earlier finite-clock height estimates applied through
+t=floor(log2(X/8)). A large family of inverse ancestors cannot generally
+be inserted into that estimate, even if the forward time after the
+target were known. We now have an explicit bound proving this mismatch.
+
+Assign positive integer weights to 4,374 unit residues modulo 3^8.
+For all 13,122 unit lifts modulo 3^9, the checked vector satisfies
+  80*sum W(unit inverse children of a) <=107*W(a).
+Its minimum and maximum are 55,206,206 and 196,992,499, and the
+smallest slack is 4,790,496. Consequently the number C_t(b) of unit
+starts reaching any fixed unit b by time t obeys
+  C_t(b) <=K*(107/80)^t,
+  K=(196992499/55206206)*(107/27).
+An independent implementation reconstructs the entire vector with
+literal inverse arithmetic on all lifts and checks every inequality.
+
+If at least kappa(X/(2b))^alpha starts must reach b by the same t,
+comparison forces
+  t >= [alpha/log2(107/80)]*log2(X/b)-O(1).
+At alpha=.88124804, the coefficient is 2.1005157..., rigorously >2.1.
+For b=X^o(1), this is more than twice the early parity deadline.
+The statement concerns a whole family of the specified size. It does
+not prohibit some individual ancestors from arriving sooner.
+
+A separate two-state proof gives a weaker but elementary size-sensitive
+bound, with no large finite vector:
+  A_t(b;X) <=39(b/X)^eta*((4/3)*2^eta)^t,
+  eta=log_3(4032/3367).
+Here A_t counts shell starts only. Its proof lists six residue rows
+and sums geometric series. At 1.8 log2(X/b) steps its upper exponent
+is .8783169977, below the inverse-cut exponent. Exact tests include
+1,151 reverse-path cases, 3,600 forward-shell cases, and rational
+logarithm enclosures with explicit remainder bounds.
+
+The tree-growth method has precedents in Applegate--Lagarias and in
+later maximum-over-ternary-lifts computations; this checkpoint does not
+claim the upper growth rate as a record or a new method. Its use here
+is an independently certified quantitative restriction on the proposed
+comparison of populations at different clocks.
+
+ density_next/tree_breadth_clock.txt
+ density_next/check_tree_breadth.py
+ clock_next/breadth_independent_audit.txt
+ clock_next/ancestor_clock_barrier.txt
+ clock_next/ancestor_clock_independent_audit.txt
+
+What remains
+
+No positive counterexample, full convergence proof or full disproof has
+been obtained. The new cycle case is closed under the stated inputs;
+arbitrarily larger cycle lengths remain. On the divergence side, the
+actual infinite future of a high minimum remains the essential missing
+condition. A successful population comparison must either remain valid
+beyond the digit horizon, use more than a long but finite survival test,
+or use a different family with a genuinely compatible deadline.
+
+All described independent reviews are separate agent derivations,
+implementations or replay runs. They are not external human peer review.
+The Lean result has a separate, explicit formal scope. The source
+manifest and verification JSON make this checkpoint reproducible.

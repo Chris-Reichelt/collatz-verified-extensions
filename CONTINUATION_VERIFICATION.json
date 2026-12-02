@@ -1,0 +1,83 @@
+{
+  "baseline_companion_commit": "e326c17deeeac866a7c116d980a7463c035ec29a",
+  "status": "Checked partial results; no proof or disproof of general Collatz convergence",
+  "cycle": {
+    "excluded_local_minima_through": 136,
+    "minimum_for_nontrivial_cycle": 137,
+    "scope": "Conditional on prior computational and analytic inputs specified in cycle136_proof.txt",
+    "direct_candidates": 194025550,
+    "survivors": 0,
+    "independent_six_run_starts": 250258,
+    "complete_residue_set_sha256": "e8058d174b6dc833efede609dabb17416ee6c5c6e4ede3b247b5904131fefabf",
+    "root_replay_matches": true
+  },
+  "lean": {
+    "version": "4.35.0",
+    "module": "ClockShell",
+    "declarations_accepted": 2173,
+    "checks": [
+      "warnings treated as errors",
+      "leanchecker",
+      "con-ron --verified"
+    ],
+    "axioms": [
+      "propext",
+      "choice",
+      "Quot.sound"
+    ],
+    "scope": "Finite-deadline one-fifth shell transfer and its lower-floor version"
+  },
+  "analytic": {
+    "logarithmic_survival_coefficient_supremum": "0.8923964466... (specified two-block construction only)",
+    "tree_breadth_growth": "107/80",
+    "tree_breadth_unit_classes": 4374,
+    "tree_breadth_lifted_rows": 13122,
+    "tree_breadth_minimum_slack": 4790496,
+    "common_clock_coefficient": "0.88124804/log2(107/80) > 2.1",
+    "two_state_reverse_path_cases": 1151,
+    "two_state_forward_shell_cases": 3600,
+    "logarithmic_construction_tests": 9
+  },
+  "review": "Separate agent mathematical reviews, independent implementations, and replay runs; no external human peer review claimed",
+  "new_source_sha256": {
+    "clock_next/README.md": "f33fd077f2c496a687f9ea14c75a4c267a10f276ad8dbaa363c13e45f49c96d5",
+    "clock_next/ancestor_clock_barrier.txt": "0e4f473db67ffbf422428f32d8cdb37992b6e26c8a39b4f26cfcc42fc9e8a269",
+    "clock_next/ancestor_clock_independent_audit.txt": "40eaf1291eb1f69c33e8812d55dc59ce15a7ee119920b4b13c3a81b5cd336d71",
+    "clock_next/breadth_independent_audit.txt": "a0677b45e4a39e26072859ca5a97d21d84e607357e65ecb8f83fdefdb4e2c7bd",
+    "clock_next/check_ancestor_clock.log": "d5d1f8f104bc15003526b1334a14753d501b35f8ecddbf17c319f25b9b71b973",
+    "clock_next/check_ancestor_clock.py": "343914909c5f8753747e0e50a151b38124ba16f79edaf37de3a021d6c35afbbe",
+    "clock_next/check_breadth_independent.log": "f6c58d308769034c8bdebe8d3c67eedaaa8b167c00fceaba7b380fddbf1d5a2f",
+    "clock_next/check_breadth_independent.py": "2d6a17e5ca0eed1dd1072536190a1fe481d69afc1bff14ebc7d9d2b21ce5875e",
+    "cycle_next/README.md": "4e4fdf484dce5ded0aea8f9c73b7d57f47a4b40ab2b331c2af9d185cf35e1574",
+    "cycle_next/all_hits.c": "87fdaad2fb0098c71c4a806341e29dffbd2753a40b6cfcc4d8786aaeb5a9601d",
+    "cycle_next/all_hits.log": "86d4d5cc08fb53733aac1c87dae60f1b7d67231f6149b38e4d595b8c8ba61704",
+    "cycle_next/audit136.py": "f716eac76290941776bb4863f5ca7822f3d4fd468978b7afb741a4ba87c9331e",
+    "cycle_next/check_six_small.py": "403842ce09c14547dce5e06887870697a225c18bbe9a54e261c844a4192ff978",
+    "cycle_next/cycle136_proof.txt": "69d0c00ceeac4109a31bc20df3edb1b4bf0bdb90f30ec475354457cb2b57231e",
+    "cycle_next/double136.log": "a9564e223e7edbbf75e45bfaa26868f20981a438a3204c40db7188a499c1a3a6",
+    "cycle_next/pair136.log": "c05de3ab85288eba3dcdd9f2bbdcc23ae8c52d60075df3a257a276cafc3d4481",
+    "cycle_next/prepare136.py": "191bfa84d06a2d7d839a1497f87cd493d9e19427187f8c2f2a534f51484446a0",
+    "cycle_next/singleton136.log": "001de7ef6742a6d6179ff74650b121b07769773b3d571ed36a684565b77cd1d8",
+    "cycle_next/six_run.cpp": "cb7f2599a6c95ab588d2ee5d2b3bef5a466d83750d4972c6b9003627f7ce3c46",
+    "cycle_next/six_run.log": "e1a6ad4dc34edeee29db1cb8bdc710526c936cd9193090f51d5091696bb2b7f7",
+    "cycle_next/six_run_source_audit.txt": "63ed7cdcd62cbe488793038c90cf6ba50b8d98aa60b2d3a0611387fbb804b74f",
+    "cycle_next/small_checks.log": "8ae4fe083a9f846b9ce0583de1a4b2ebbe06b8f64268ed7b955fde330f77b3e8",
+    "cycle_next/verified_136.json": "a8e3946f67d3cef58046df840bec5a2729aff858b7f558255d26992c92aa4709",
+    "density_next/README.md": "0ca6364977b540b97cedcbd55651d8cf567ed66e8cb5fe9dc148cab1ae092c53",
+    "density_next/check_logarithmic_minima.log": "5b1a59ab41e03256e239d0508d985ded8c898baa7af50b670203677eeb77c107",
+    "density_next/check_logarithmic_minima.py": "79c84d155faba668537dd2dfcd788a1b35735f7f7260ea7a9cf90eefadd9436c",
+    "density_next/check_tree_breadth.log": "b288c3aec1ec47d9f64476d5f022f3c7d7229dc23215fb6c0830d69c17a080fb",
+    "density_next/check_tree_breadth.py": "495f8a1c88ab6f61dab9478d601803342893fd17bd6ea1bfd44ba23810824850",
+    "density_next/logarithmic_false_minima.txt": "f12af540d91080285e15949cad48e224ba2909fa9f5d50b9ffc19e28e01108d4",
+    "density_next/tree_breadth_clock.txt": "868bda33d7b18e97a14db3699d48b4a92abfb0794580d75cf8b1dcf649626db0",
+    "formal_next/ClockShell.lean": "91f87cba8a1e1960e2c9bb5737d63b0bc98d6c033eca864cd222a29d4a123685",
+    "formal_next/README.txt": "21c7140504fe796e44291aef8b1d18f38e1a4e9ead5b6d6155f7463bd56c31a4",
+    "formal_next/cycle136_independent_audit.txt": "b422e09a4f6fe81d2ef082c4905e883c233c80eb6a7c63234d853c3e23a7ff66",
+    "formal_next/independent_six_method.txt": "c04004df465d53706f259cb3a8a39ac3868fe938fbd457f74de3ece96f647b50",
+    "formal_next/independent_six_run.cpp": "2a1e09921ff8cbdf50b701bd18359d22bf4e1dd16205128a894b2d6ff9d6daa7",
+    "formal_next/independent_six_run.log": "93ba2dbfea033e19f84d9375af4a9ce445c23247c29295f1ba1b0828cb435f7d",
+    "formal_next/logarithmic_landing_audit.txt": "7381d8e22ad09c2548f83cf2d4397ffb89bb5ddabe5ae557672814c016ec1483",
+    "formal_next/verify.log": "97d6da12bfe6ee40a73b29fe984e42ee2ada24067361e8a6ce9e233ecd5d53bb",
+    "formal_next/verify.sh": "3f31abe26ecd777c5af38a509a869b079463c8eca41bdb53cec408ec7f6e8a4a"
+  }
+}
