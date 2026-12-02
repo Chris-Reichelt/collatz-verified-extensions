@@ -1,0 +1,168 @@
+An exact interval-image certificate and a stronger reciprocal tail
+
+Status. The arguments below concern distinct states in one shortcut
+Collatz trajectory. They give an independently reproducible finite
+interval certificate and improve the explicit reciprocal-tail exponent
+used in the preceding checkpoint. They do not prove boundedness or
+convergence. Uniform orbit sparsity and reciprocal summability are
+already known; no priority claim is made for either fact or for the
+use of parity words and colliding forward images.
+
+1. A finite bound at every width and depth
+
+Let T(n)=n/2 on even n and (3n+1)/2 on odd n. Let x_0,...,x_N
+be a finite positive trajectory with all states distinct. Let I be
+any interval of R consecutive positive integers, with R>=1, and let
+j>=0 be any integer. Put M=2^j and
+
+ B_j(R) = min(R, j + sum_(q=0)^j min(
+       ceil(R/M) binom(j,q),
+       floor(3^q [3(R-1)+M-1]/(3M))+1)).                    (1)
+
+Then the number of path states in I is at most B_j(R). In particular,
+no location parameter for I occurs in this exact, computable bound.
+For an infinite nonrepeating trajectory the terminal term j can be
+omitted. Unit restrictions are unnecessary in this theorem.
+
+Proof. Discard at most the last j states of the finite trajectory.
+Every retained state x has its j-step image y inside the trajectory.
+Distinct retained states have distinct such images, because their
+indices, shifted by the same j, remain distinct.
+
+Group states by their number q of odd inputs in the next j steps.
+The parity-word bijection modulo 2^j gives binom(j,q) residue classes.
+Each has at most ceil(R/2^j) representatives in I. This proves the
+first entry of the minimum in (1). This ceiling remains present when
+j exceeds log_2 R; no beyond-horizon uniformity is assumed.
+
+For the second entry, the exact affine expansion gives
+  y=(3^q/2^j)(x+D),
+  D=sum_(0<=t<j, odd input at t) 2^t/3^(number of odd inputs through t).
+Thus 0<=D<=(2^j-1)/3. If I={a,...,a+R-1}, all the q-labelled
+images lie in one real interval of length at most
+  (3^q/2^j)(R-1+(2^j-1)/3).
+A real closed interval of length L contains at most floor(L)+1
+integers. Injectivity on the retained path now proves the second
+entry, and summing proves (1). For j=0 the same calculation is valid
+with D=0. For an infinite path every chosen state has its future image,
+so there is no discarded suffix. The proof applies to any finite
+collection of its states in I, establishing the asserted infinite
+version as well.
+
+2. An explicit entropy exponent and logarithmic factor
+
+Define alpha to be the unique number in (1/2,1) satisfying
+  H_2(alpha)=alpha log_2 3,
+and put
+  eta=H_2(alpha), delta=1-eta,
+  beta=ln(3)/(2 ln(3 alpha/(1-alpha))).                       (2)
+
+Numerically alpha=0.6090897679..., eta=0.9653844417...,
+delta=0.0346155583..., and beta is positive. These decimals are
+illustrative; definitions (2), rather than rounded numbers, specify
+the theorem. The crossing is unique because H_2 decreases on (1/2,1)
+whereas alpha log_2 3 increases. It occurs below log_3 2, so eta<1.
+
+Uniformly over the location of I and over finite simple trajectories,
+  # {i:x_i in I} = O(R^eta/(1+ln R)^beta).                   (3)
+
+Proof. Take j=floor(log_2 R). Equation (1) is at most
+  j + sum_(q=0)^j min(2 binom(j,q),3^(q+1)).                (4)
+Write H(p)=-p ln p-(1-p)ln(1-p), L=ln(3 alpha/(1-alpha))>0,
+and choose the integer cutoff
+  a_j=floor(alpha j-ln(j)/(2L))
+for large j. Terms with q<=a_j are bounded by a geometric series
+O(3^a_j)=O(exp(jH(alpha)) j^-beta).
+For q>a_j, a_j/j remains in a fixed compact subinterval of (1/2,1).
+The decreasing binomial tail is at most a constant times its first
+coefficient. Uniform Stirling bounds and Taylor expansion give
+  binom(j,a_j+1)
+    = O(j^-1/2 exp(jH(alpha)
+                  -H'(alpha)ln(j)/(2L)
+                  +O((ln j)^2/j)))
+    = O(exp(jH(alpha)) j^-beta),
+since 1/2+H'(alpha)/(2L)=ln(3)/(2L)=beta. The finitely many
+small j and the additive j in (4) are absorbed into the constant.
+Since 2^j<=R<2^(j+1), this proves (3).
+
+The exponent in the preceding finite inverse-moment proof was
+-2 ln((1+sqrt(3))/sqrt(8))/(3 ln6), approximately 0.0129, for
+reciprocal tails. Equation (3) improves that particular explicit
+exponent to delta in (2), by a simpler count. This comparison is
+with our preceding proof, not a claim of a best known bound.
+
+3. Reciprocal and product consequences
+
+Summing (3) on [r,2r),[2r,4r),... yields, for r>=1,
+  sum_(i:x_i>=r) 1/x_i
+       = O(r^-delta/(1+ln r)^beta),                         (5)
+with a constant uniform in the simple trajectory. It also holds on
+infinite nonrepeating trajectories by taking increasing prefixes.
+For a simple segment all of whose inputs are >=r, the exact path
+correction therefore obeys
+  P=product_(odd inputs x)(1+1/(3x))
+     <=exp(C r^-delta/(1+ln r)^beta).
+
+There is a deliberately loose, completely explicit constant using
+only (1) and exact rational arithmetic:
+
+             sum_(i=0)^N 1/x_i <34,     P<2^17.             (6)
+
+This is not a sharp reciprocal bound. It is a short auditable
+certificate for an absolute constant, with no dependence on a
+large convergence verification or an unreviewed sharp-bound claim.
+
+For the certificate, partition the positive integers into the shells
+[2^k,2^(k+1)), k>=0. Their contributions are at most B_k(2^k)/2^k.
+For the infinite tail split (4)'s sharper, dyadic version at q=3k/5.
+Its endpoint count is at most (4/3)3^q+1, so the low-q sum is at
+most 2*3^(3k/5)+k+1. Applying the exponential binomial bound with
+tilt 3/2 to the high-q sum gives
+
+ B_k(2^k)/2^k <= (2k+1)/2^k +2*rho_1^k+rho_2^k,
+ rho_1=3^(3/5)/2 <967/1000,
+ rho_2=(5/4)(2/3)^(3/5)<981/1000.                           (7)
+
+Both rational comparisons are checked by fifth powers:
+rho_1^5=27/32 and rho_2^5=25000/27648. The exact sum of (1)
+for k=0,...,512, plus the three geometric tails from (7), is <34.
+window_bound.py and check_window_bound.py verify this last rational
+inequality without floating-point arithmetic. The sum displayed as
+a decimal in the log is descriptive; the strict comparison is exact.
+Finally ln P<34/3 and ln2>2/3 imply P<2^17. The inequality ln2>2/3
+follows, for example, by integrating 1/t on [1,2] and comparing it
+with its value at the midpoint, using strict convexity.
+
+In the earlier first-exit criterion, (6) supplies the explicit
+sufficient implication
+  D(Y)=0 and 2^51 u^3<=Y  ==> the orbit of unit u never exceeds Y.
+No arbitrarily large sequence of empty cutoffs is proved here.
+
+4. Provenance and scope
+
+The parity residue bijection is the standard Terras-Everett mechanism.
+Garcia and Tal, A note on the generalized 3n+1 problem, Acta Arith.
+90 (1999), 245-250, use collision and interval-sparsity arguments
+to obtain the underlying uniform power saving. The dyadic reciprocal
+consequence is already available from their quantitative estimates.
+  https://matwbn.icm.edu.pl/ksiazki/aa/aa90/aa9033.pdf
+
+The 2026 Nikzad-Frinkle-Bagherzadeh preprint and the authors' summary
+also combine parity counts with counts of distinct endpoint values.
+Their sharper odd-reciprocal constant is not an input here. The
+point of (1) is its self-contained finite certificate for translated
+windows; neither the strategy nor reciprocal summability is claimed
+as a new discovery.
+  https://hexagonmath.org/2611.00033v1
+  https://mathoverflow.net/questions/513539/is-it-known-that-a-divergent-collatz-trajectory-must-have-summable-reciprocals
+
+The rStation preprint A power improvement for uniform Collatz interval
+compression reports stronger compression exponents after a longer
+common clock. Its claims are not required or independently certified
+by this package. The present simpler one-clock proof should not be
+advertised as improving that literature.
+  https://rstation.ai/problems/collatz/papers/28
+
+Every bound above permits an infinite sparse trajectory. In particular
+finite reciprocal mass and a correction product close to one at high
+states do not imply a negative cumulative multiplicative gain.
