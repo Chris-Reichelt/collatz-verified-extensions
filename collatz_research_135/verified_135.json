@@ -1,0 +1,84 @@
+{
+  "status": "PASS conditional exclusion for exactly 135 odd local minima",
+  "prior_frontier_sha256": "b6ef30032f883bd9c745391dbbfff0b0904d8cb3fd126e398c0e298334896393",
+  "upstream_scanner_sha256": "ca09faf39d455aa841ddaf590c8f986d7a0d72a40f37c397e64e378b3e94937f",
+  "upstream_log_arithmetic_sha256": "9e2b06713af1128643619a49c72be9b5f9c1f2e4bfadf2ddfcac9cfa274c3805",
+  "K": 205632218873398596256,
+  "K_plus_L": 325919355854421968365,
+  "local_gates": [
+    {
+      "minimum_k": 81,
+      "starts": 131072,
+      "reached_144": 32590,
+      "unresolved": 0,
+      "max_extra_steps": 734,
+      "r": 1,
+      "B": 98
+    },
+    {
+      "r": 2,
+      "B": 92,
+      "M": 94,
+      "hits": 1033,
+      "trajectories": 1033,
+      "reached_144": 13,
+      "unresolved": 0,
+      "max_extra_steps": 422
+    },
+    {
+      "r": 3,
+      "B": 92,
+      "M": 97,
+      "hits": 107646,
+      "trajectories": 107646,
+      "reached_144": 65,
+      "unresolved": 0,
+      "max_extra_steps": 519
+    },
+    {
+      "r": 4,
+      "B": 90,
+      "M": 103,
+      "hits": 173763,
+      "trajectories": 173763,
+      "reached_144": 6,
+      "unresolved": 0,
+      "max_extra_steps": 399
+    },
+    {
+      "r": 5,
+      "B": 89,
+      "M": 107,
+      "hits": 1246845,
+      "trajectories": 1246845,
+      "reached_144": 2,
+      "unresolved": 0,
+      "max_extra_steps": 501
+    }
+  ],
+  "branches": {
+    "pair": {
+      "classes": 541,
+      "nodes": 761730,
+      "direct": 6081501,
+      "survivors": 0,
+      "classes_sha256": "f335c2871a90ef4ea9f7bb964f26d391a016d9ae888b6e8ba387ec870e2e7d66",
+      "constants_sha256": "99579b5023b6787ccc4785178fe6b83bdde57a63d68c6cc07597dcf8bceb1ce4"
+    },
+    "singleton": {
+      "classes": 1,
+      "nodes": 65697989,
+      "direct": 493102513,
+      "survivors": 0,
+      "classes_sha256": "5ce971ec94c8f86f0fb9ad95ebee4fe2ab27762f2675e2e4368a99fe947c8e79",
+      "constants_sha256": "82a9a92245b73e79cd98d5d434706d7afba7d0f35e2b0c82e33ec474a92703b1"
+    }
+  },
+  "source_sha256": {
+    "short_gates.c": "5ae6531b3d28d43b091fdfd22163a2d6b13b26dfe750e03e80c139c76819dc33",
+    "one_run_gate.py": "bd2556d258ad5d9bce853485697e20844a59e7737a0d49fe46f803680d1bf535",
+    "prepare_cluster.py": "9a69e09e938e86d83e8956e8dcf0ef863becaddbd0bc2dbb253fabba253a98a8",
+    "cluster_check.cpp": "77d7328adb95cc0b8d137e393b740cf5078f1f3d6d9bfa53d3c13124735342f9",
+    "audit135.py": "d24b2bf206f2075fa9229d040d0a96afec2067340fbc94dde95fa41424be1e88"
+  }
+}

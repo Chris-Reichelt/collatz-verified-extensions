@@ -1,0 +1,12 @@
+541 nonempty parameter classes
+pair: independently reproduced 541 classes and 2 x 76 x 76 coefficient tables
+pair: 713 direct/GMP cases, 107 passed all physical gates
+1 nonempty parameter classes
+singleton: independently reproduced 1 classes and 2 x 76 x 76 coefficient tables
+singleton: 713 direct/GMP cases, 107 passed all physical gates
+16 small prefix rows: exact accepted sets equal full forward scans, with no duplicate residues
+production r=1: 131072 long-odd starts, 32590 high endpoints, maximum 734 extra steps
+production r=2: 1033 identical residues; 13 endpoints >=2^144; latest hit below 2^71 after 422 steps
+production r=3: 107646 identical residues; 65 endpoints >=2^144; latest hit below 2^71 after 519 steps
+production r=4: 173763 identical residues; 6 endpoints >=2^144; latest hit below 2^71 after 399 steps
+production r=5: 1246845 identical residues; 2 endpoints >=2^144; latest hit below 2^71 after 501 steps

@@ -1,0 +1,200 @@
+Independent implementation audit of the 135-minimum cycle calculation
+2 December 2026
+
+Scope and result
+
+I traced the preparation, parity enumeration, direct tests and predecessor
+callbacks in the 135-minimum checkpoint. A fresh production run reproduced
+the published candidate counts and the entire result JSON byte for byte.
+I also implemented an independent exact modular enumeration of every
+exceptional prefix for all four multi-run production predecessor gates.
+It produced exactly the same sets of starting integers as the pinned
+scanner, including the two high endpoints for the five-run gate.
+I found no false-negative branch or arithmetic-width error in the
+implementation under the stated initial ranges. This is a computational
+and source audit. The earlier cycle frontier, analytic bounds and
+external verification below 2^71 remain inputs to the cycle theorem.
+
+Production inputs reviewed (SHA-256)
+  cycle135_proof.txt
+    7bc4966f07d28751de49b8ec7a53f386547e79ace27cd3bb808078a14a9ab6a8
+  verified_135.json
+    dedfc2bb174911c3a885a1bbbb293f96ecef00677bcc48369a5ee2223c4a38f2
+  prepare_cluster.py
+    9a69e09e938e86d83e8956e8dcf0ef863becaddbd0bc2dbb253fabba253a98a8
+  cluster_check.cpp
+    77d7328adb95cc0b8d137e393b740cf5078f1f3d6d9bfa53d3c13124735342f9
+  short_gates.c
+    5ae6531b3d28d43b091fdfd22163a2d6b13b26dfe750e03e80c139c76819dc33
+  upstream src/terras_super_ladder.c
+    ca09faf39d455aa841ddaf590c8f986d7a0d72a40f37c397e64e378b3e94937f
+
+1. Congruences and directed constants
+
+Let d be the unique integer 0<=d<2^l with 3^k d=1 modulo 2^l.
+Then u=(3^k d-1)/2^l is the canonical base. This is the same
+class obtained in the production generator by inverting 2^l modulo
+3^k. For inclusive [low,high] the least eligible integer is
+low+(u-low mod 3^k), giving an independent nonemptiness test. When the
+modulus exceeds 2^82+1, u must lie in [low,high] for this class to
+survive and the step is larger than high in either representation.
+Only v=0 can occur. This also keeps the substitute step odd.
+
+The comparison program encloses ln 2 and ln 3 from scratch with 768
+atanh-series terms on a 2^1152 grid, bounding each discarded fraction
+by one grid unit and the total geometric tail by one more. It uses
+the fixed lattice pair supplied by the earlier certificate. For both
+modes it reproduces every gate, all directed reciprocal coefficients,
+all entries of both 76-by-76 tables and every full class row, with
+541 nonempty adjacent cases and one singleton. The physical lower
+constraint from w is ceil(beta*2^71+a) and its upper counterpart is
+floor(beta*(2^81-1)+a), consistent with y=beta*w+a.
+
+For the shifted log L=ln((y+D+u)/(y-a)), L >=
+(D+u+a)/(y+D+u). Rearranging L<=lambda_hi+sigma subtracts only
+D+u. The coefficient a can exceed 1000 and still needs no subtraction
+in that last term. At most seven odd runs contribute to D and every
+visited state is at least y until the 144-bit gate. The recurrence
+D_next <= D+1+D/y per odd run gives D<8. Then u=(y+D)/x<2.
+The cap at 8F on one increment either has no effect or certainly
+excludes an impossible branch. Accumulated floor error is at most one
+per odd step. The capped ceil defining vup is a genuine upper bound
+on viable branches, and vup-1<=Fu for the lower bound. Directed
+division and the slack of 16 below and 2 above in the production code
+then cover all integer rounding, including the outer +a on the upper
+side. Each coefficient multiply is below 2^118 using a<1025,
+F=2^52 and coefficients <2^55.
+
+2. Binary refinement, direct testing and width
+
+The prior condition y=r+step*v and current state z+slope*v refine
+exactly by writing v=c+2v' for c=bit XOR (z mod 2). Slope is odd
+initially and remains odd. The update doubles the input step and
+multiplies the state slope by three precisely on the odd branch.
+Outward quotient bounds cover all v in the inclusive range. Maximum
+state uses the greatest admissible v before imposing the child's
+parity, giving a valid upper bound for both branches. An even step
+before the next odd minimum must leave a state at least that minimum.
+Therefore using floor(max_state/2) is safe even if max_state is odd.
+
+When a node branches it has at least 33 representatives, so
+32*step<=high-low<2^81. Pair steps are at least 3*2^t, singleton
+starts have high<2^74. Every branching child has t<=75. A true state
+of any feasible v at depth t has x+1<=(2^81+1)(3/2)^t<2^126. In
+a branching node vmax>=32, z>=0 and slope<=max_state/32. Thus
+z+c*slope<=max_state and its tripling plus one fits 128 bits, as do
+the slope update and r+step. The initially large capped modulus never
+branches. Nonempty descendant steps are at most 2^82+1 at initialization
+or twice a branching step. This also bounds low-r+step-1 in the ceil
+division. No branch can reach the 144-bit gate within these depths.
+The maximum full tree has <2^76 nodes per initial class and at most
+32 direct starts per node, far below 128-bit counter capacity even
+after multiplication by 81*60 classes.
+
+A direct start must be odd. Write x+1=2^k d with d odd. One full
+run maps x to oddpart(3^k d-1). The native product is checked before
+evaluation, or GMP takes over from the original x and the same index.
+3^80 fits native width; short-circuit evaluation protects the power
+array for larger k. Products used for a native update give a positive
+even number after subtracting one, so the next minimum is <2^127
+and the following x+1 fits. The native terminal gate of 144 always
+fails for a native-computed result. The GMP path checks applicable
+positions through index 12, using only known 144-bit gates in the
+extra positions. All shift counts actually passed to 1<<gate in the
+native prefix code are below 128 because the terminal comparison
+short-circuits. For each configuration the check script compared
+713 direct inputs against literal unbounded-integer shortcut steps.
+They include large powers of two minus one, which send control to
+GMP, success and failure paths, and 107 inputs passing all twelve
+physical gates.
+
+3. Independent enumeration of every exceptional predecessor start
+
+The pinned five GMP predicates first reduce the candidate into
+[0,2^M), then compare it with 2^B. The callback preserves that
+comparison's sign and processes the positive accepted orbit via a
+separate GMP object. Its predicate is exactly x<2^B. Its 144-bit
+lower gate and 71-bit return test use base-two bit lengths and agree
+with x>=2^144 and x<2^71. All calls use one worker. The r=2 route
+deliberately selects the GMP predicate version. The original 64-bit
+hit counters fit because the total number of relevant words is at
+most sum_{j=0}^8 binom(106,j), below 2^63. OpenMP reductions and
+the callback use the same accepted starts.
+
+The companion independent_local.cpp avoids the upstream filters,
+Bloom tables and bucket carry approximations. Here is its enumeration.
+For a prefix of M letters starting odd with exactly 2h or 2h+1 runs,
+write K_i for the cumulative number of odd letters through completed
+odd run i, and S_i for cumulative even letters. Set S_0=0 and
+P_k=(2/3)^k modulo 2^M. An odd block has inverse affine map
+z -> P_k(z+1)-1 and an even block has inverse map z -> 2^l z.
+An M-bit prefix erases the final-state coefficient modulo 2^M, so
+the initial residue is
+
+  n = -1 + sum_{i=1}^h P_(K_i) (2^(S_(i-1))-2^(S_i)) mod 2^M.
+
+For 2h runs, take S_h=M for the formula and allow every increasing
+K_1,...,K_h and S_1,...,S_(h-1) with K_h+S_(h-1)<M. The omitted
+terminal factor has 2-adic valuation M. For 2h+1 runs take increasing
+S_1,...,S_h with K_h+S_h<M; the final odd block uses the remaining
+letters and its final factor also vanishes. These are disjoint
+descriptions of exactly the indicated words. The single-run all-odd
+case equals 2^M-1 and misses the range.
+
+For h>=2 split the sum after d=floor(h/2) terms, fixing S_d. The
+recursive build and probe lists cover all left and right choices having
+that intermediate number of even letters. The join additionally tests
+K_d<K_(d+1). If the right partial sum is R, an acceptable left sum
+belongs to [1-R,2^B-R] modulo 2^M. This single cyclic interval has
+2^B elements and touches at most two aligned buckets of that width.
+Inspect both buckets and retain exactly those joined sums whose full
+canonical residue is <2^B. h=1 is handled by direct enumeration. The
+oracle keeps all M low bits, so native unsigned wraparound modulo
+2^128 is harmless for the production M<=107. Capacity uses vectors,
+and the largest per-split build list has <M^3 entries on these rows,
+well below signed 32-bit indexing. The oracle sorts its full output
+and checks exact distinctness. It uses literal shortcut steps in GMP
+for the physical forward values and descent to the verified region.
+
+The comparison script matched all four sorted lists element by element
+with the pinned positive GMP callbacks. As additional tests, it scanned
+every odd integer directly on 16 smaller rows with two through five
+sequences, and used another inverse run-composition routine on the
+production two- and three-sequence rows. The one-sequence test also
+enumerated the 131,072 starts and followed their literal steps.
+
+  r     starting residues/starts     endpoints >=2^144     most extra steps
+  1                      131072                 32590                  734
+  2                        1033                    13                  422
+  3                      107646                    65                  519
+  4                      173763                     6                  399
+  5                     1246845                     2                  501
+
+The production singleton and pair parity searches were replayed with
+the published source, distinct from the independent predecessor oracle.
+They returned, respectively, 493,102,513 and 6,081,501 direct starts,
+both with zero survivors. The full parity trees have one reviewed
+production implementation. This audit does not claim a second full
+implementation or a formal proof of those trees.
+
+Reproduction
+
+In the companion repository, use the same pinned upstream checkout
+as in the 135-minimum README. The following performs the independent
+coefficient, residue, native/GMP, and all-production-list comparisons.
+
+  python3 collatz_research_135/independent_implementation_check.py \
+    --repo collatz-m130-k23-records --prior collatz_research_cycle
+
+To run the stand-alone predecessor enumeration without upstream sources:
+
+  g++ -O3 -std=c++17 collatz_research_135/independent_local.cpp \
+    -lgmpxx -lgmp -o /tmp/check135local
+  /tmp/check135local 2 92 94
+  /tmp/check135local 3 92 97
+  /tmp/check135local 4 90 103
+  /tmp/check135local 5 89 107
+
+An optional fourth argument names a text file for the complete sorted
+residue list. The JSON and parity-node production replay use the
+separate commands in the 135-minimum README.

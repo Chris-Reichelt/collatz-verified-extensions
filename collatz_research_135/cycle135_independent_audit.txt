@@ -1,0 +1,147 @@
+Independent source audit and replay of the 135-minimum exclusion
+
+The new argument excludes the single (K+L,K) pair left by the previous
+135-minimum frontier, under the hypotheses of that certificate. Together
+with the earlier exclusions the lower bound becomes 136 local minima
+for a nontrivial positive cycle of the shortcut map. This audit covers
+the new finite argument. It uses the stated prior cycle results, the
+external verified initial range and the prior analytic estimates. It
+supplies neither a new proof of those inputs nor a Lean verification of
+the 135-minimum theorem.
+
+Materials and replay
+
+cycle135_proof.txt SHA256
+7bc4966f07d28751de49b8ec7a53f386547e79ace27cd3bb808078a14a9ab6a8
+audit135.py SHA256
+d24b2bf206f2075fa9229d040d0a96afec2067340fbc94dde95fa41424be1e88
+verified_135.json SHA256
+dedfc2bb174911c3a885a1bbbb293f96ecef00677bcc48369a5ee2223c4a38f2
+
+I compiled and ran the checker from its five recorded sources and
+compared the entire independent JSON result byte-for-byte to the
+reference. It matched, including every source, constants and class-table
+hash. The run used the published audit134.py with hash 9e2b06713af11286
+(full hash in the JSON) from companion checkpoint 1f52cd27961bc263d7b894a1cea487b1bb98452b.
+The production driver now pins this published version. A previous
+scratch-only pin referred to the same arithmetic with a different
+default command-line input directory.
+
+Cycle decomposition, local gates and rotations
+
+The two segment bounds for a putative second small minimum require
+only a bound on each endpoint and the two segment lengths. The bound
+148 B E^2 applies to the odd run ending at any odd cycle minimum <2^B.
+Thus gate_at applies after rotation to ANY anchor <2^81. Relative to a
+fixed such anchor the only other small positions can be its immediate
+neighbors, and they cannot both be small because their separation is
+two. In the adjacent case calling the second member y makes the first
+member w its predecessor. Anchoring at w proves the gate at y+6 and
+anchoring at y covers through y+133. The singleton target is y+7.
+
+If N<M, N includes the r odd runs and at least r-1 even steps. Thus
+the total odd count is <=M-r and at least r even steps elapse by the
+target. The written inequality for v=log2(x+1) follows by taking
+logs in (3/2)^k(x+1)=2^l x_next+1 and allowing one eps for replacing
+log2 x_next by log2(x_next+1). All exponent and cutoff tests have the
+required inclusive direction. At N>=M the M-bit prefix must have at
+most 2r-1 runs. An all-odd prefix requires x congruent to -1 mod 2^M
+and has no representative in the interval.
+
+I checked the lifetime and order of all five GMP callback sites in
+the pinned scanner. Every positive residue is tested intact before the
+temporary is overwritten. No other comparison in that source triggers
+the callback. The r=2 query uses the GMP path, with its small-window
+filter disabled. For the other rows the cumulative odd/even lengths
+are strictly increasing, with room for the nonempty final run. The
+even-ending words are included by the sentinel final shift M. Larger
+words in the same query are included by the corresponding 4/5, 6/7 and
+8/9-run loops. The table P[K]=(2/3)^K mod 2^M and the signed shifts
+in the GMP predicates give precisely the initial parity-word residue,
+as follows by reversing the odd and even blocks. In the truncated
+meet-in-the-middle filter each shifted term loses a fraction of a
+2^(B-8) unit. For a true hit the sum of the truncated terms, shifted
+by the indicated offset (2, 3, or 4), lies in [0,512) modulo 2^(M-B+8).
+Splitting this sum into two blocks therefore allows exactly the two
+possible complementary high keys (carry zero or one). Key collisions
+are resolved by traversing actual entries and then testing in GMP.
+At M<=107 all hash-table sizes and indices are within their native
+widths. For the 8/9-run table, at a fixed second cumulative even
+length S the number of entries is 2(S-1) binom(M-S-4,2), at most
+4 M^3/27 < M^3/4. Across a whole query there are fewer than
+sum_{i=0}^8 binom(106,i) words, comfortably below 2^63.
+
+The accepted callback reconstructs a whole odd run and strips every
+following factor of 2. GMP bit length <=144 is exactly x<2^144,
+and <=71 is exactly x<2^71. Termination of each enumerated high case
+in the verified region is checked, independent of any bound on the
+stopping times of other integers. For one run, k=v2(x+1), so odd d
+and 2^k d<=2^98 give all candidates with k>=81, including k=98.
+The bound for k<=80 excludes the rest by directed log arithmetic.
+
+As an extra independent check I enumerated all compositions of the
+94-bit word with at most two cuts, and all compositions of the 97-bit
+word with at most four. Starting from terminal residue zero, reversing
+a block of length j applies 2^j x for even and (2/3)^j(x+1)-1 for odd,
+modulo 2^M. This directly yielded 1,033 and 107,646 starts below their
+cutoffs, respectively. Exact forward evaluation yielded 13 and 65
+large endpoints, zero unresolved, with maximal extra lengths 422 and
+519. This independent word enumeration did not use the scanner's
+meet-in-the-middle filter. The larger r=4 and r=5 rows were checked
+by source inspection and by replay of the supplied scanner.
+
+Shifted log and directed search
+
+For the pair, w=(y-a)/beta and 2^l y+1=3^k(w+1)/2^k. The complete
+w-to-y log contribution is log(y/(y-a)). The remaining full prefix
+ending at x_j contributes log(1+D/y); combining its endpoint with
+1+1/x_j and the peeled factor gives log((y+D+u)/(y-a)).
+Each interior correction log(1+1/x_i)-log(1+1/peak_(i-1)) lies in
+[0,2^-g_i]. The final negative term has magnitude <=2^-g_n because
+peak_n>=x_n. During odd steps D+u stays fixed, and during even steps
+it increases to the next minimum's endpoint value. For the complementary
+bound on an even prefix, D is already its value at the next minimum,
+and all the subsequent whole sequences have total contribution <=R_(j+1).
+This proves the stated lower and upper intervals with the appropriate
+j, H and sigma in both modes.
+
+The congruence on y follows from divisibility of 2^l y+1 by 3^k.
+The bounds on w imply k<=81 and l<=60. The rational generator performs
+a ceiling on lower and a floor on upper cutoffs; replacing an overly
+large odd modulus by 2^82+1 leaves only its original representative in
+the search interval. The shift a is strictly positive in this mode.
+The singleton has the separate initial bound y<2^74.
+
+For each node the initial and current integer vary affinely in the same
+nonnegative parameter. The slope is odd, so substituting v=c+2v' with
+c=bit XOR (z mod 2) partitions the interval without loss. Odd onsets and
+descending even phases need only the recorded maximum-state tests. A
+viable partial path through these short prefixes stays >=y, including
+its intervening even states. Seven applications of the D recurrence
+give D<8, u<2, D+u<10 independently of whether w was smaller than y.
+Consequently capping the table at 8F cannot eliminate a viable state;
+the downward coefficient for the lower endpoint and upward coefficient
+for the upper endpoint, with their indicated integer padding, are safe.
+Every coefficient denominator is checked positive by the generator.
+The direct routine starts again at y, tests complete runs exactly and
+switches to GMP before multiplying when needed. Every optional further
+gate through index 12 is a known 144-bit gate. A native completed run
+cannot reach the final 144-bit threshold.
+
+At nodes with at least 33 representatives the spacing is <=2^81/32;
+the singleton uses width <2^74. These give the stated bounds on t;
+a child state is <2^126 by the per-step growth inequality. Thus a descent
+to an already-required 144-bit target cannot occur in a branching node.
+All native shifts actually evaluated have exponents below 128 (the
+last-target disjunctions short-circuit); their operands and the
+coefficient products stay within the documented widths. Nonzero
+arguments to ctz follow from x+1>0 and 3^k d-1 positive even. In a
+native direct step, stripping at least one factor of two returns a
+minimum small enough that its next increment is safe. The number of nodes
+and exact direct starts is also bounded well below 2^128 by depth <=75
+and at most 4,860 parameter pairs.
+
+The independent full replay gave 541 pair classes, 761,730 nodes,
+6,081,501 direct candidates and zero survivors. The singleton gave
+one class, 65,697,989 nodes, 493,102,513 direct candidates and zero
+survivors. I found no gap in the conditional exclusion.

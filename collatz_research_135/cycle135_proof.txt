@@ -1,0 +1,203 @@
+A conditional exclusion of positive Collatz cycles with 135 local minima
+
+1. Prior inputs and the two arrangements
+
+Apply the companion's m=135 frontier certificate, its 22 checked prefix
+rows, the all-positive-state threshold 2^71 from Barina's computational
+verification, the two-ended growth bounds using the Bennett–Bugeaud–
+Mignotte 3-adic estimate identified in padic_endpoint.txt, and
+Laurent's infinite-tail comparison. The previous finite-interval
+enumeration, lattice determinant and exclusion of the doubled lattice
+point leave precisely
+
+  p = K+L = 325919355854421968365,    K = 205632218873398596256.
+  lambda = p log(2) - K log(3) > 0.
+
+Here K,L count odd/even steps of the shortcut T, and all logarithms
+without subscript are natural. The present calculation eliminates this
+last pair. Combined with the companion's earlier exclusions this gives
+at least 136 local minima in any nontrivial positive periodic orbit,
+conditional on those inputs. The m=135 numerical proof is not in Lean.
+
+Index odd minima cyclically modulo 135. There is some x_0<2^81. From
+ANY anchor x_h<2^81, the split bound gate_at in audit135_frontier.py
+gives x_(h+j)>=2^81 for 2<=j<=6 and x_(h+j)>=2^144 for 7<=j<=133.
+Indeed the two segment bounds there use only x_h<2^81, the presumed
+upper bound on x_(h+j), the lengths j and 135-j, and K>=q_43. No
+property of the smallest orbit element enters these two upper bounds.
+Thus all other minima below 2^81 must be its two immediate neighbors.
+Both neighbors cannot be below 2^81 at once, since they are two
+positions apart. There is one such minimum or a pair of adjacent ones.
+
+2. Five cycle-specific predecessor bounds
+
+For 1<=r<=5, consecutive minima in the hypothesized cycle satisfy
+
+  x_(i+r)>=2^144  implies  x_i>=2^B,
+  where B is 98,92,92,90,89 respectively for r=1,2,3,4,5.
+
+Write v_i=log_2(x_i+1), delta=log_2(3), eps=1/(2^71 log(2)). If a
+sequence has k>=1 odd and l>=1 even steps, then v_next <
+v_current+(delta-1)k-l+eps. For r>=2 let N be the total number
+of odd steps in the r sequences plus all even runs except the last.
+If x_i<2^B and N<M, summation gives
+  v_(i+r) < B+(delta-1)(M-r)-r+r eps < 144.
+The last comparison is checked with integer log endpoints for these
+(r,B,M): (2,92,94), (3,92,97), (4,90,103), (5,89,107).
+
+If N>=M, the first M parity bits starting at x_i are odd first and
+have at most 2r-1 maximal runs. Every parity word determines a unique
+residue modulo 2^M by Terras's parity bijection. Since B<M, each such
+residue in [1,2^B) determines one possible starting integer exactly.
+The all-odd word has residue 2^M-1 and misses the range. The pinned
+upstream scanner enumerates the remaining words with 2 through 2r-1
+runs. short_gates.c retains its five GMP acceptance predicates and
+executes a callback on each positive residue. The r=2 query uses its
+GMP count_hits_t23_precomp; all jobs run on one thread. For each hit,
+compute the actual r successive minima exactly using the odd part of
+3^k d-1 from x+1=2^k d. If x_(i+r)>=2^144, iterate T until <2^71.
+A positive starting value reaching that verified region cannot occur
+on a nontrivial cycle. Every exception with a large endpoint reached
+the verified region. The hit / large / largest-extra-step counts are
+
+  r=2        1,033       13        422
+  r=3      107,646       65        519
+  r=4      173,763        6        399
+  r=5    1,246,845        2        501.
+
+For r=1 with B=98, the one-sequence inequality already gives v_next
+<144 when k<=80. For larger k list all odd d with 2^k d<=2^98,
+81<=k<=98. The 131,072 resulting starts include all possibilities;
+32,590 have endpoints >=2^144 and all reached <2^71 within 734
+further T steps. All descendant tests use integers. Reaching the
+verified region is required only for this explicitly enumerated subset.
+
+3. Gate arrays and the preceding sequence
+
+In the singleton case put y=x_0, the unique minimum below 2^81.
+The positional bounds and the target x_7>=2^144 imply lower exponents
+g_i, meaning x_i>=2^g_i:
+
+  i=1,...,6:    81,89,90,92,92,98.
+  i=7,...,133:  144.          i=134: 81.
+
+In the adjacent case let w=x_134 and y=x_0 be the first and second
+small minima in forward order. Applying the old positional bounds at
+w and y gives x_6,...,x_133>=2^144. Apply section 2 towards x_6:
+
+  i=1,...,5:    89,90,92,92,98.
+  i=6,...,133:  144.
+
+For the last sequence w to y with k odd and l even steps, put
+  beta=3^k/2^(k+l),    e=2^(-l),    a=beta-e>0.
+Then y=beta w+a and 2^l y+1 is divisible by 3^k. The log contribution
+of this sequence is log(2^(k+l)y/(3^k w))=log(y/(y-a)).
+Since w+1<=2^81, k<=81. Also 2^l y+1=(3/2)^k(w+1) and y>=2^71
+give l<=60. The audited finite generator uses all pairs 1<=k<=81,
+1<=l<=60. In the singleton case set a=0 and omit this last-sequence
+peeling.
+
+4. Shifted logarithmic residual
+
+Put n=134 in the singleton case and n=133 in the adjacent case.
+Let R_i=sum_{h=i}^n 2^-g_h and sigma=2^-g_n. For an initial prefix of
+t shortcut steps from y with s odd steps define D and u by
+  2^t x=3^s(y+D),     u=2^t/3^s.
+Both numbers are nonnegative and initially D=0,u=1. At an odd step
+D increases by u/3 and u is multiplied by 2/3. At an even step only
+u changes, doubling. In particular D+u is invariant across odd steps.
+
+For a prefix ending at a minimum x_j, telescope the per-sequence
+identity 2^(k_i+l_i)x_(i+1)/(3^k_i x_i)=(1+1/x_i)/(1+1/peak_i),
+where peak_i=2^l_i x_(i+1). With n and a as above, the result is
+  lambda = log((y+D+u)/(y-a))
+         + sum_{i=j+1}^n [log(1+1/x_i)-log(1+1/peak_(i-1))]
+         - log(1+1/peak_n).
+Here peak_n>=x_n and each bracket is between 0 and 1/x_i. The extra
+factor y/(y-a) is the last sequence w to y already peeled off when
+n=133. Therefore log((y+D+u)/(y-a)) is between lambda-R_(j+1)
+and lambda+sigma. The same is true throughout the odd run from x_j.
+
+During the subsequent even run, D+u is bounded above by its value at
+the following minimum, so lambda+sigma still upper-bounds the shifted
+log. For the lower log bound with H=D, note that D is unchanged up
+to x_(j+1). At x_(j+1) the contribution from the completed prefix
+is log(1+D/y), while the subsequent unpeeled whole sequences contribute
+at most R_(j+1). Hence log((y+D)/(y-a))>=lambda-R_(j+1). This gives
+the necessary inclusion interval
+  y >= (D+u+a)/(lambda_hi+sigma) - (D+u);
+  y <= a + (H+a)/(lambda_lo-R_(j+1)),
+where H=D+u during an odd run and H=D during the succeeding even run.
+These use z/(1+z)<=log(1+z)<=z for z>=0. At depth zero take D=0,u=1,
+j=0,H=1. The adjacent-case generator also intersects this interval with
+y in [2^71,2^81), y=beta(w+1)-e for w in [2^71,2^81), and the single
+residue y=-2^-l mod 3^k. The singleton initial upper bound is <2^74.
+
+5. Exhaustive directed parity search
+
+At t bits the representation is y=r+step*v, x=z+slope*v for v>=0.
+Initially r=z is the least residue and step=slope the odd modulus from
+section 3 (singleton uses 0 and 1). If 3^k exceeds 2^82+1 there can
+only be the representative v=0 in the initial interval; the generator
+can substitute 2^82+1 for the step without changing that set.
+The child of parity bit b is obtained by v=c+2v', c=b XOR (z mod 2).
+Set r'=r+c*step, step'=2*step, z'=T(z+c*slope); slope' is 3*slope
+when b=1 and slope otherwise. This partitions all representatives.
+The first bit must be odd. At an odd run onset the current state must
+reach its new positional gate. During an even run its following state
+can only decrease further before the next minimum, so must already
+reach the next gate. The search uses the node's maximum state for these
+two necessary tests, admitting an overestimate if its parity differs.
+
+At most 32 feasible representatives in a node triggers exact direct
+checking of every starting integer, from its beginning, for the next
+six (pair) or seven (singleton) target gates. Intermediate native overflow
+is handled before multiplication using GMP. When GMP is needed the test
+can also check the subsequent 144-bit gates through index 12. A native
+128-bit computed minimum at the 144-bit target fails it automatically.
+No modulo-3 filter on the singleton or inferred primality is required.
+
+During a viable search prefix all current iterates are >=y: each
+forward minimum after y that can be visited is >=2^81 and y<2^81.
+This does not require w>=y, because w lies far outside the search.
+At the start of any visited odd run u=(y+D)/x <=1+D/y. Across that
+run D increases by u_start*(1-(2/3)^k) <=1+D_start/y. With y>=2^71,
+the at most seven visited odd runs give D<=sum_{i=0}^6(1+2^-71)^i<8.
+Thus u<2 on viable prefixes and D+u<10. Each integer node with more
+than 32 representatives has 32*step<=2^81. In the pair case this
+gives t<=74 since step>=3*2^t, and in the singleton case y<2^74
+gives t<=69. A computed child has at most 75 bits. Its state is
+bounded by (2^81+1)(3/2)^75<2^126, using T(x)+1<=(3/2)(x+1).
+Thus reaching the 144-bit minimum within the branching section is
+impossible. At a branching node, vmax>=32, so slope <=max_state/32;
+updates including 3*(z+c*slope)+1 are safe in unsigned 128 bits
+because z+c*slope<=max_state. Initial/generated r, step and bound
+divisions are within width. In a direct native step the next minimum
+is <=(2^128-1)/2, so its new x+1 fits. 3^80 fits in 128 bits. The
+full binary tree per initial class has depth <=75; counts of direct
+tests per node <=32 and <=81*60 initial pair classes keep the count
+sums safely inside the unsigned 128-bit counters.
+
+6. Integer arithmetic and observed counts
+
+Let F=2^52 and J=2^32. Accumulate d from floor(F*2^t/3^(s+1)) at
+odd steps. Then d/F<=D<=(d+s)/F. The terms may be capped at 8F
+and any updated d>=8F discarded, since D<8 on viable nodes. Use
+vup=min(8F,ceil(F*2^t/3^s)) to bound u upwards on viable nodes.
+Let al=floor(Fa), ah=ceil(Fa); define
+  A=floor(J/(F*(lambda_hi+sigma))),
+  B_j=ceil(J/(F*(lambda_lo-R_(j+1)))).
+A safe integer lower bound is
+  max(0, floor((d+vup-1+al)*A/J)-16),
+since vup-1<=F*u and D+u<10. A safe upper bound is
+  floor((d+s+1+ah+(last_bit_odd?vup:0))*B_j/J)+2+floor(ah/F).
+The additional constants cover rounding and the outer addition of a.
+All denominators are positive and A,B_j<2^55. The coefficient products
+fit in 128 bits from a<1025, d<8F, vup<=8F and s<=75. Exact rational
+1024-bit log enclosures come from the pinned previous auditor.
+
+The adjacent case produced 541 parameter classes, 761,730 parity nodes,
+6,081,501 direct candidates and zero survivors. The singleton case
+produced one class, 65,697,989 nodes, 493,102,513 direct candidates
+and zero survivors. These exhaust both arrangements of small minima.
+Reproduction instructions and source hashes accompany the result JSON.

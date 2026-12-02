@@ -1,0 +1,4 @@
+r=2 B=92 M=94 hits=1033 trajectories=1033 reached_144=13 unresolved=0 max_extra_steps=422
+r=3 B=92 M=97 hits=107646 trajectories=107646 reached_144=65 unresolved=0 max_extra_steps=519
+r=4 B=90 M=103 hits=173763 trajectories=173763 reached_144=6 unresolved=0 max_extra_steps=399
+r=5 B=89 M=107 hits=1246845 trajectories=1246845 reached_144=2 unresolved=0 max_extra_steps=501
