@@ -1,0 +1,126 @@
+A pruned physical first-exit shift at the cubic scale
+
+Let T(n)=n/2 on even positive integers and (3n+1)/2 on odd ones.
+Use unit sources n>=2 (3 does not divide n). T preserves units. The
+omitted unit 1 is on 1,2,1. Nonunits reach a unit after an initial
+halving chain and one odd step. Boundedness below permits any finite
+positive cycle.
+
+1. Finite first exits and a minimal ancestor
+
+For each source n define F(n) as the first iterate strictly above n^3,
+if it exists. Compute it by following the orbit until it exceeds n^3
+or repeats a state at most n^3. This always terminates. Each edge n->H
+has n^3 < H <= (3n^3+1)/2 <= 2n^3, since the crossing is an odd step.
+In particular the graph is acyclic and has outdegree at most one. An
+unbounded orbit crosses every successive cube, giving an infinite
+F-chain. Conversely an infinite F-chain is an unbounded subsequence
+of the actual orbit. Call an F-chain of j edges a tower of length j.
+
+For each H in the vertex set let b(H) be its smallest F-ancestor,
+including H. All candidate ancestors are <=H, and forward F-iteration
+increases, making b(H) computable without an orbit-boundedness premise.
+If H has parents, keep only the last edge on the route from b(H) to H.
+Its parent is unique by determinism. Equivalently, choose the parent
+with smallest b-label. A lowest label cannot occur at two parents:
+its unique orbit to H has just one last edge. A vertex without parents
+has b(H)=H. The resulting graph has indegree and outdegree at most one.
+Every connected component is a finite path (possibly a singleton) or
+a one-sided infinite path. Backward iteration strictly decreases.
+
+Along an original F-chain, b never increases, so on an infinite chain
+it eventually stabilizes. Once b(F(n))=b(n), the one route from that
+common ancestor reaches F(n) from n, so this edge is kept. Every
+infinite F-chain thus has a complete retained tail. Along the entire
+route b(H)->H, all intermediate labels equal b(H): the ancestor sets
+are nested and all contain b(H). Hence the whole route is retained.
+
+It is also a longest tower ending at H. For any j-edge route u->H
+with j>=1 we have H>u^(3^j). A k-edge route from b=b(H) to H has
+H<=2^((3^k-1)/2)b^(3^k)<=(sqrt(2)b)^(3^k). If k<j, b<=u and
+sqrt(2)u<u^3 (u>=2) give H<u^(3^j), a contradiction. Consequently
+pruning preserves the maximum tower length at EACH endpoint, including
+length zero. This conclusion compares all heights and uses the cube
+overshoot bound, beyond acyclicity and monotonicity of b alone.
+
+2. The forward operator and its critical normalization
+
+For a retained edge n->H let g(n)=3^q/2^t, with q odd inputs in the
+t actual T steps to H. The positive affine identity is
+
+  H = n g(n) P(n,H),   P(n,H)=product_(odd inputs x)(1+1/(3x)).
+
+Along every finite tower its concatenated T segment is simple. Each
+successive exit is a new overall record (all preceding blocks peaked
+at earlier exits), so no earlier repeat can precede its last vertex.
+By ../global_audit/reciprocal_gain.txt there is one absolute K such
+that the product of the correction factors on any such whole segment
+is in [1,K]. This bound applies across arbitrarily many edges at once.
+
+For p>=2 define the FORWARD shift on unweighted ell^2 of the vertices
+
+  S_p e_n = g(n) (n/H)^(p/2) e_H   on a retained edge n->H,
+  S_p e_n = 0                       when there is no retained edge.
+
+This is the forward adjoint representation of the gain-weighted
+composition on ell^2(n^p). At p=2 its coefficient is P(n,H)^(-1).
+Let J e_n=e_H on retained edges and zero elsewhere. The images of
+nonterminal basis vectors are distinct. Define d(v) as the product of
+critical coefficients from the initial vertex of its retained path
+to v, with initial value one. All values are between 1/K and 1, even
+on an infinite path, since each initial segment is simple. The diagonal
+operator B e_v=d(v)e_v is bounded with bounded inverse, and
+
+                          S_2 = B J B^(-1).
+
+Thus S_2^j tends strongly to zero (on every fixed ell^2 vector) iff
+all positive orbits are bounded. Indeed, if each retained path is
+finite, powers of J eventually kill each basis vector, and uniform
+contractivity extends this to every ell^2 vector. An infinite retained
+path gives a basis vector of J whose iterates all have norm one; the
+corresponding S_2 iterates have norms >=1/K. By Section 1 the existence
+of such a path is equivalent to a physical unbounded orbit. The forward
+orientation is necessary for this conclusion.
+
+The following are equivalent:
+ (i) r(S_2)<1;
+ (ii) the retained shift is nilpotent;
+ (iii) all original towers have uniformly bounded length;
+ (iv) there are finite constants C>=1 and d>=0 with M(n)<=C n^d
+      for every unit n>=2, where M(n)=sup_j T^j(n).
+
+In fact ||J^j|| is one if some retained path has j edges and zero
+otherwise. Similarity and preservation of maximum depths give (i)-(iii).
+If every tower has length <=L, its last vertex v satisfies
+v<=(sqrt(2)n)^(3^L). The original orbit never exceeds v^3 after v;
+all preceding iterates were <=v. This gives (iv). Conversely a j-edge
+tower has n^(3^j)<H<=M(n) for j>=1. Under (iv), 3^j is then
+at most d+log_2 C since n>=2. The comparison makes no assertion that
+orbitwise boundedness implies any uniform polynomial peak bound.
+
+3. Supercritical compactness without a boundedness conclusion
+
+For p>2 write epsilon=p/2-1. The coefficient on n->H is bounded by
+(n/H)^epsilon <= n^(-2 epsilon). Distinct retained edges have distinct
+images, so deleting all edges from sources >N costs at most N^(-2
+epsilon) in operator norm. Thus S_p is a norm limit of finite-rank
+operators and is compact. On j consecutive edges the product is at
+most (n/H_j)^epsilon <= 2^(-epsilon(3^j-1)) for j>=1. The norm of
+S_p^j is bounded by the same expression, so r(S_p)=0. Both results
+hold independently of the existence of an infinite retained path:
+fast growth of its endpoint forces the weight to shrink. In particular
+this quasinilpotence does not establish boundedness. At criticality,
+strong stability itself is precisely the outstanding orbit problem.
+No contraction at criticality or empty first-exit band is proved here.
+
+Relation to D(Y). A raw cube exit from n need not have g^3>=H^2:
+it is also necessary that H>=n^3 P(n,H)^3. Thus the graph is a
+small-source first-exit construction, not an identification of each
+of its edges with a qualifying D(n^3) witness. The infinite-tower
+criterion uses actual unbounded trajectories, not that identification.
+
+Finite exact checks: python3 global_stopped/check_cube_exit_shift.py
+from repository root. The check includes genuine Collatz first exits,
+a relaxed threshold to exercise nonempty arithmetic paths, and a
+separately labeled artificial cubic-height graph with merges. These
+finite examples do not certify any infinite-scale conclusion.
