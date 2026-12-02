@@ -1,0 +1,43 @@
+The last-even-run split at the unresolved m=135 lattice point
+
+Here K=q_43, K+L=p_43 are the exact remaining step totals established
+in cycle135_frontier.txt. Write lambda for the corresponding fixed
+positive log form, and choose the global minimum as x_0. Positions
+2,...,6 obey x_j>=2^81, positions 7,...,133 obey x_j>=2^144, and
+x_1,x_134 may be smaller. The three remaining reciprocals are each
+<=1/x_0, which implies
+  x_0 <= 3/(lambda_lower-5*2^-81-127*2^-144)
+       < 34506714723241848137926 < 2^75.
+In fact, x_1 and x_134 cannot both be <2^81: rotate the split estimate
+to x_134 as start at cap 81; x_1 is two positions later, whose split
+gate is 81. This observation does not force either individual neighbor
+to the 144-bit cap.
+
+Let k,l denote the last odd and even run lengths. Its last peak is
+2^l x_0. The exact residual identity at a minimum reached by a prefix
+with parameters D,u can be written
+  lambda = ln((x_0+D+u)/(x_0+2^(-l))) + sum of later positive terms.
+Consequently fixing l removes the terminal correction as an
+uncertainty; for l>=74 that correction is already <=2^-145.
+
+If 1<=l<=73, the exact sequence relation 3^k d=2^l x_0+1<=2^148
+with d>=1 yields k<=93 since 3^94>2^148. This is much smaller than
+the generally applicable terminal 3-adic bound. Nevertheless it does
+not by itself close the original chain estimate: U(81,134) is already
+488092444794573955582 whereas q=205632218873398596256. Even deleting
+the last odd run altogether from that particular upper bound leaves too
+much room. In the two-cut tests that would be needed to reuse the
+six-minimum search directly, substituting the improved terminal bound
+93 gives the following right sides (all above q):
+  position j    trial bit cutoff b      sum of both segment upper bounds
+      1                     81          307952045914330739303
+      6                    144          307952045914330739366
+    134                     81          307952045914398171710
+These use the same formulas and table U as audit135_frontier.py.
+
+The long-last-even-run case controls the terminal correction but does
+not force the near-start reciprocal sum or the position-six gate used
+by prefix134.cpp. For short l the displayed formula and parity alone
+also leave those gates open. An additional argument could condition
+on the lengths of the early or terminal runs and apply new positional
+bounds. No such case enumeration or full m=135 exclusion is claimed.

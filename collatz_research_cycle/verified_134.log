@@ -1,0 +1,31 @@
+{
+  "status": "PASS conditional exclusion of m=134, extending published m<=133",
+  "finite_intervals": 219,
+  "threshold_filtered": 37,
+  "other_intervals_closed_by_existing_bounds": 181,
+  "newly_closed_index": 43,
+  "K_upper_before_refinement": 307952045914398171629,
+  "K": 205632218873398596256,
+  "K_plus_L": 325919355854421968365,
+  "q_next": 7736332199829210068325,
+  "tested_gate_positions": 133,
+  "smallest_gate_margin": 11336110432723876782,
+  "gate_ranges": {
+    "1..4": 81,
+    "5": 91,
+    "6..133": 144
+  },
+  "tail_t": 364,
+  "tail_numerator": 120920433433447500729808664963616334507457642496,
+  "tail_denominator": 37576681324381331646231689548629392438010920782533117931316655544515344401833735095419183974156299248510959616,
+  "reciprocal_start_upper": 11447831636821590943014,
+  "parity_search": {
+    "nodes": 188892260,
+    "max_depth": 67,
+    "direct_nodes": 31542375,
+    "candidates": 46978771,
+    "rejected": 46978771,
+    "survivors": 0
+  },
+  "scanner_sha256": "49f2dd353b96e7b2fab86bf101394b2e5d62ccde060d2387d6ea115ac73960ea"
+}

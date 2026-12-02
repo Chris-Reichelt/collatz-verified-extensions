@@ -1,0 +1,143 @@
+An exclusion test using the positive cycle logarithm in both directions
+
+Scope. Assume the 22 verified prefix rows, the cycle product and growth
+inequalities, Barina's verified threshold, Laurent's tail estimate and the
+3-adic endpoint estimate appearing in the companion release. Its result
+covers m<=133 already. The argument below concerns exactly m=134.
+
+Let x_i be the successive odd local minima in a hypothetical cycle,
+with positive odd and even run lengths k_i,l_i, and x_m=x_0. Denote
+K=sum k_i, L=sum l_i, p=K+L and Lambda=p ln 2-K ln 3>0. Then
+Lambda<sum_i 1/x_i. Choose x_0 to be a minimum of the entire cycle.
+The intervening values in each odd/even sequence are at least the
+smaller endpoint. Consequently every iterate is >=x_0. In particular
+x_0>=2^71. A positive nontrivial cycle has x_0>1.
+
+The release's continued-fraction, forward-chain, multiple-minimum and
+3-adic end-of-chain tests extend verbatim to m=134. They rule out every
+finite interval except index 43, and the Laurent bound with 2^134 in the
+numerator rules out the infinite tail. At index 43 they give
+
+ q=205632218873398596256 <= K <= 307952045914398171629 < 2q.
+ Q=q_44=7736332199829210068325, p_43=325919355854421968365.
+
+From the cycle reciprocal sum and the lower endpoint of that interval's
+logarithmic form, x_0<2^81. Let U(B,j) be the recorded forward-chain
+upper bound for the total odd steps in j sequences starting at <2^B.
+For fixed Q put P(B)=148 B max(12,bit_length(Q)+2)^2, the proved
+3-adic upper bound on the final odd run arriving at an odd minimum
+<2^B. If x_j<2^b for 1<=j<m, splitting the cycle there implies
+
+ K <= min(U(81,j),U(81,j-1)+P(b))
+    + min(U(b,m-j),U(b,m-j-1)+P(81)).
+
+The two segments end at x_j and x_0 respectively. Comparing the right
+side to q at every position with b=81 (j=1,...,5) and b=144 (j=6,...,133)
+proves the following necessary lower bounds.
+
+ x_1,...,x_5 >= 2^81 and x_6,...,x_133 >= 2^144.
+
+The classical one-sequence inequality v_6<delta v_5-1+eps for
+v=log_2(x+1), delta=log_2(3), further forces x_5>=2^91:
+delta*91-1+eps<144. Denote these lower gate exponents by
+g_1=...=g_4=81, g_5=91, g_6=...=g_133=144, and define
+R_j=sum_{i=j}^{133} 2^(-g_i) for j>=1.
+
+The cycle from this interval must actually have p=p_43 and K=q.
+Put lambda=p_43 ln 2-q ln 3>0. From the gates,
+Lambda<=2^-71+R_1. Now
+ |q Lambda-K lambda| <= q(2^-71+R_1)+307952045914398171629*lambda < ln 2.
+But q Lambda-K lambda=(q p-K p_43)ln 2, an integer multiple of ln 2.
+Coprimality of p_43 and q, with q<=K<2q, gives the claim. The exact
+1024-bit rational log intervals in the checker verify the strict
+inequality and enclose this specific lambda, now equal to Lambda.
+Moreover Lambda<1/x_0+R_1, so x_0<=1/(lambda_lower-R_1)<2^74.
+
+Telescoping at a local minimum. Write peak_i=2^l_i x_(i+1).
+The exact odd/even sequence relation implies
+  2^(k_i+l_i)x_(i+1)/(3^k_i x_i)=(1+1/x_i)/(1+1/peak_i).
+For a prefix to x_j with t compressed steps and s odd steps, write
+  2^t x_j=3^s(x_0+D),     u=2^t/3^s.
+Summing the remaining log sequence contributions and pairing the two
+terms involving each subsequent minimum gives exactly
+  lambda = log(1+(D+u)/x_0)
+         + sum_{i=j+1}^{133} [log(1+1/x_i)-log(1+1/peak_(i-1))]
+         - log(1+1/peak_133).
+Each paired term lies in [0,1/x_i], since peak_(i-1)>=2x_i. The
+last peak is >=x_133>=2^144. If sigma=2^-144, the identity thus bounds
+log(1+(D+u)/x_0) between lambda-R_(j+1) and lambda+sigma.
+
+For an individual step, D grows by u/3 at an odd step, and is
+unchanged at an even step. Meanwhile u is multiplied by 2/3 or 2,
+respectively. D+u is invariant throughout an odd run. Thus the bounds
+at x_j still apply to D+u after any known prefix of its odd run.
+In the even run following x_j, the current D+u is at most its value
+at the next minimum; its lower bound on x_0 still applies, using the
+identity at that next minimum. If the next minimum is x_0 itself
+this statement would require a cyclic convention: our search visits
+only the first six runs, strictly before that case. For the upper
+bound during this even run use the completed prefix log(1+D/x_0).
+The remaining complete sequences start at x_(j+1), so their log sum
+is <=R_(j+1), independent of how many even steps still precede it.
+
+Writing lambda_lo,lambda_hi for certified bounds, every retained prefix
+after at least one bit satisfies the necessary conditions
+  x_0 >= (D+u)/(lambda_hi+sigma) - (D+u);
+  x_0 <= H/(lambda_lo-R_(j+1)),
+where H=D+u if the last known bit was odd and H=D otherwise.
+These follow from y/(1+y)<=log(1+y)<=y for y>=0. Candidate intervals
+inherit all constraints from their ancestors in the binary search.
+
+Parity enumeration. For a t-bit prefix all positive starts are among
+ x_0=r+2^t v,    x_t=z+3^s v  (v a nonnegative integer),
+where 0<=r<2^t. Initially r=z=s=t=0. For next parity e in {0,1},
+let c=e XOR (z mod 2). Then v=c+2v', so r'=r+c2^t, and
+z'=T(z+c3^s), with parity e as required. These children exhaust the
+prefix. The first bit must be odd; the algorithm imposes no residue
+modulo 3. A running integer interval for x_0 yields the exact lower and
+upper feasible v by outward division. At most two such v are checked
+directly as full starting integers. Starting with x_0 in [2^71,2^74],
+75 parity bits always suffice for uniqueness. At t<=75, all iterates
+for such starts are <2^121 by T(n)+1<=(3/2)(n+1), thus a first return
+to a minimum with the 144-bit gate cannot occur during this search.
+At an odd run transition x_t must satisfy its new minimum gate. During
+an even run every current iterate must be at least the succeeding
+minimum gate, since the remaining evens only decrease it.
+
+Fixed integer rounding. F=2^60. For an odd step maintain d by adding
+floor(F 2^t/3^(s+1)), for even steps add zero. Then
+  d/F <= D <= (d+s)/F.
+The terms can be capped at 4F: if the accumulated d>=4F, then D>=4
+and the branch is discarded. For a viable prefix its log contribution
+is positive and at most lambda, so D<=2^74 lambda_hi/(1-lambda_hi)<2.
+No capped term survives. The precomputed upper u integer
+  vup=min(4F,ceil(F 2^t/3^s))
+is valid for viable prefixes: x_t>=x_0 so u=(x_0+D)/x_t<2.
+In particular D+u<4. With J=2^32 put
+  A=floor(J/(F*(lambda_hi+sigma))),
+  B_j=ceil(J/(F*(lambda_lo-R_(j+1)))).
+The C++ prefix checker uses the integer lower bound
+  max(0,floor((d+vup-1)*A/J)-5)
+and the integer upper bound
+  1+floor((d+s+1+(last_bit_odd ? vup : 0))*B_j/J).
+Indeed vup-1<=F u, and the additive 5 covers subtraction of D+u.
+The positive slack on the upper side covers both divisions' rounding.
+All products use unsigned 128-bit arithmetic and remain below 2^128
+for t<=75 (3^75<2^119, the true orbit upper bound is <2^121,
+and the coefficient products are below 2^112). No floating-point
+decision participates. The final GMP checks compute each exact sequence
+by writing y+1=2^k d, advancing to the odd part of 3^k d-1, and checking
+the next necessary gate. A weaker gate of 81 is sufficient for x_5
+in that final check. The start can be discarded at its first violation.
+
+All checker counts refer to mathematical candidates in this relaxation,
+not to counterexamples. The final result needs zero unrejected starts.
+
+Count width. At depths t=0,...,11 the even branch cannot survive:
+(2^74+1)(3/2)^11<2^81, yet its first succeeding minimum must be at
+least 2^81. The first twelve branching steps are therefore forced odd
+unless a direct check already terminates the branch. At depth 73 the
+interval of starts has width at most 2^74-2^71<2*2^73, so at most
+two representatives remain. The traversal has at most 12+2^62-1 nodes,
+strictly less than 2^63. There are at most twice this many direct
+candidates. All reported 64-bit counters therefore avoid wraparound.

@@ -1,0 +1,43 @@
+Necessary exact step totals for m=135
+
+Use the hypotheses, notation, 22-row release and prefix search proved
+in cycle134_proof.txt. This is a separate conditional result for exactly
+135 local minima. It leaves one possible pair and gives no existence
+claim or full exclusion of m=135.
+
+The standard 219-interval check for m=135 and its Laurent tail eliminate
+every interval except index 43. There K<=488092444794641388082<3q,
+where q=q_43 and p=p_43. Choose x_0 to be a global minimum, <2^81.
+The same two-ended split inequality with the new m gives x_j>=2^81
+for 2<=j<=6 and x_j>=2^144 for 7<=j<=133. At j=0,1,134 use 2^71.
+Thus Lambda < 3*2^-71+5*2^-81+127*2^-144. The exact comparison
+q times this upper bound plus K_upper*lambda_hi < ln 2 forces
+(K+L,K)=a(p,q), as in the m=134 proof. Here a=1 or 2.
+
+If a=2, the same split inequality can use the stronger lower K>=2q.
+For j=1,...,5 it proves x_j>=2^81, and for j=6,...,134 gives
+x_j>=2^144. One classical step yields x_5>=2^91. With Lambda exactly
+2 lambda_43, the stronger reciprocal bound at the starting minimum
+is x_0<2^73. Therefore D<=2^73*Lambda_hi/(1-Lambda_hi)<2 for every
+viable prefix, and u<2 as before. The m=134 prefix checker may still
+use the larger initial search interval [2^71,2^74]. Regenerate its
+integer coefficients with the doubled lambda and all 135 gates,
+including the one new large terminal gate. All proofs of directed
+rounding, completeness, counter width and direct checks then apply
+as written. This rejects the double lattice point. The verified results
+are 21,196,571 directly checked starts and zero survivors in this branch.
+
+Thus a hypothetical 135-minimum cycle must satisfy exactly
+  K=205632218873398596256, L=120287136981023372109,
+  K+L=325919355854421968365.
+The single lattice point still needs additional constraints. In that
+branch the split argument leaves both neighbors of the chosen global
+minimum potentially small. The six-minimum gates needed by the m=134
+search have not been established.
+
+Reproduce with the same paths and libraries as the m=134 certificate:
+
+  python3 collatz_research_cycle/audit135_frontier.py \
+    --release collatz_release --repo collatz-m130-k23-records \
+    --output /tmp/collatz-135-frontier.json
+  cmp /tmp/collatz-135-frontier.json collatz_research_cycle/verified_135_frontier.json

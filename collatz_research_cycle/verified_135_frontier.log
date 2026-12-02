@@ -1,0 +1,23 @@
+{
+  "status": "PASS necessary condition only; m=135 itself remains open",
+  "finite_intervals": 219,
+  "threshold_filtered": 37,
+  "closed_by_existing_bounds": 181,
+  "only_interval": 43,
+  "old_K_upper": 488092444794641388082,
+  "allowed_K": 205632218873398596256,
+  "allowed_K_plus_L": 325919355854421968365,
+  "allowed_L": 120287136981023372109,
+  "ruled_out_K": 411264437746797192512,
+  "doubled_candidate_search": {
+    "nodes": 89696344,
+    "max_depth": 65,
+    "direct_nodes": 14568720,
+    "candidates": 21196571,
+    "rejected": 21196571,
+    "survivors": 0
+  },
+  "tail_power": 364,
+  "tail_numerator": 241840866866895001459617329927232669014915284992,
+  "scanner_sha256": "49f2dd353b96e7b2fab86bf101394b2e5d62ccde060d2387d6ea115ac73960ea"
+}
