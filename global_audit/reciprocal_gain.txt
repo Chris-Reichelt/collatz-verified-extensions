@@ -1,0 +1,109 @@
+An inverse-word proof of reciprocal summability and its first-exit consequences
+
+A simple segment is a finite shortcut Collatz path x_0,...,x_N with all
+N+1 states distinct. A unit is a positive integer coprime to 3. All
+constants below are independent of the segment, its length and its start.
+
+Theorem. For R>=3 put j=floor(log_6(R/3)), rho=(1+sqrt(3))/sqrt(8)<1.
+Uniformly on simple unit segments,
+  sum_{i:R<=x_i<2R} 1/x_i <= 18(j+1)rho^(2j/3)+j/R.             (1)
+In particular for kappa=-2 log(rho)/(3 log 6)>0 and 0<d<kappa,
+  sum_{i:x_i>=r} 1/x_i <= C_d r^(-d)       (r>=1).              (2)
+Both bounds also apply on infinite nonrepeating unit trajectories by
+taking limits of finite prefixes. An optional extension of (2) to every
+positive start adds at most 2/r from the initial nonunit halving chain,
+up to and including its first odd state. Its next state is a unit.
+
+1. A periodic majorant
+
+For a positive integer y coprime to 3 let M_j(y) be the largest gain
+3^q/2^j over all admissible j-letter inverse paths from y to positive
+units. A reverse even letter doubles y and an odd letter takes (2y-1)/3
+only when this is a positive unit integer. Set M_j(y)=0 at nonunits.
+For fixed j it is periodic modulo L=3^(j+1) on positive integers.
+
+Here is the exact residue count. On unit residues modulo 3^k the forward
+even branch z/2 (interpreted only as a ternary congruence) is a bijection.
+The forward odd branch (3z+1)/2 injects the unit residues modulo 3^k
+into the unit residues modulo 3^(k+1). For each specified word containing
+q odd letters, composition from a unit mod 3 to a unit mod 3^(q+1)
+therefore yields exactly two root residues; lifting to L preserves their
+normalized unit fraction 3^(-q). Conversely those residues permit each
+inverse division with a unit result. Integral positive allowed odd moves
+always produce positive integers. At the terminal congruence, every
+divide uses the next ternary digit, establishing periodicity as stated.
+
+Average over ALL integers in a period, denoted by mean. The normalized
+unit average dominates the all-residue average since M_j vanishes on
+multiples of 3. The maximum to power 3/2 is bounded by the sum of the
+3/2 powers over admitted words. The binomial theorem thus yields
+  mean(M_j^(3/2)) <= sum_q binom(j,q)3^(-q)(3^q/2^j)^(3/2)
+                   = rho^j.
+The power-mean inequality gives mean(M_j)<=rho^(2j/3).
+The strict contraction follows from (1+sqrt(3))^2=4+2sqrt(3)<8.
+
+2. Applying the mean to actual physical trajectories
+
+Remove the last min(j,N+1) states of the segment; they contribute at
+most j/R to (1). If x=x_i in the remaining portion then y=x_(i+j)
+is present. Distinct i give distinct y. For the actual block write
+g=3^q/2^j and y=g(x+D). Expanding the affine recurrence gives
+  D=sum_{t<j, x_(i+t) odd} 2^t/3^(number of odd inputs through t)
+      <= (2^j-1)/3.
+This holds at j=0 with empty sum. Since 3*6^j<=R, for R<=x<2R we
+have D<=x, so 1/x<=2g/y<=2M_j(y)/y. The endpoint y satisfies
+  A=R/2^j <= y < B=(2R+1)(3/2)^j
+by T(n)>=n/2 and T(n)+1<=(3/2)(n+1). Notice A>=3^(j+1)=L.
+For V>=L, an interval [V,2V) intersects at most V/L+2 whole
+period blocks. Nonnegativity therefore gives
+  sum_{V<=y<2V} M_j(y)/y <= (V/L+2)L mean(M_j)/V
+                            <= 3 rho^(2j/3).
+The range [A,B) fits into at most 3(j+1) consecutive octaves because
+B/A <=3^(j+1). Summing proves (1). Its right side is
+O((1+log R)R^(-kappa)); summing (1) on [r,2r),[2r,4r),... proves
+(2), with small r absorbed into the constant. The period comparison
+is only used where the physical interval length is at least L.
+
+3. Consequences for gain and the dyadic first-exit question
+
+For a simple segment u=x_0,...,x_N=H of gain g=3^q/2^N, write
+  H=u*g*P,    P=product_{i<N, x_i odd}(1+1/(3x_i)).
+Equation (2) gives 1<=P<=K for an absolute K, and P<=exp(C_d r^(-d)/3)
+if all input states exceed or equal r. In particular g>=H/(K*u) at
+every first exit on a unit orbit. This is a uniform linear comparison.
+
+Define D(Y) as in ../global_root/elementary_record_gain.txt for threshold
+g^3>=H^2. If D(Y)=0 then no positive unit start u with K^3 u^3<=Y
+ever exceeds Y: at a hypothetical first exit H>Y the path is simple,
+and H/(K*u)>=H^(2/3). If D(2^k)=0 for every sufficiently large k,
+choose the first such dyadic cutoff at least K^3 u^3 and above the
+fixed onset; this proves an O(u^3) peak bound for every positive unit.
+Every other positive start n reaches a first unit of size at most
+(3n+1)/2, unless the requested maximum occurs in the initial halving
+chain; the same order bound follows for all positive starts.
+
+By the strict-defect proposition in ../global_theory/gain_transport.txt,
+summability of the reciprocals forces only finitely many strict changes
+of the optimal source along any hypothetical divergent trajectory. Thus
+one fixed source eventually realizes all its subsequent maximal gains.
+The hypotheses of this application concern a nonrepeating unbounded
+trajectory, so it does not assert stabilization for a cycle run forever.
+
+Neither (1) nor (2) proves any empty physical exit band. A divergent
+orbit with linear-size record gain remains compatible with both bounds.
+
+Prior work. M. V. P. Garcia and F. A. Tal, "A note on the generalized
+3n+1 problem," Acta Arithmetica 90 (1999), 245-250, Proposition 1,
+equation (6), and Corollary 1 imply reciprocal summability on a
+divergent orbit by summing their power-saving window bound on dyadic
+intervals. In fact Lemma 3, with the last O(log R) points discarded,
+applies to finite simple segments. The above independent argument uses
+finite periodic inverse-word moments and gives an explicit exponent.
+https://matwbn.icm.edu.pl/ksiazki/aa/aa90/aa9033.pdf
+
+B. Nikzad, K. Frinkle and F. Bagherzadeh, "On Bounds for Reciprocal
+Sums and Residues in Collatz Orbits, and Their Consequences," preprint
+(2026), claims the much sharper constants 1 and 4/3 for its odd
+reciprocal sum and finite-path residue on simple paths with inputs >1.
+No result or numerical constant from that preprint is used here.
+https://hexagonmath.org/2611.00033v1

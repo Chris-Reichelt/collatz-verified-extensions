@@ -1,3 +1,7 @@
-# Formal lemmas and independent mathematical audits
+# Finite path proofs and independent mathematical reviews
 
-Lean verifies the coupled-climb theorem and the cubic source bound. The accompanying mathematical audits state the exact scope of the analytic and numerical results. Full Collatz convergence remains open.
+[ClimbShield.lean](ClimbShield.lean) proves that simultaneous binary and ternary congruences can protect every vertex of an initial climb from smaller sources within an explicit odd-step budget. [GainLocalization.lean](GainLocalization.lean) proves that an actual path from a positive source u to v with gain at least v^(2/3) must satisfy u³ ≤ v. Both use the shortcut Collatz map and count the odd steps of the actual iterates.
+
+Run `bash global_audit/verify.sh` from the repository root with Lean 4.35.0, leanchecker, leanexport, con-ron and Python 3 on PATH. The script rebuilds the required module, rechecks the Lean environment, exports the three theorem dependencies, runs the independent kernel checker and compares the finite witness tests with the recorded output. The theorem statements and the elementary finite-memory obstruction are explained in [coupled_shield.txt](coupled_shield.txt).
+
+[reciprocal_gain.txt](reciprocal_gain.txt) gives a mathematical proof of a uniform bound for reciprocal sums along finite nonrepeating paths. It derives a cubic peak bound under eventual emptiness of the dyadic first-exit counts. [root_first_exit_audit.txt](root_first_exit_audit.txt), [gain_independent_audit.txt](gain_independent_audit.txt), [operator_independent_audit.txt](operator_independent_audit.txt) and [cycle137_independent_audit.txt](cycle137_independent_audit.txt) record separate mathematical and source-code reviews. These analytic arguments and the conditional cubic bound are outside the Lean formalization. Infinitely many empty first-exit bands and full Collatz convergence remain unproved.

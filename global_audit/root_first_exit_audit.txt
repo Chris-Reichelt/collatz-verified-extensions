@@ -1,0 +1,65 @@
+Independent mathematical and code audit of elementary_record_gain.txt
+
+I checked the first-exit reduction on positive units for integer Y>=7. On
+a prefix ending at the first H>Y, an earlier repeated state would trap the
+trajectory below Y. The earlier states exclude 1 and 2. In particular its
+odd states occur at most once among the two progressions 5+6k and 7+6k.
+The decreasing integral bound through Y in each progression gives the
+claimed total <=log(Y)/3, including Y=7. The strict negative constant
+follows already from log(35)>=17/6>72/35. The exact affine correction
+product then gives P<=Y^(1/9) and g>=H^(8/9)/u. The revised section 1 explicitly assumes a positive unit start.
+
+For u^9<=Y^2, positivity gives u<=Y^(2/9)<H^(2/9), hence every such
+first exit satisfies g^3>=H^2. If D(Y)=0 no such unit start can exceed
+Y. Any unbounded positive orbit has a fixed unit tail, and thus forces
+D(Y)>0 at every sufficiently large Y. Excluding an unbounded orbit
+still allows a bounded nontrivial cycle; proving D(Y)=0 at arbitrarily
+large Y remains open. Neither this reduction nor the five test rows
+extends the numerical convergence threshold.
+
+In the opposite direction H>=u*g implies that every qualifying source
+obeys u^3<=H<=floor((3Y+1)/2). The generic rational-exponent search
+correctly uses u^b<=H^(b-a), intersects the source cutoff with [1,Y],
+and keeps only positive units. For n>0 the initial integer-root high
+endpoint is strictly above n^(1/k), since 2^bit_length(n)>n. The
+binary search returns the floor including perfect powers. For n=0
+the function returns zero. qualifies uses exact inclusive integer powers.
+
+At a fresh state, memo stores either None for an in-band closed orbit
+or (first exit,odd steps,length). An exit just outside the cutoff is a
+zero-length suffix; an already resolved tail is reusable for all its
+prefixes. A repeated state in the current path traps every earlier
+state, including transients entering that cycle. Reverse unwinding
+adds the parity of the departing state and one step, so meeting a
+cached path preserves the source-specific exponents. The cache is
+local to one cutoff. witnesses keys on H, retaining the least eligible
+source. distinct_qualifying_exits therefore counts endpoints; the
+separately reported exiting_sources is a count of localized sources
+with any exit, including sources failing the gain test.
+
+I inspected the unpruned Fraction oracle and reran check_first_exit.py.
+The resulting bytes had the hash printed below for check_first_exit.log:
+678 differential cases, 79 nonempty cases, 2,121 exact integer-root
+checks, and reproduction of all five recorded cutoffs. At Y=10^15
+the 76,314 unit sources have no exit and their only recorded cycle is
+[1,2]. The table hash describes the computed memo, not all starts <=Y.
+
+Artifact SHA-256
+036ece30bf7d7646923db30c6cf74c9f35129211692e1c72b106376d0d99d372  elementary_record_gain.txt
+ae861bf8624f5ea87f0c7dfb472e212b886573a8eb4f0fab05ef349df9563c57  first_exit_gain.py
+f23c8f7e14703ed292a6afdff9a9747e00da7d09c2be2f064faa1259015fea5a  check_first_exit.py
+ffbabe10199d98855275dac3ed80383696a5ed776393c3b988872c682d00a7ca  check_first_exit.log
+
+Final revision. The updated elementary_record_gain.txt has SHA-256
+070c4a03a01f3f6c5053f92e2a41de8c154177ffaf505b824c1a0b33913824eb.
+Section 6 invokes the absolute product bound K from reciprocal_gain.txt.
+If K^3 u^3<=Y, any hypothetical first exit H>Y has
+H^(1/3)>K*u and gain >=H/(K*u)>H^(2/3). Hence D(Y)=0 keeps every
+such positive unit at or below Y. Choosing the first dyadic Y above
+both a fixed onset and K^3 u^3 proves the advertised O(u^3) bound
+under eventual dyadic emptiness. Initial nonunit runs cause at most
+a fixed multiplicative increase before reaching a unit. The proof
+of reciprocal summability is independently reviewed and attributed to
+prior mathematics. No asymptotic emptiness statement follows from the
+numerical rows. The scanner, oracle and byte-exact replay described
+above have identical hashes in the final revision.

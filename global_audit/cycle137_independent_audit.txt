@@ -1,0 +1,71 @@
+Independent mathematical scope review of the 137-minimum argument
+
+Reviewed cycle137_proof.txt SHA256 b792873eee7266da364066b8984249188247b762ef5c533f2db572813c4e56d3
+and cluster_lemma.txt SHA256 9a06bde1e584da1165820346dfd6b3fa810c329e3a5cb19593115f0a9253ee5f,
+against frontier.py 724c559b..., prepare137.py 853e4ece..., two_step.py
+c6ccc760..., and final verified_137.json SHA256
+3214fdaaaaa33274505513505fb6086426a10c8407ddf7f72708ecdd4811b5ed.
+This is a mathematical and source review using the archived searches
+and preceding checked 136-minimum input. I did not independently
+repeat the several billion direct candidate evaluations.
+
+The finite-interval recurrence and endpoint bounds may be taken over
+each stated small-minimum threshold, followed by a minimum of the
+resulting bounds. The lattice determinant uses the gates proved at
+multiplicity one before applying the stronger hypotheses K>=2q or
+3q. Its bound permits exactly 1,2,3. From any anchor below 2^86 the
+pairwise permitted circular distances are at most 2,1,0 respectively.
+If the left/right extremal offsets span more than D, their reverse
+distance is >=m-2D>D, a contradiction. With h=2 the middle point is
+allowed to be large, covering both a separated pair and a triple.
+
+For multiplicity one a singleton has indices 9..134 high and
+remaining tail 135,136 >=86. An adjacent pair begins at index 136;
+that anchor supplies index 8 high and y supplies 9..134. The preceding
+index 135 is >=86. The split at 2^92 either leaves a terminal >=92
+or absorbs it, together with index 136, into the two-edge shift;
+no 86-bit anchor hypothesis is imposed on that medium index. For a
+span-two cluster, anchor 135 gives indices 7..132 high and y gives
+9..134 high. For multiplicity two the singleton has 8..135 high
+and terminal 136>=86, or the immediate pair supplies 7..135 high.
+The triple-multiple case gives all 7..136 high. In each row the
+local predecessor bounds at distance 1 through 6 complete exactly
+the early exponents used by the generator. All optional native/GMP
+direct checks through index 12 are justified.
+
+For an appended transition the previous affine numerator is multiplied
+by 3^k, and (3^k-2^k)2^T is added. Thus the full terminal correction
+is log(y/(y-a)) and y=2^-T A mod 3^K, independent of the number of
+peeled edges. For two edges the enumerated K,t,k1,l1 determine
+k2 and l2 uniquely and leave both positive. In the small-small case
+w<2^86 gives k1<=86, l1<=70, z+1<2^137 and k2<=137. In the medium
+case w<2^92 and z<2^86 give k1<=92, k2<=86, and 3^92<2^(71+78)
+gives l1<=77. Each complete sequence adds a positive logarithmic
+correction smaller than the reciprocal of its starting minimum,
+so 0<ln(y/(beta w))<2^-70<ln2. Consequently beta lies between
+2^-16 and 2^15, or 2^-22 and 2^15 in the medium branch.
+The bit-length t ranges used in both cases cover these strict bounds.
+The generator rounds the lower coordinate down and the upper coordinate
+up and allows extra CRT classes. Within each surviving class the
+additive shift a<2^16 is explicitly tested. The shared native width
+bounds continue to hold. A shifted branch with up to eight runs has
+at most two later starting minima with only the 86-bit floor, then
+at least 89 bits, hence D<1+2(2^86+8)/2^86+5(2^86+8)/2^89<4.
+The nine-run singleton has y<2^74, all later starting minima >=2^86
+and D<2. Thus the published cap 8 on D is safe even in these longer
+branches.
+
+The separate all-m statement assumes m>=13, an explicit log-gap
+band, six ordered lower bounds, and high positions through 12. If
+the tail sum from index 7 is <=2^-86 then its last minimum is >=2^86,
+so its peak is also >=2^86; that supplies the terminal error bound.
+The mass R used in the residual is the upper bound for the remaining
+sum, irrespective of the unknown cycle length. The unshifted depth-zero
+lower endpoint exceeds 2^71 before intersecting with that interval,
+and the upper is below 2^74. Thus neither the external 2^71 input
+nor any assumed minimum count beyond m>=13 enters this particular
+mass conclusion. The endpoint correction, field of eligible prefix
+indices and subsequent direct tests through 12 still apply.
+I found no coverage gap in the conditional exclusion at 137 or
+the stated uniform band theorem. Neither result excludes arbitrary
+cycle lengths or unbounded nonperiodic orbits.

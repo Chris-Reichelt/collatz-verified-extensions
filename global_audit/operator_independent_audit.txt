@@ -1,0 +1,78 @@
+Independent mathematical audit of the discrete squared-gain operator
+
+Reviewed manuscript ../global_theory/discrete_gain_operator.txt
+SHA-256 7b51ce8bf0ef741c33ac61358467a089ade15ab0751e73fd5937fa81217ae775.
+The linked checker and log are d877b8d2ae5d5a310f0672fcc33897c8afbefe9d86ef2863209ec27d79313563
+and 1e05d38d26c03d44e50ad834a6da5f6459672609f08bca082b3df167140ff05d.
+The argument below checks the infinite statements independently of those finite examples.
+
+1. The least pre-exit state r has prefix gain <=r/u<=1, so the suffix
+qualifies and is itself a first exit. One r cannot route to two different
+first-exit heights at the same cutoff. Since r<=u<=((3Y+1)/2)^(1/3),
+take the octave Z/2<r<=Z and s=floor(log2(Z/8)). The early height bound
+(Z+1)(3/2)^s=O(Z^(log2 3)) is o(Y) uniformly up to the indicated
+cube-root ceiling. Thus its first s iterates do not fall below r.
+The additive source correction is <2^s/3<=Z/24<r/12. Therefore
+3^q/2^s>12/13. There is one residue class modulo 2^s per length-s
+word and O(1) representatives in this octave. For q>=s*log_3(2)-O(1)
+Stirling's bound at the lowest integer in the range and a geometric
+ratio bound give O(2^(s*h)/sqrt(s)); an O(1) shift changes only the
+constant. Summing over octaves gives the asserted physical exponent,
+including the partially filled outermost octave. This does not force a zero.
+
+2. If M(u)=O(u^(3-delta)) and H is a qualifying exit then
+u^3<=H<=M(u), bounding u and subsequently H. For the reverse
+implication a global correction bound K on simple paths suffices.
+Above the onset of dyadic zeros the next allowed cutoff >=K^3 u^3
+cannot be exceeded, by the linear lower comparison for gain.
+For the refined constants, eventual dyadic emptiness first ensures
+boundedness for all starts. For any eta>0 the finitely many small
+unit r<=r0 have a common finite peak B, while a simple segment above
+r0 has P<=1+eta by the uniform reciprocal tail. Any first exit
+above B must have r>r0 at its pre-exit minimum; using the suffix
+from r leaves r<=u and gives g>=H/((1+eta)r). If
+Y>=(1+eta)^3 u^3 this qualifies. Dyadic rounding costs a factor at
+most two, integer rounding an additive one. Taking limsups and then
+eta down to zero gives 2 and 1 respectively. Conversely an unbounded
+unit would induce infinitely many unbounded unit starts by doubling.
+Thus limsup M(u)/u^3<1 gives boundedness also for small u. Large u
+cannot qualify; finitely many small u cannot supply arbitrarily large
+exits. No equivalence at the boundary value one follows.
+
+3. On weighted counting ell^2, the squared norm at fixed depth is
+exactly the supremum of endpoint column sums in the note, by summing
+over distinct forward endpoints and testing on a single supported
+vertex. Polynomially comparable weights give boundedness at depth
+one. For each fixed depth j, u=3*2^j*l-1 has j initial odd inputs and
+endpoint v=3*3^j*l-1. Passing l to infinity produces the base
+(3/2)^(2-p) up to the fixed factor c/C. For the other bound use a
+single very large endpoint lift in any specified ternary unit class.
+All finitely many inverse words admitted there have source/v tending
+to 1/g, for every real p. They give distinct positive unit sources
+by the uniqueness of forward parities. Hence the lower bound survives
+arbitrary bounded weight modulation. Average the limiting lower bounds
+over the FINITE residue classes at this depth, using exact admitted
+fraction 3^(-q), to obtain [2^(p-2)(1+3^(1-p))]^j. There is no
+assumed distribution of exceptional physical endpoints in this step.
+Taking jth roots removes c/C. The two bases meet at p=1+log_3(2).
+The first decreases below this crossing as p increases through larger
+values; the second is already strictly increasing on that whole
+right-hand half-line. Their maximum is at least their common value
+(3/2)^(1-log_3(2))>1. This excludes bounded powers of the full
+operator on any one comparable polynomial weight. Stopping, changing
+domains, or providing noncomparable weights is outside that conclusion.
+
+4. A bounded strictly positive superweight gives uniformly bounded
+gain at every depth from each fixed start by following its individual
+nonnegative incoming term. An unbounded orbit has arbitrarily large
+record gains, a contradiction. Conversely, under boundedness each
+path becomes periodic. Each cycle contains a positive odd correction
+and consequently has gain below one. The resulting geometric series
+of squared gains from each start is finite. Positive summable seeds
+as specified in the note yield a positive summable weight by pushforward
+of these series. Regrouping nonnegative terms proves the exact row
+equation, including the time-zero source contribution. Finally a
+bounded superweight with w(u)>=c*u^(-q), 0<=q<4, would yield
+g=O(u^(q/2))=O(H^(q/6)) for qualifying sources. Since q/6<2/3,
+this confines all qualifying H to a finite set. No such weight or
+infinite family of empty physical bands is established.

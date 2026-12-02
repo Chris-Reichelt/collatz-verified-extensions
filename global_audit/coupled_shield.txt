@@ -1,0 +1,125 @@
+Coalescence with smaller starts during an initial odd climb
+
+For the shortcut Collatz map, fix positive m, and nonnegative integers
+t and d. Suppose 2^t divides m+1 and 3^d divides m-1. At EVERY forward
+position i from 0 through t, the following statement holds:
+
+  If T^j(y)=T^i(m) and the first j steps from y have at most i+d
+  odd steps, then y>=m.
+
+There is no restriction on j or on the number of intervening even
+steps. The conclusion covers all positive integer sources, including
+multiples of 3. It is the actual numerical inequality y>=m throughout
+the congruence class, including its least members. The terminal point
+at i=t may be even. At i=0 this recovers the earlier ternary shielding
+at root 1. The strengthened assertion prevents a smaller source from
+meeting any of the successive climbing values within the stated
+odd-step allowance.
+
+Proof. Write S(k,x) for the odd count among the first k steps from x.
+The true k-step map has the estimates
+  3^S x <= 2^k T^k(x),
+  2^k(T^k(x)+1) <= 3^S x + 3^k.
+For the second estimate, the scaled affine offset for odd/even words
+is maximized by taking every step odd. Both estimates also follow by
+induction using 2T(x)=3x+1 on an odd step and 2T(x)=x on an even step.
+When all k steps are odd, 2^k(T^k(x)+1)=3^k(x+1). As m+1 is divisible
+by 2^t, the first t steps from m are odd.
+
+Suppose T^j(y)=T^i(m) with r=S(j,y)<=i+d. When j<=i, each step
+increases shifted height x+1 by at most 3/2, and m took i maximal
+steps. Thus y>=m. Write j=e+i in the other case. Put
+  P=2^e, v=T^e(y), A=3^S(e,y), B=3^S(i,v), C=3^i.
+Then AB=3^r. Since 3^d divides m-1 and r<=i+d, there is a nonnegative
+integer h with ABh=C(m-1). Both paths end at the same height, giving
+  2^i(T^i(v)+1)=C(m+1).
+The affine upper bound gives C(m+1)<=Bv+C. It follows that v>Ah.
+If y<=P h, however, the first e steps give v<=Ah. For this last
+inequality, induct on e: halving preserves the frontier h, and an odd
+integer below the even upper limit 2^e h loses at least one unit
+before the odd step, giving the next cap 2^(e-1)(3h). Consequently
+b=y-P h is a positive integer.
+
+The first e parities from b and y agree since their difference is
+2^e h, and v=u+Ah with u=T^e(b). Applying the two affine bounds
+on the i-step suffix and cancelling ABh=C(m-1) gives
+  C <= B u,          B u + 2^i <= 2C.
+The lower bound on the first e steps from b gives Ab<=Pu.
+
+If b>=2 these inequalities show 2AB<=ABb<=PBu<=2PC. If b=1, then
+u is either 1 or 2 from the actual orbit of 1. If there were fewer
+than i odd steps in the suffix, 3B<=C would contradict C<=Bu.
+Hence B=C and that suffix is entirely odd. Its exact shifted-height
+formula implies v=m. Then ABh=C(m-1) gives Ah=m-1 and u=1. Thus
+Ab<=Pu gives A<=P. We obtain AB<=PC in both cases. Multiplying by
+h and cancelling the positive C yields m-1<=Ph. Finally y=b+Ph>=m.
+All these inequalities, including endpoint cases e=0, i=0 or d=0,
+are formalized in ClimbShield.lean.
+
+Consequences for fixed resource tests. For t,d>=1 the two coprime
+congruences give one arithmetic progression of density 1/(2^t 3^d).
+It has a positive representative m<=2^t 3^d; after increasing m by
+one period it has a representative >1 and at most 2*(2^t 3^d).
+The first t-step endpoint satisfies T^t(m)+1=(3/2)^t(m+1).
+A subsequent strict descent below m, if it occurs, needs more than
+t log_2(3/2) additional steps because shifted height can decrease by
+at most a factor two per step. Thus its first strict descent is later
+than t log_2 3. Such tests cannot certify all starts through uniformly
+bounded forward search and uniformly bounded excess odd inverse depth.
+This includes algorithms testing all even valuations in that inverse
+search. These obstructions do not exclude adaptive or unbounded search,
+or arguments using information outside the selected branches.
+
+There are explicit examples in the basin of 1 for every prescribed
+t,d>=1. Choose a positive integer J satisfying
+  2^J = 2^(1-t)3^t-1 (mod 3^(t+d)).
+The right side is a unit. Powers of 2 generate the units modulo each
+power of 3: the base order is 2 modulo 3, and if 3 divides n then
+(1+n)^3-1=3n+3n^2+n^3 raises its 3-adic valuation by exactly one.
+Thus ord_(3^s)(2)=2*3^(s-1). Increasing J by a period if needed,
+set
+  m=2^t (2^J+1)/3^t -1 >1.
+The displayed congruence makes m integral and 1 modulo 3^d. Its
+first t odd steps give T^t(m)=2^J, followed by J halvings to 1.
+The first example in check_shield.log is t=d=1, J=7, m=85. These
+explicit orbit certificates can be much larger than the least CRT
+representatives. The logarithmic resource tradeoff for the CRT
+representative does not assert convergence of that representative.
+
+The included checker generates the convergent examples by lifting
+the exponent J one ternary digit at a time. In seven cases it tests
+every prefix directly against the finite reduction of the full inverse
+search, and separately tests 272 prefix targets for small CRT roots.
+Although the number of even inverse steps is unbounded, a branch at x
+with s odd steps left cannot reach y<m once 2^s(x+1)>3^s m. Every
+path from y to x obeys x+1<=(3/2)^s(y+1), so this depth reduction
+is exact. One can also see termination by induction on the remaining
+odd budget: consecutive inverse even steps double until the height
+bound applies. These tests validate examples; the universal result
+comes from the Lean theorem.
+
+Related work and scope. The earlier repository proof note
+../collatz_research_density/count_law_and_inverse_obstructions.txt
+already contains the single-root congruence obstruction. We extend it
+along the forward climb and explicitly exhibit convergent starts that
+survive the coupled searches. Existing accelerated-map work investigates
+smaller-source coalescence at multiple forward points, including pure
+climbs and ternary congruence sieves. See rStation papers 148 and 149,
+especially the latter's introduction and Section 1.3. No priority claim
+for the sieve or the general problem is made here. The present elementary
+proof and its formalization do not assume the results of those papers.
+https://rstation.ai/problems/collatz/papers/148
+https://rstation.ai/problems/collatz/papers/149
+
+The companion GainLocalization.lean supplies a different path fact for
+the first-exit computation. If positive u reaches positive v in j steps
+with q=S(j,u) odd steps, and 3^(3q)>=v^2 2^(3j), then u^3<=v.
+Cube u3^q<=v2^j, multiply the gain inequality by u^3, and cancel
+positive factors. It leaves open whether high-gain first exits are
+absent on infinitely many scales. Neither finite test settles the
+general Collatz conjecture.
+
+Reproduce both formal theorems using the official Linux Lean 4.35.0
+bin directory on PATH, then run bash verify.sh. It replays the modules
+with leanchecker, verifies the 3,016-declaration export using con-ron
+--verified, and compares the Python finite-check output byte for byte.

@@ -1,0 +1,12 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'UnitAncestorShell.dyadic_shell_bound_of_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitAncestorShell.shellCount_eq_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitAncestorShell.dyadic_shell_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitAncestorShell.cumulative_le_seven_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClimbShield.congruence_shield' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GainLocalization.source_cube_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying GainLocalization
+replaying ClimbShield
+leanchecker replay passed
+con-ron: accepted 3016 declarations (--verified)
+finite tests match recorded log
