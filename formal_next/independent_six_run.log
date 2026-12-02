@@ -1,0 +1,12 @@
+Literal parity-word comparison for all odd starts below each cutoff:
+B=12 M=17 distinct=601 literal_sets_equal=true
+B=16 M=22 distinct=10082 literal_sets_equal=true
+B=16 M=24 distinct=7688 literal_sets_equal=true
+
+Production independent exact-bucket computation:
+B=86 M=114 S3=3..107 queries=2141851635 distinct=250258 unresolved=0 max_steps=672
+sorted_bytes=4004128
+sorted_uint128_le_sha256=e8058d174b6dc833efede609dabb17416ee6c5c6e4ede3b247b5904131fefabf
+production_sorted_list_byte_identical=true
+threads=4 wall_seconds=23.62 peak_RSS_KiB=759436
+source_sha256=2a1e09921ff8cbdf50b701bd18359d22bf4e1dd16205128a894b2d6ff9d6daa7

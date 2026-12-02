@@ -1,0 +1,55 @@
+Independent exact-bucket six-run enumeration
+
+The production query uses B=86, M=114. Its domain is all length-M odd-first
+parity words with 10 or 11 runs. Write K_i and S_i for the cumulative
+lengths of odd and even runs. A 10-run word sets S5=M as a sentinel.
+For 11 runs the first five even runs all have positive length and the
+terminal odd run is nonempty, so S4<S5<=M-K5-1. In both modes the first
+five odd runs and the first four even runs have positive lengths, and
+K5+S4<=M-1. Reversing the affine odd and even steps gives the initial
+residue x=L+R-1 modulo 2^M, with P(K,S)=2^(K+S)/3^K modulo 2^M and
+P(K,M)=0. Split the sum at the third cumulative even length S3:
+
+ L=P(K1,0)-P(K1,S1)+P(K2,S1)-P(K2,S2)+P(K3,S2)-P(K3,S3).
+ R=P(K4,S3)-P(K4,S4)+P(K5,S4)-P(K5,S5).
+
+For a given S3, the program builds the table of every right sum with
+K4>=4, K5>K4, and S4>S3 within the length budget. It stores the full
+modular result and its K4. The left loops enumerate S1<S2<S3 and
+K1<K2<K3<=M-S3-4. The upper limit follows from K5>=K3+2 and
+S4>=S3+1. At the lookup we require K3<K4. These inequalities join
+precisely the valid coordinates. The two final-run choices give all
+the words, each with one representation. We compute 3^(-1) directly
+as (1+h 2^M)/3 with h=1 for odd M or 2 for even M. Unsigned overflow
+before masking is valid modular arithmetic since M<128.
+
+Each full right residue is assigned to exactly one bucket using its
+top min(22,M-B) bits. A valid R must lie in the cyclic closed interval
+[1-L,2^B-L] modulo 2^M. The number of positions in that interval is
+2^B, at most the bucket width. Testing the buckets of its two endpoints
+therefore includes every hit, even if the interval wraps through zero.
+The final comparison uses the full 128-bit residue. The bitmap omits
+only buckets with no inserted entries. This variant uses no approximate
+term sums or term-rounding bounds. The original scanner splits at K3;
+this checker fixes S3 and builds the opposite side of the sum.
+
+Across all S3, the total number of left-side searches is
+ sum_{s=3}^{M-7} binom(s-1,2) binom(M-s-4,3).
+For 114 the result is 2,141,851,635. Every accepted start is followed
+from its actual integer value using GMP until it enters [1,2^71);
+if that fails within 100,000 map steps the program aborts. The complete
+accepted list is sorted, checked for duplicates and emitted as unsigned
+16-byte values, least significant byte first.
+
+Compile with c++ -O3 -std=c++17 -fopenmp independent_six_run.cpp
+-lgmpxx -lgmp -o /tmp/independent-six, then invoke:
+  /tmp/independent-six 86 114 4 /tmp/independent-six.bin
+  sha256sum /tmp/independent-six.bin
+The optional speed flag -march=native was used for the recorded local
+run. Its arithmetic is integer arithmetic.
+
+As a small independent validation I enumerated all odd starts <2^B
+with the literal forward map, counted transitions in their M parity
+bits and retained 10 or 11 maximal runs. I compared sorted integer
+lists byte for byte, not only their sizes. The (B,M) cases (12,17),
+(16,22), and (16,24) gave 601, 10,082 and 7,688 matching starts.

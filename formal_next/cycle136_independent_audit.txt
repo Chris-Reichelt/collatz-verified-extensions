@@ -1,0 +1,164 @@
+Independent mathematical and source audit of the 136-minimum exclusion
+
+Scope. The conditional claim concerns the shortcut Collatz map on
+positive integers. It excludes a nontrivial cycle with exactly 136 odd
+local minima. Combined with the public checkpoint through 135 this
+would impose at least 137 such minima. The analytic inputs, earlier
+prefix proofs and externally verified region below 2^71 are those of
+the public cycle work. This review uses those results and checks the
+new argument. The cycle result is not formalized in Lean.
+
+1. Stronger five-run and six-run budgets
+
+The four earlier rows for r=2,3,4,5 used integer prefix residues; their
+previous checks followed only large-endpoint exceptions. The new hook
+starts from each accepted residue itself, regardless of its endpoint,
+and follows the shortcut map until the current integer is <2^71. Its
+GMP bit-length and strictness checks are exact, and the pinned scanner
+enumerates each residue of a word of 2 through 2r-1 runs as before.
+An all-odd word has residue 2^M-1, too large. Thus every possible
+start in a nontrivial cycle below its row cutoff must have at least
+2r parity runs within its first M digits. The number of digits through
+the end of its r-th odd run is at most M-1. At least r-1 of those
+digits are even. The first r odd runs therefore have combined length
+at most M-r. Completing the r-th following even run uses at least r
+even steps in total. The previous directed logarithmic growth bound
+now gives an endpoint <2^144 and a usable odd-step budget. In the
+indexed r=6 row, these numbers are M=114 and M-r=108.
+
+For the new r=6 row, a length-114 word with at most nine runs has a
+107-digit prefix with at most nine runs and x<2^86<2^89; the fully
+traced r=5 row already rules it out. The new scan only needs the
+10- and 11-run alternatives. The first parity must be odd. There are
+C(113,9)+C(113,10)=68,058,620,813,106 such words prior to the test
+on the initial representative. This bounds count accumulators below
+2^64. Terras's parity bijection and 86<114 give at most one starting
+integer per word in the range.
+
+I audited six_run.cpp at the actual production parameters. Write
+P_K=(2/3)^K mod 2^114 and use cumulative odd lengths K and cumulative
+even lengths S. Reversing an even block multiplies by 2^l; reversing
+an odd block maps z to (2/3)^k(z+1)-1. Expanding alternating blocks
+gives precisely the signed shifts of P in the code, and the single
+trailing -1. An even-ending word uses sentinel S5=M, whose shift is
+zero modulo 2^M. An odd-ending word has final cumulative even length
+S5>S4 and at least one digit of its final odd run. All real cumulative
+K's and S's are strictly increasing, K5+S4<=M-1, and K5+S5<=M-1
+for the odd-ending word. Consequently K3<=M-7, S2<=M-K3-5. These
+bounds, the strict S2<S3 table/detection test, and the two inner
+right-hand cases enumerate every admissible choice. For 10 runs the
+last even run is whatever remains after K5+S4; for 11 runs, the last
+odd run is the positive remainder after K5+S5.
+
+The five positive and at most five negative truncated shifts discard
+fractions of a 2^50 unit. Their net truncation error has magnitude
+<5 such units, followed by subtracting 1 in the exact integer. A
+true residue below 2^86 must have truncated sum (mod 2^64) between
+-6 and 2^36+6 inclusively, viewed cyclically. The left table inserts
+all possible complementary right buckets from precisely this padded
+interval, and the probe rechecks the same window then tests the full
+114 bits. The production width 2^42 per bucket exceeds 2^36+12, so
+the interval touches at most two buckets. For fixed K3 the table
+has at most 2*C(109-K3,2)*C(K3-1,2)<=4,095,522 entries, well within
+signed int. The doubling/inverse recurrence uses unsigned modulo
+2^128 arithmetic and masks to 114 bits, an exact computation modulo
+2^114. No shift depends on a value reaching the native width. Distinct
+accepted integer representatives are sorted and checked for duplicates.
+Each was traced to the external verified positive region in at most
+672 steps; the cutoff 100,000 did not intervene.
+
+2. Interval elimination and lattice reduction
+
+Each certified row can be used whenever the current upper exponent b
+is <= its allowed start exponent. Its endpoint and odd budget may then
+be combined recursively with remaining sequences. Taking the minimum
+over all applicable row choices and the old classical bound is safe.
+When several small minima are guaranteed, the recursion instead
+maximizes over possible positive segment lengths whose total is m,
+because their actual locations are unknown. The 3-adic endpoint
+bound 148 B E^2 concerns any sufficiently small destination minimum,
+so it applies in either direction around a split.
+
+The final auditor separately compares the baseline, four-row and
+five-row joined bounds. The full set leaves just convergent index 43:
+K<=488092444794641388075, q=205632218873398596256, and
+p=325919355854421968365. There is a minimum below 2^81 and hence
+below 2^86. Within index 43 the split inequalities use only the
+two endpoint cutoffs and segment lengths. They may therefore be
+applied at ANY anchor below 2^86. With K>=q, positions 2 through 7
+after it are >=2^86 and positions 8 through 134 are >=2^144. The
+remaining three positions have the external >=2^71 bound for the
+determinant test. The test uses only these weaker gates, before any
+use of a multiple of the lattice pair; I checked this inequality
+independently. Combining it with the upper log enclosure gives
+|q(K+L)-pK| ln2 < ln2. Coprimality and K<3q leave multiplicity
+one or two. Only after this deduction does the double branch use
+K>=2q, obtaining positions 1..6>=2^86 and 7..135>=2^144. The
+219 finite intervals and prior Laurent comparison cover the final
+infinite tail under the same stated hypotheses.
+
+3. Rotations, residual and native arithmetic
+
+For a single lattice point there is either one sub-2^86 minimum
+or exactly one pair of neighbors. Both neighbors cannot be small
+because of their separation two. For a pair, write y for its second
+member and w for its predecessor. The weak gates at w add y+7 to
+the high range; the weak gates at y cover y+8 through y+134. The
+endpoint x_7 therefore supplies the local predecessor gates in the
+pair and double branches, while x_8 supplies them in the singleton.
+I checked all three complete arrays and the terminal correction:
+the singleton includes position 135 with exponent 86; the double
+includes 135 at 144; the pair explicitly peels w=x_135 and ends
+at 134 with exponent 144. The predecessor map y=beta w+a gives
+the peeled factor y/(y-a). Prefix sums, odd-run invariance of D+u,
+even-phase upper/lower endpoint bounds and rounding then follow the
+published 135-run proof without using a smallest-global-y condition.
+
+For the pair w+1<=2^86 and y>=2^71 imply k<=86 and l<=70; the 3^k
+congruence and the two w-endpoint bounds are unchanged algebraically.
+Each feasible class has 0<a<2^16, giving coefficient products below
+the unsigned 128-bit limit. With seven odd runs, true paths have
+D<=sum_{i=0}^6(1+2^-71)^i<8 and u<2. The double needs at most seven
+runs as well. The singleton may enter eight, but its y<2^74, and
+all later minima are >=2^86. The first run contributes <1 to D;
+thereafter each of the next seven adds <=(2^74+2)/2^86 as long as
+D<2. Induction preserves D<2 throughout, as required by the shared
+table cap. All iterates in these short intervals stay >=y because
+each complete odd run rises and its even run falls only to the next
+known minimum. The small predecessor outside the search in the pair
+does not disturb this argument.
+
+Within one parameter class a branching node needs 33 representatives,
+spaced by modulus times 2^t. Thus 32*modulus*2^t is at most the
+initial interval width. The per-class integer assertions give depth
+<75 and (upper_y+1)(3/2)^t<2^125 whenever branching is possible.
+For the actual cases the respective maximum possible depths are 53
+(double), 57 (singleton), and 54 (pair). One further native state
+update stays in range; the 144-bit target cannot already be reached
+at a branching step. Products using the scaled a and the directed
+coefficients fit in 128 bits. The complete native/GMP switch and
+short-circuit gate checks are the same audited public C++ source.
+Later gates through index 12, when visited in GMP, are all 144 in
+all three cases.
+
+I regenerated the three tables and rebuilt the C++ searches against
+the pinned public source. Every branch log was byte-identical.
+Double: 54,770 nodes, 426,811 direct starts.
+Singleton: 15,206,938 nodes, 139,607,737 direct starts.
+Adjacent pair: 899 classes, 6,796,384 nodes, 53,991,002 direct starts.
+All three reported zero survivors.
+
+4. Exact revision and full replay
+
+I read the final cycle136_proof.txt, SHA-256
+69d0c00ceeac4109a31bc20df3edb1b4bf0bdb90f30ec475354457cb2b57231e.
+I ran audit136.py SHA-256
+f716eac76290941776bb4863f5ca7822f3d4fd468978b7afb741a4ba87c9331e,
+with --prior pointing to a freshly cloned public e326c17 release and
+--repo pointing to the pinned upstream baseline. The entire JSON
+output matched verified_136.json byte for byte, SHA-256
+a8e3946f67d3cef58046df840bec5a2729aff858b7f558255d26992c92aa4709.
+This includes the sorted six-run residue-list hash, all five
+whole-prefix descent records, every directed interval, and all three
+search counts and log hashes. The final code uses the weak gates in
+the determinant test. I found no gap in the stated conditional result.

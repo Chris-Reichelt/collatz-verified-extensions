@@ -1,0 +1,101 @@
+Independent mathematical audit of logarithmically delayed first landings
+
+The note logarithmic_false_minima.txt gives a lower bound on the number
+of distinct growing labels with large first-landing fibers and a long,
+finite first-descent time. The constructed trajectories eventually visit
+a value strictly below their label. No assertion of convergence to 1 is
+needed. I reviewed the argument in sections 1–6, including the sharper
+bounded-depth clock estimate (8).
+
+Finite path pruning. A seed outside D reached from D and returning to D
+within t lies within the last t steps of a unique first-positive-return
+segment from some element of D. Starting with a path to the seed, take its
+last D visit before the seed and continue to the first D visit after it.
+Determinism fixes that segment from its starting state. Its length may
+exceed t, but at most t nonterminal positions on it can qualify. Summing
+over starting states costs at most t|D|. For the remaining seeds, two
+with equal first visit time to D cannot reach each other. A later seed
+would either have a shorter remaining first-visit time or lie on the
+forward orbit of D. Such a seed also cannot be periodic, because its
+visit to D could then return to the seed.
+
+Parity counts. The rotation construction applies to the k-bit initial
+block with u=ceil(pk) because its total logarithmic rise is nonnegative.
+Rotate after a minimum partial sum among indices 0 through k-1. The
+portion before wrapping has nonnegative prefix sums; wrapped prefixes
+also do, using nonnegative total sum. At most k originals yield one
+rotation. Every t-bit parity word occurs among at least four consecutive
+representatives in (Y/2,Y]; at least two are units. Distinct words give
+disjoint sets of integers. Stirling's formula gives exponent
+A=tau h(p)+(1-tau)h(q), including p=1 by the exact single word.
+
+Physical height and time. At step j, the affine shift inside the slope
+factor is a sum of terms 2^i/3^(a_i+1) from odd letters. It is at most
+(2^j-1)/3. At time t=floor(log2(Y/8)) the upper endpoint in the note
+therefore has exponent B=log2(3)[tau p+(1-tau)q]. Since A>B and A<=1,
+this endpoint is <Y/2 eventually. The first k steps stay at least c and
+end at height >=c 3^u/2^k. Any descent below b<=c then takes strictly
+more than log2(3^u/2^k) further steps, even if this logarithm vanishes.
+The combined lower bound is strictly larger than u log2(3). The
+roundings in k,u,v,t change only bounded logarithmic errors.
+
+Fiber selection. Deleting tD=Y^(B+o(1)) and selecting one of t hitting
+times preserves at least Y^(A-o(1)) seeds. Any unit ancestor of such a
+seed exceeds D by the forward-orbit deletion. Its least unit ancestor b
+exists by well ordering, and is odd: if distinct from c its halving
+would still reach c, and c itself begins with an odd step. Distinct
+incomparable seeds have disjoint full ancestor sets. In a deterministic
+orbit, a point in both sets would order the seeds along its forward
+trajectory. The b's are distinct and nonperiodic, and every state from
+b to c is a unit ancestor of c, so it stays >=b. The visit to D gives
+a finite strict descent. At most floor(N/2) of N distinct labels can
+be <=N/2. For each retained b the published inverse cut at X/2 gives
+at least K(X/(2Y))^alpha unit starts in the required shell. Before the
+first visit to b all intermediate states are >=b by leastness, proving
+the claimed first landing. The short-cut variant assumes the stated
+strict witness and retains the factor one half.
+
+Optimization. For fixed p the second block maximizes h(q)-theta q at
+q=1/4, with value 2-theta. Differentiation of the remaining ratio shows
+its derivative has the sign of (2-theta)+log2(1-p)<0 for p>=1/theta.
+Thus tau0 is a supremum for this particular argument and coefficients
+strictly below it follow. Since m<=Y, a lower bound C log2 Y also
+bounds C log2 m. The physical descent remains finite; these first
+landings are not actual attained orbit minima.
+
+Bounded clock. With a depth increment L, the sequence b_j(c) of minimum
+unit ancestors within depth jL can only decrease. Every strict change
+uses a previously unused integer <=Y, also unused in all other selected
+basins. Thus more than N/2 seeds each changing J=ceil(2Y/N)+1 times is
+impossible. An equality b_j=b_(j+1) means every short-cut start reaching
+this label within L is within (j+1)L of c; its intermediate vertices
+before the label are therefore >=the label. The label retains the first
+k-step rise after c, and the visit to D occurs by jL+t from the label.
+At most N/4 further small labels are dropped. The first release of the
+clock bound follows with no assumption on unrestricted first-hit times.
+
+For the refined estimate, every strict change at j>=1 has depth >jL;
+its whole path to c stays at least that new label. Thus its strict
+descent takes more than L steps. At most N first-index changes remain
+outside this argument. For Z/2<w<=Z, s=floor(log2(Z/8))<=L and
+2^s<=Z/8 show w/(w+(2^s-1)/3)>12/13. Survival implies at least
+s/log2(3)-O(1) odds in this prefix. Since 1/log2(3)>1/2, the number
+of admissible words is at most 2^(s h(1/log2(3))+o(s)). Each residue
+has O(1) representatives; summing dyadic shells up through 2Y gives
+the asserted Y^(h(1/log2(3))+o(1)) bound. Choosing more than twice
+that budget divided by N, with two extra indices, gives a plateau for
+at least N/2 seeds. This yields the common physical deadline (8).
+All clocks in the construction are upper bounds on these selected
+trajectories. The construction supplies no information about the
+future after reaching the smaller visited value.
+
+I found no gap in these arguments. They use the earlier inverse-cut
+certificate. They are mathematical proofs outside Lean.
+
+Final proof reviewed (SHA256):
+f12af540d91080285e15949cad48e224ba2909fa9f5d50b9ffc19e28e01108d4.
+I also reproduced the exact recorded check_logarithmic_minima.log,
+SHA256 5b1a59ab41e03256e239d0508d985ded8c898baa7af50b670203677eeb77c107,
+from the final checker 79c84d155faba668537dd2dfcd788a1b35735f7f7260ea7a9cf90eefadd9436c.
+It includes six direct orbit cases and three exact integer word-count
+lower bounds beyond the deletion budget.

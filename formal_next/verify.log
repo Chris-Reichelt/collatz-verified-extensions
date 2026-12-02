@@ -1,0 +1,18 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'UnitAncestorShell.dyadic_shell_bound_of_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitAncestorShell.shellCount_eq_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitAncestorShell.dyadic_shell_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitAncestorShell.cumulative_le_seven_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShellFive.potential_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShellFive.additive_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShellFive.closed_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShellFive.ancestor_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShellFive.exceptional_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockShell.one_step' depends on axioms: [propext, choice, Quot.sound]
+'ClockShell.deadline_threshold' depends on axioms: [propext, choice, Quot.sound]
+'ClockShell.four_bits' depends on axioms: [propext, choice, Quot.sound]
+'ClockShell.above_threshold' depends on axioms: [propext, choice, Quot.sound]
+'ClockShell.above_four_bits' depends on axioms: [propext, choice, Quot.sound]
+replaying ClockShell
+leanchecker replay passed
+con-ron: accepted 2173 declarations (--verified)
