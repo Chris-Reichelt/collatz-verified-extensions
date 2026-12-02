@@ -1,0 +1,128 @@
+Independent checks for the global calibration and counting notes
+2026-12-02
+
+Global calibration
+  python3 global_review/check_calibrated_prefixes.py
+
+  880 physical endpoint checks, 50898 legal words
+  10 extended dyadic tests, 22809 legal words
+  19 exact least-source values (k=0..18), 279 source comparisons
+  1210 endpoint tests with the smaller CRT modulus
+  6 plateaus through k=128, A(129)>99999, 66672 comparisons
+
+The small tests enumerate the full finite inverse trees using rational
+gains. A separate check traces potential better sources forward, using
+the explicit bound floor(x/g), first visits and cycle deletion. For
+k<=8 the endpoint predicate was also tested against checks at every
+prefix. Two displayed challenger trajectories were reproduced step
+by step, with integer tests on all prefix gains. The longer table uses
+nesting of the finite predicates to verify both boundaries of each
+plateau. Every comparison in the checker uses integer or rational
+arithmetic. No asymptotic claim follows from the finite table.
+
+The dyadic template z_j=2(3/2)^j-1 remains >=1 for the first j
+reverse moves, because each such prefix of length t is >=z_(j-t).
+Each legal reverse move clears one factor 2 in the denominator
+whenever a factor remains. The source and all subsequent reverse vertices
+are ordinary positive integers after j moves. This verifies the
+physical comparison at the transition from dyadic to integer vertices.
+
+Prior checkpoint audit
+  global_audit/reciprocal_gain.txt
+  global_theory/gain_transport.txt
+  global_theory/discrete_gain_operator.txt
+  global_root/elementary_record_gain.txt
+
+The periodic inverse-word calculation counts two admissible unit
+classes modulo 3^(q+1) for each word with q odd letters, including
+q=0. Averaging the union majorant at moment 3/2 gives the stated
+rho^j. The image lower cutoff R/2^j>=3^(j+1) justifies the complete
+period estimate in the physical shells. The last j states and the
+case j=0 cause no loss beyond the displayed error. The sum over
+dyadic shells is uniform in the entire simple path. The Bellman
+strict-defect argument correctly excludes a previously used
+maximizing source at every later strictly defective merge because
+an orbit is deterministic and the common forward tail is nonrepeating.
+First-exit localization, the cubic gain condition, and the distinction
+between boundedness and exclusion of nontrivial cycles check.
+
+Independent review of global_scale/first_exit_scale_counts.txt
+
+Sections 1--4, including the marginal lifetime sandwich, checked.
+The centered tilted walk has jumps bounded by 1 and positive variance.
+Stopping both martingales at the bounded time tau verifies the exit
+bound. The first and reversed last blocks are independent; conditioning
+on them leaves a middle binomial atom, producing s^(-3/2). Integrating
+the possible endpoint heights retains the logarithmic improvement.
+The finite-physical transfer uses 12/13 at every prefix and four lifts
+in the shell [4*2^s,8*2^s); at least two lifts are units. The cyclical
+rotation lower bound concerns only the short-horizon survival filter.
+For thresholds beyond a source cap, ordinary first exits continue
+deterministically to the next cutoff or cease to exist. A lost or
+coalesced source marginal remains zero. The lower and upper source
+caps in (7) yield the claimed count and their starting thresholds
+differ by a factor at most 3K0^3. This proof yields no eventual
+emptiness or proof of termination.
+
+Independent review of global_window/window_bound.txt
+
+Verified both entries of each minimum in the fixed-depth window
+certificate, the terminal-state error, the logarithmically shifted
+entropy cutoff, the reciprocal shell summation and the fifth-power
+tests. For dyadic width 2^k, the low-q terms in (7) add to at most
+2*3^(3k/5)+(k+1), and tilting the normalized high-q binomial sum by
+3/2 gives rho_2^k. The polynomial tail starts at k=513:
+  sum_{k>=513}(2k+1)/2^k = 1029/2^512.
+A separate integer recurrence for the binomial coefficients, summing
+the exact shell numerators over the common denominator 2^512, gave
+  partial sum through k=512             33.693899352734
+  upper bound for remaining tail         0.002803889267
+  combined upper bound                  33.696703242001
+The strict comparison with 34 is rational; the decimals are for
+reference. Applying strict ln(2)>2/3 yields P<2^17. This certificate
+improves the previous proof's explicit reciprocal exponent only.
+It supplies no exclusion of an infinite sparse orbit.
+
+Independent replay of global_formal/verify.sh
+
+Ran the script with the official Lean 4.35.0 Linux toolchain.
+The Calibrated definition uses actual integer iterates and quantifies
+over every positive unit source and length, matching the endpoint
+predicate in calibrated_prefixes.txt. The checker compiled with
+warnings treated as errors, replayed Calibration with leanchecker,
+and con-ron accepted 2596 declarations in verified mode.
+  Calibration.calibrated_mono: propext, Quot.sound
+  Calibration.prefix_gain_gt_one: propext, Classical.choice, Quot.sound
+  Calibration.better_source_bound: propext, Classical.choice, Quot.sound
+The characterization via A(k), template construction, conditional
+component-minimizer theorem and numerical tables are outside the
+scope of these three exported Lean declarations.
+
+Independent review of global_stopped/cube_exit_shift.txt
+
+The F graph is acyclic, outdegree at most one, and F(n)>n^3.
+Pruning by the minimum ancestor retains a full tail of every infinite
+chain. For an endpoint H and a tower of length j from u, a shorter
+route of length k from the minimum ancestor b would force
+  H<=(sqrt(2)b)^(3^k)<u^(3^(k+1))<=u^(3^j)<H.
+Here j>=1 and u>=2. This proves that pruning retains the largest
+tower depth at each endpoint, which would not follow just from
+retention of infinite tails. The concatenated T path ends at a new
+record, so it is simple. Its single uniform correction-product
+bound gives the boundedly invertible diagonal similarity for S_2.
+On an infinite retained ray the forward shift, unlike the backward
+shift, sends each basis vector to unit vectors at successive heights.
+This verifies both the strong-stability equivalence with boundedness
+and the nilpotence/spectral-radius equivalence with a uniform
+polynomial peak bound. For p>2 the coefficient products are bounded
+by 2^(-(p/2-1)(3^j-1)), yielding the stated norm and spectral
+conclusions even if an infinite chain exists. No criterion here
+excludes an unbounded Collatz orbit. All operator conclusions audited
+refer to p>=2.
+
+A separate invocation of python3 global_stopped/check_cube_exit_shift.py
+reproduced zero genuine cubic exits in its tested pool, 1382 physical
+edges at the relaxed threshold with 708 retained and depth 5, and
+6 synthetic cubic edges with 4 retained and depth 3. Positive cases
+at the relaxed threshold and in the artificial graph have been
+distinguished explicitly in the theorem note and checker.
