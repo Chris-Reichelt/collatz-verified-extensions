@@ -1,0 +1,104 @@
+# A level-15 inverse-Collatz certificate and explicit constants
+
+Let T(n)=n/2 for even n and T(n)=(3n+1)/2 for odd n. Let π_a(x) count positive n≤x for which T^j(n)=a for some j≥0. Let ν_a(x) count only those starts n coprime to 3. Every counting bound below holds for ν_a(x), and therefore also for π_a(x) since π_a(x)≥ν_a(x). Throughout the initial certificate and its bounds, α=440573/500000=0.881146. All bounds below concern positive integers a and real x.
+
+| Target | Certified lower bound | Range |
+|---|---|---|
+| Every a coprime to 3 | ν_a(x) ≥ 0.00020844582649 (x/a)^α | x≥a |
+| Every nonperiodic a coprime to 3 | ν_a(x) ≥ 0.00105279008196 (x/a)^α | x≥a |
+| a=1 | ν_1(x) ≥ 0.00171891642018789 x^α | x≥8 |
+
+The decimals in the first two rows round downward. Nonperiodic means that no positive iterate returns to a, including a that later enters a cycle. The level-15 finite certificate supplies inequalities for weights. The proof below supplies the passage to counting integers, including a time-zero term for a nonperiodic target. No assertion of priority or formal proof-assistant verification is made.
+
+## Reproduce the finite certificate
+
+Run from the directory containing the data and code.
+
+```sh
+python density_certificate.py check k15-881146.u32.gz
+python density_index_audit.py
+```
+
+The checker requires Python 3 with its standard library. To reconstruct the witness, run the command below with NumPy installed. A different NumPy implementation can produce different quantized weights. The checker tests the actual supplied bytes.
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python density_certificate.py build rebuilt.u32.gz
+python density_certificate.py check rebuilt.u32.gz
+```
+
+The gzip file stores 3,188,646 consecutive unsigned little-endian 32-bit weights. Its decompressed SHA-256 is `30cc11d1f987a79f10b06cf54132c8527982cd91c521c29c9f5bc8a3a2af63d8`. The array is indexed by the increasing residues r=9j+2, 9j+8 in [0,3^15). Its minimum is 4,418,248 and maximum is 1,000,000,000.
+
+Write m=3^15, U for the units modulo m and A for the active units congruent to 2 or 8 modulo 9. For u∈U, let s(u) be the least j≥0 for which 2^ju modulo m is active. Checking the six units modulo 9 gives s≤3. Lift the witness h on A to H(u)=2^(-αs(u))h(2^s(u)u mod m). Then Hmax=hmax. Every inactive state satisfies H(u)=2^(-α)H(2u). At an active r, put y=((2r−1)/3) mod (m/3), let y_j=y+j·m/3 for 0≤j≤2, and set M(r)=min_j H(y_j). Each lifted class is a unit. The checker verifies
+
+    2^(-α)H(2r) + (3/2)^α M(r) ≥ (1+δ)H(r).
+
+It generates all three odd lifts separately, doubles each until its first active class, and evaluates each lower bound with integers. Its coefficient numerators for (1/2^e)^α and (3/2^e)^α for e=1,2,3,4 are [542935980,294779478,160046385,86894941] and [1429427419,776087577,421365869,228774691] over Q=10^9, respectively. For each numerator w and base n/d the checker proves w^500000 d^440573 ≤ Q^500000 n^440573. It brackets integer products by dyadic intervals and rounds both ends outward. A floating-point estimate only proposes w. An incorrect proposal cannot pass the integer upper/lower endpoint comparison. The smallest certified relative excess is δ=5133715963/700655796875000 at r=7,272,542. This checks the active inequalities and, by the exact lift, gives inequalities on all 9,565,938 units.
+
+## Root contribution in the counting inequality
+
+Fix a nonperiodic unit b. For u∈U let f_u(t) count integers ≤t in class u that eventually equal b. Then Σ_{u∈U} f_u(t)=ν_b(t). Put Φ(t)=Σ_u H(u)f_u(t). Doubling a counted integer in class r gives an even predecessor in 2r. For each counted integer z in an active class r, (2z−1)/3 is a positive odd unit predecessor in one of the three classes y_j. It is ≤t when z≤3t/2. Both predecessor maps are injective, with disjoint parity, and the odd-lift sets for distinct r are disjoint because (3y+1)/2 modulo m determines the parent class. The integer b itself makes a further contribution for t≥b. Neither predecessor map can produce it from a counted z because z=T(b) would then eventually return to b. Thus
+
+    Φ(t) ≥ H(b)·1[t≥b] + Σ_{r∈U} H(2r) f_r(t/2)
+                           + Σ_{r∈A} M(r) f_r(3t/2).
+
+Multiply by t^(-α−1) and integrate from 0 to x. All f_r are zero below 1. After changing variables t/2 and 3t/2, the terms on [0,x] on the right dominate the left by the weak Bellman inequalities. The odd-branch boundary on [x,3x/2] is nonnegative. The missing even-branch boundary on [x/2,x] therefore satisfies, for x≥b,
+
+    Σ_r 2^(-α) H(2r) ∫_{x/2}^x f_r(t)t^(-α−1)dt
+       ≥ H(b)(b^(-α)−x^(-α))/α.
+
+Monotonicity bounds the left side above by Hmax ν_b(x) (1−2^(-α)) x^(-α)/α. Consequently
+
+    ν_b(x) ≥ [H(b)/Hmax] · ((x/b)^α−1)/(1−2^(-α))       (x≥b),
+    ν_b(x) ≥ [H(b)/Hmax] · (x/b)^α                      (x≥2b).
+
+This derivation only needs weak Bellman inequalities. Dropping the root term instead recovers the strict-margin integral argument in the source paper. With the present witness its coarse uniform constant is δhmin/(8hmax) > 4.0465·10^-9 for x≥16a.
+
+## Uniform and target-specific constants
+
+For an arbitrary unit a, take s=s(a) and A0=2^s a. This is active and ≤8a. Both even b_e=2A0 and odd b_o=(2A0−1)/3 are positive units mapping to A0. At most one can be periodic. If A0 is nonperiodic neither parent is periodic, and if A0 lies on a cycle there is exactly one cyclic predecessor. We may thus choose a nonperiodic parent b reaching a, with b≤16a. Its basin is contained in that of a, so ν_b(x)≤ν_a(x). For x≥32a, apply the last bound for b.
+
+For completeness, the checker computes the constant without the loss from bounding each factor by its global minimum. For active r=A0 mod m, let d(r)=3 for r≡2 mod 9 and 1 for r≡8 mod 9. These are the largest possible values of s(a) ending at r, by the doubling cycle modulo 9. Write P_r for the certified lower bound for 2^(-αd(r)), E_r for the certified lower bound for 2^(-α)H(2r), and O_r for the certified lower bound for (3/2)^α M(r). If the nonperiodic parent is even, its contribution in units of (x/a)^α is at least P_r E_r/Hmax. If it is odd the contribution is at least P_r O_r/Hmax, using b_o≤2A0/3. Taking the smaller covers both. Thus
+
+    C = min(1/32, min_r P_r min(E_r,O_r)/Hmax)
+      = 2605572831154117101543 / 12500000000000000000000000.
+
+For a≤x≤32a the trivial ν_a(x)≥1 (from the unit a itself) suffices since α<1 and C≤1/32. The nonperiodic-unit constant follows directly from the root contribution and the bound H(a)≥P_r h(r). Taking min(1/2,min_r P_r h(r)/Hmax) gives 210558016393587/200000000000000000. The cap covers a≤x≤2a.
+
+For target 1, take b=4, which maps through 2 and 1 to the cycle 1,2 and never returns to 4. Here H(4)=2^(-α)h(8), and h(8)=10,740,114. For x≥8 the lower constant multiplying x^α is at least (160046385/10^9)·h(8)/Hmax = 171891642018789/100000000000000000.
+
+If a unit target never reaches 1, every integer counted in ν_a(x) is also a unit exception, and every integer counted in π_a(x) is an exception. If an exception initially is divisible by 3, divide out its factors of 2 and apply one odd step to obtain a unit exception. All these quantitative estimates are sublinear in x and compatible with a zero-density exceptional set.
+
+## Source index regression
+
+The comparison covers the one-thread sweep in `src/krasikov_jacobi_cert.c` at repository revision `805ba3ef5342cab52f725ab7944cf4a8d321fac4`. The routine wrap_add subtracts the modulus only once. At k=4 the first incorrect row r=17 requests even index 24 instead of 6 in an array of length 18. At k=5 row r=38 requests odd indices 26,44,62 instead of 8,26,44 in an array of length 54. A true modulo addition passes exhaustive comparisons for k=4 through 11, and the original index generator passes for k=6 through 11. The small-level memory errors do not logically invalidate a correctly checked large-level witness. This audit neither obtains nor independently checks a level-23 vector. The upstream source paper is `paper/paper.tex`, section “Self-Contained Integral Proof of the Krasikov–Lagarias Criterion.”
+
+## Endpoint obstruction at every fixed level
+
+For every fixed k≥2 the weak Bellman inequalities on the units modulo m=3^k admit no nonzero nonnegative H at α=1. Consequently they fail throughout some neighborhood of 1 that can depend on k. This is a limitation of this particular finite criterion.
+
+To see this, sum the right-hand sides of the row inequalities over all units. The even map r↦2r is a permutation. The odd lifts over all active r partition the units in triples. At α=1, writing S=Σ H, the total right-hand side is at most S/2+(3/2)(S/3)=S, because a triple minimum is at most its mean. The row inequalities also put this total at least S. Hence every row is an equality, and each odd triple has three equal weights. These triples are exactly the fibers modulo 3^(k−1), so H depends only on its argument modulo 3^(k−1).
+
+Assume H already depends only on the residue modulo 3^ℓ with 2≤ℓ≤k−1, and consider active r and r'=r+3^ℓ modulo m. They are both active, with equal H(r),H(r') and equal H(2r),H(2r'). Their row equalities therefore force their odd weights to agree. If y=(2r−1)/3 modulo 3^(k−1), the second odd class is y+2·3^(ℓ−1) modulo 3^(k−1). Every unit y occurs, via r=(3y+1)/2 modulo m, where division by 2 is modular. Thus H is invariant on unit residues modulo 3^ℓ under adding 2·3^(ℓ−1), which cycles all three lifts of a class modulo 3^(ℓ−1). Descending gives H depending only on the two unit residues modulo 3. For k=2 this is already the initial triple conclusion. The inactive classes r=1 and r=5 modulo 9 then impose H(1)=H(2)/2 and H(2)=H(1)/2. Both weights vanish.
+
+If a sequence of feasible exponents converged to 1 at this fixed k, normalize each witness to max H=1. Some subsequence converges entrywise in the compact unit cube. The finite minima and coefficients are continuous, so the limit would be a nonnegative witness of maximum 1 at α=1, contradicting the preceding argument. This argument gives no uniform gap as k increases and no obstruction to linear density by other methods.
+
+## A two-sided bracket for the level-15 criterion
+
+An additional computation improves the level-15 counting exponent to α_lo=27539/31250=0.881248 and puts a ceiling on this finite method at α_hi=881249/1000000=0.881249. The preceding derivation of the root contribution and explicit constants applies at either feasible exponent. The displayed constants near the start of this note use 0.881146. Constants for 0.881248 appear in density_bracket.log.
+
+Run the additional checker using NumPy and the saved base witness:
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python density_bracket.py k15-881146.u32.gz
+```
+
+The endpoint vectors are reproducible integers. The program scales the base vector by 8 and applies 100 round-to-nearest integer sweeps using coefficient denominator 10^8. A bound on each sweep's largest intermediate verifies that int64 arithmetic cannot overflow. Proposal quality is immaterial to the subsequent check, which regenerates each raw child independently and enforces all row ratios with unbounded Python integers. For the lower endpoint it uses certified lower coefficients. For the upper endpoint it uses certified upper coefficients, verified by reversing the numerator comparison in the same integer-power enclosure test.
+
+Let T_β denote the reduced Bellman operator on active residues at exponent β. The exact checks give
+
+    T_lo h_lo ≥ [7939681160603619 / 7939680200000000] h_lo > h_lo,
+    T_hi h_hi ≤ [16297742082239977 / 16297746300000000] h_hi < h_hi.
+
+All components of both vectors are positive. For a full weak subsolution H at α_hi, repeated inactive inequalities bound each inactive H(u) by its first-hit lift from the active restriction v. Hence T_hi v≥v. Let M=max v/h_hi and choose an active row attaining this positive maximum. Monotonicity and positive homogeneity give v≤T_hi v≤M T_hi h_hi<M h_hi, contradicting equality in that row. The strict upper inequality remains strict in an open neighborhood of α_hi by continuity. Similarly the lower certificate survives in a neighborhood of α_lo.
+
+Feasibility is downward closed. If there is a weak full subsolution at α and 0<β<α, raise its entries to θ=β/α. For every active row, E^θ+O^θ ≥ (E+O)^θ with E,O the two nonnegative terms at α; minima commute with the positive power. Inactive rows admit the same power operation. The new vector is a weak subsolution at β. Thus the level-15 supremum is strictly between 0.881248 and 0.881249. The upper endpoint limits this finite Bellman criterion only. It gives no upper bound on the actual inverse counting function.

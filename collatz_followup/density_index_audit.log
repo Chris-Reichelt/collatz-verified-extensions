@@ -1,0 +1,8 @@
+k=4 original=mismatch r=17 even=(24, 3) expected=(6, 3) odd=([2, 8, 14], 0) expected=[(2, 0), (8, 0), (14, 0)] modulo_correction=PASS
+k=5 original=mismatch r=38 even=(33, 1) expected=(33, 1) odd=([26, 44, 62], 3) expected=[(8, 3), (26, 3), (44, 3)] modulo_correction=PASS
+k=6 original=PASS modulo_correction=PASS
+k=7 original=PASS modulo_correction=PASS
+k=8 original=PASS modulo_correction=PASS
+k=9 original=PASS modulo_correction=PASS
+k=10 original=PASS modulo_correction=PASS
+k=11 original=PASS modulo_correction=PASS

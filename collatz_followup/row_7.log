@@ -1,0 +1,2 @@
+start row=7 r=3 B=1760 M=1800 Bnext=2809 threads=4
+done row=7 hits=0 elapsed_s=0.937254 maxrss_kib=29568

@@ -1,0 +1,12 @@
+sha256_uncompressed=30cc11d1f987a79f10b06cf54132c8527982cd91c521c29c9f5bc8a3a2af63d8
+Q=1000000000 lower_numerators=[542935980, 294779478, 160046385, 86894941, 1429427419, 776087577, 421365869, 228774691] bases=[(1, 2), (1, 4), (1, 8), (1, 16), (3, 2), (3, 4), (3, 8), (3, 16)]
+PASS k=15 alpha=440573/500000 active=3188646 units=9565938
+min_weight=4418248 max_weight=1000000000 worst_residue=7272542
+delta_lower=5133715963/700655796875000 delta_decimal=7.32701561294e-06
+uniform_constant=2835253785761603/700655796875000000000000 uniform_constant_decimal=4.04657150973e-09
+strict-margin bound holds for 3 ∤ a and x >= 16a
+nonperiodic_constant=210558016393587/200000000000000000 decimal=0.00105279008197
+all_unit_constant=2605572831154117101543/12500000000000000000000000 decimal=0.000208445826492
+root-term bounds: pi_a(x) >= constant * (x/a)^alpha for x >= a
+h_at_8=10740114 one_constant=171891642018789/100000000000000000 decimal=0.00171891642019
+pi_1(x) >= one_constant * x^alpha for x >= 8 (nonperiodic seed 4)

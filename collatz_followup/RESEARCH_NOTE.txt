@@ -1,0 +1,171 @@
+COLLATZ: RESULTS OF THE CONTINUATION
+
+Map: T(n)=n/2 for even n, (3n+1)/2 for odd n. All starts and targets are
+positive integers. pi_a(x) counts n<=x that eventually reach a. nu_a(x)
+counts only those starts coprime to 3. A nonperiodic target means that no
+positive iterate returns to that target; it may later enter a cycle.
+
+RESULT 1. THE TWENTY PRODUCTION PREFIX CEILINGS WERE REPRODUCED
+
+The B=81 ladder in the reviewed upstream repository has twenty rows. Each
+row (r,B,M,Bnext) asserts that no odd n<2^B has an M-step parity prefix
+with at most 2r-1 runs. All twenty published searches returned zero hits
+at their stated M. The searches extended through B=714,867 and propagated
+the terminal bit ceiling to 1,133,058. Total recorded time was 556.61 s;
+peak resident memory was 1,043,200 KiB. Independent checks agreed on all
+31 smaller cases, including positive hit counts and 64-bit limb boundaries.
+
+An independent integer audit combines exactly these twenty ceilings with
+the classical cycle inequalities and the multi-minimum decomposition. It
+excludes all m<=130 over 219 continued-fraction intervals for each m.
+Here m is the number of local minima and K the number of odd steps.
+The tightest interval forces the impossible inequalities
+
+  K <= 194291081875913837834 < 205632218873398596256 <= K.
+
+All numerical decisions use integer intervals with outward rounding. The
+last continued-fraction denominator is >=2^364. Laurent's Corollary 2
+gives a decreasing upper envelope for the remaining infinite tail, and
+the corresponding exact integer comparison also passes. The published
+convergence threshold 2^71 is an external input. The original C search
+has been reproduced and reviewed, not formally verified in Lean.
+
+RESULT 2. AN INDEPENDENT DENSITY CERTIFICATE AT EXPONENT 0.881248
+
+Let alpha=27539/31250=0.881248. The independent checker verifies all
+3,188,646 active inequalities, which lift to 9,565,938 unit residue
+classes modulo 3^15. Every coefficient is bounded using integer-power
+enclosures; final row comparisons use unbounded integer arithmetic.
+
+The resulting explicit estimates are:
+
+  nu_a(x) >= 0.00020814267021 (x/a)^alpha,
+      for every a coprime to 3 and every real x>=a;
+
+  nu_a(x) >= 0.00105147455758 (x/a)^alpha,
+      for every nonperiodic a coprime to 3 and every x>=a;
+
+  nu_1(x) >= 0.00171697730137 x^alpha, for every x>=8.
+
+They imply the same bounds for pi_a(x). All displayed decimals round
+downward from checked rational constants. The all-target constant is
+
+  260403751700608149207 / 1251082977968750000000000,
+
+and the target-one constant is
+
+  343692972051093 / 200173276475000000.
+
+This is a self-contained computer-assisted certificate for a finite-level
+method. It is not a claim of a new literature record and does not verify
+the upstream exponent 0.9295, which requires a much larger calculation.
+
+RESULT 3. RETAINING THE ROOT TERM REMOVES THE SMALL SLACK FACTOR
+
+Let positive weights H on units modulo 3^k satisfy the weak inequalities
+
+  2^(-alpha) H(2r) + 1_active(r)(3/2)^alpha min_j H(s_j(r)) >= H(r),
+
+where active means r=2 or 8 modulo 9 and s_j are the three unit lifts
+of (2r-1)/3 modulo 3^(k-1). Write Hmax=max H.
+
+For a nonperiodic unit b, the counting functions f_r(t) for ancestors
+of b obey an extra source term H(b)1[t>=b] in their weighted preimage
+inequality. The root b is not the image of either predecessor injection:
+that would require T(b) to return to b, making b periodic.
+
+Multiplying by t^(-alpha-1) and integrating from 0 to x leaves the
+nonnegative Bellman residuals and the odd-branch upper boundary. The
+remaining even boundary is at least H(b)(b^(-alpha)-x^(-alpha))/alpha
+and at most (1-2^(-alpha))Hmax*x^(-alpha)*nu_b(x)/alpha. Therefore
+
+  nu_b(x) >= H(b)/Hmax * ((x/b)^alpha-1)/(1-2^(-alpha))  (x>=b).
+
+For x>=2b this is >=H(b)/Hmax*(x/b)^alpha. No strict positive slack
+is needed. For an arbitrary unit a, double at most three times to an
+active a*. Its even and odd unit parents are distinct, and at most one
+is periodic. A nonperiodic parent b<=16a reaches a. Applying the bound
+there and treating the finite small-x range by nu_a(x)>=1 gives uniform
+constants. The checker refines them residue by residue. For a=1, the
+explicit nonperiodic root b=4 gives the target-specific constant above.
+
+The complete derivation and constants are in density_proof.txt. This
+argument is a deduction in this continuation, with no claim of novelty.
+
+RESULT 4. THE FINITE LEVEL HAS A CERTIFIED CEILING
+
+The same package regenerates two positive integer witnesses. At the
+lower endpoint alpha=0.881248 the reduced Bellman operator expands
+every component by at least
+
+  7939681160603619 / 7939680200000000 > 1.
+
+At beta=0.881249 another vector contracts in every component by at most
+
+  16297742082239977 / 16297746300000000 < 1.
+
+Monotonicity and positive homogeneity give a maximum-ratio contradiction
+for any proposed weak subsolution at beta. Raising a feasible weight
+vector to a positive power <1 proves that feasibility is downward closed
+in the exponent. Continuity and the strict margins put the supremum for
+this level-15 criterion strictly between 0.881248 and 0.881249.
+
+This is a ceiling for the finite residue method, not for actual Collatz
+ancestor counts. More generally no fixed level admits a nonzero
+nonnegative weak witness at alpha=1. Summing the inequalities forces
+equality everywhere and equality of the three weights in every odd
+fiber. Comparing lifted active rows successively makes H depend only
+on residue modulo 3. The inactive residues 1 and 5 then force
+H(1)=H(2)/2 and H(2)=H(1)/2, so H vanishes. Compactness gives a positive
+gap below 1 for each fixed level; that gap need not be uniform in k.
+
+RESULT 5. A COUNTEREXAMPLE WOULD POPULATE EVERY LARGE DYADIC INTERVAL
+
+There is an exact, unconditional inverse-map injection:
+
+  nu_a(X)-nu_a(X/2) >= (1/4) nu_a(3X/32).
+
+For each unit ancestor n<=3X/32, choose the least positive j with
+2^j n active. Then 1<=j<=4 and w=(2^(j+1)n-1)/3 is an odd unit
+ancestor satisfying n<=w<=(32/3)n<=X. There are at most four inputs n
+per w. Lift each odd w by its unique power of 2 into (X/2,X]. Distinct
+odd w have different lifts. This proves the inequality without any
+randomness or digit-distribution assumption.
+
+Combining it with Result 2 gives, for every unit a and X>=32a/3,
+
+  nu_a(X)-nu_a(X/2) >= (C/4)(3/32)^alpha (X/a)^alpha
+                         >= 0.00000487 (X/a)^alpha,
+
+where C is the all-target constant in Result 2. The last safe decimal
+uses (3/32)^alpha >= 3/32, since 0<alpha<1.
+
+If a never reaches 1, all these starts are counterexamples. Thus a
+nonempty exceptional set must meet every sufficiently large dyadic
+interval in at least a fixed positive multiple of X^0.881248.
+
+WHY THIS STILL DOES NOT CONTROL DISTINCT FIRST-DESCENT EXCEPTIONS
+
+Let B be the set of nonconvergent starts, assume it is nonempty, and
+let a be its least element coprime to 3. Such an element exists because
+every positive multiple of 3 eventually reaches a unit. Forward unit
+invariance implies that every unit ancestor of a has orbit minimum a.
+All the polynomially many starts above can therefore belong to this
+single minimum fiber. Most fall below their own starting value on
+their way to a and are not first-descent exceptions themselves.
+
+If a diverges, those starts also share one last-exit edge from [1,X].
+Their trajectories have merged by the time they reach a. Counting
+starts, paths, or edge crossings with multiplicity cannot alone force
+many distinct exceptional minima. exception_transfer.txt includes the
+precise statements and proofs, including the exact logarithmic loss
+from nonunit ancestors in a fixed minimum fiber.
+
+WHAT REMAINS OPEN
+
+The reproduced cycle result concerns m<=130, not all cycle sizes.
+The density estimates are sublinear and allow exceptional orbits.
+The dyadic result constrains how a counterexample's predecessor set
+would be distributed, but does not prove that no such set exists.
+No positive counterexample, universal descent theorem, or Lean proof
+of the full Collatz conjecture has been produced.
