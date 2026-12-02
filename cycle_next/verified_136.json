@@ -1,0 +1,149 @@
+{
+  "status": "PASS conditional exclusion for exactly 136 odd local minima",
+  "prior_commit": "e326c17deeeac866a7c116d980a7463c035ec29a",
+  "prior_input_sha256": {
+    "collatz_research_cycle/audit134.py": "9e2b06713af1128643619a49c72be9b5f9c1f2e4bfadf2ddfcac9cfa274c3805",
+    "collatz_research_135/verified_135.json": "dedfc2bb174911c3a885a1bbbb293f96ecef00677bcc48369a5ee2223c4a38f2",
+    "collatz_research_135/cluster_check.cpp": "77d7328adb95cc0b8d137e393b740cf5078f1f3d6d9bfa53d3c13124735342f9",
+    "collatz_research_135/cycle135_proof.txt": "7bc4966f07d28751de49b8ec7a53f386547e79ace27cd3bb808078a14a9ab6a8",
+    "collatz_extension/verified_padic_133.json": "2b72254b0e50fb43228c42feee349efc30ad7ea72dac0c49f487b53dfbadeb87"
+  },
+  "upstream_commit": "805ba3ef5342cab52f725ab7944cf4a8d321fac4",
+  "upstream_scanner_sha256": "ca09faf39d455aa841ddaf590c8f986d7a0d72a40f37c397e64e378b3e94937f",
+  "arithmetic": {
+    "finite_intervals": 219,
+    "original": {
+      "filtered": 37,
+      "remaining": [
+        [
+          43,
+          81,
+          773608221884778239220
+        ],
+        [
+          44,
+          83,
+          7737773882667638082549
+        ]
+      ],
+      "K_upper_interval_44": 7737773882667638082549
+    },
+    "four_rows": {
+      "filtered": 37,
+      "remaining": [
+        [
+          43,
+          81,
+          773608221884778239207
+        ]
+      ],
+      "K_upper_interval_44": 773608221884783638543
+    },
+    "all_rows": {
+      "filtered": 37,
+      "remaining": [
+        [
+          43,
+          81,
+          488092444794641388075
+        ]
+      ],
+      "K_upper_interval_44": 488092444794646787411
+    },
+    "q44": 7736332199829210068325,
+    "p43": 325919355854421968365,
+    "q43": 205632218873398596256,
+    "allowed_multipliers": [
+      1,
+      2
+    ],
+    "determinant_LHS_upper_scaled": 54780340099666720550801717109493956302095079393296419332938758124393298502328965575564395218320425340527245405865010752090667413644245990241683390867593084959252667439983824589086079363468119059088788383471141692456699055242878047360830195354554932831007167098017963115556180592682261817651458901086793276927,
+    "log2_lower_scaled": 124606592794178379834942157015327973260725777549818548919889062160856542278503538017240508556319343545235776417566655832902220557522478644110217075261513836839396089380897954160502582582011535456352891435689181660887803024528449058262732172678320723819450786384318433514902743298912695256684345870847729194270,
+    "log_scale_bits": 1024,
+    "tail_power": 364,
+    "tail_numerator": 483681733733790002919234659854465338029830569984
+  },
+  "cycle_specific_prefixes": [
+    {
+      "r": 2,
+      "B": 92,
+      "M": 94,
+      "hits": 1033,
+      "unresolved": 0,
+      "max_steps": 669
+    },
+    {
+      "r": 3,
+      "B": 92,
+      "M": 97,
+      "hits": 107646,
+      "unresolved": 0,
+      "max_steps": 698
+    },
+    {
+      "r": 4,
+      "B": 90,
+      "M": 103,
+      "hits": 173763,
+      "unresolved": 0,
+      "max_steps": 724
+    },
+    {
+      "r": 5,
+      "B": 89,
+      "M": 107,
+      "hits": 1246845,
+      "unresolved": 0,
+      "max_steps": 817
+    },
+    {
+      "r": 6,
+      "B": 86,
+      "M": 114,
+      "runs_enumerated": [
+        10,
+        11
+      ],
+      "lower_runs_covered_by": 5,
+      "hits": 250258,
+      "unresolved": 0,
+      "max_steps": 672,
+      "residues_sha256": "e8058d174b6dc833efede609dabb17416ee6c5c6e4ede3b247b5904131fefabf"
+    }
+  ],
+  "branches": {
+    "double": {
+      "classes": 1,
+      "nodes": 54770,
+      "direct": 426811,
+      "survivors": 0,
+      "constants_sha256": "a65d84c69824cafa741eca11127f2572e7d74638bf12a15494f2d7fb8832379d",
+      "classes_sha256": "db55567896d78bb1676f8c630407899df767264803741bfdeb07b96dc83eb6b7",
+      "full_log_sha256": "a9564e223e7edbbf75e45bfaa26868f20981a438a3204c40db7188a499c1a3a6"
+    },
+    "singleton": {
+      "classes": 1,
+      "nodes": 15206938,
+      "direct": 139607737,
+      "survivors": 0,
+      "constants_sha256": "52ce7949c83da66b2a8791749c48d521b11c4b27051e379dfeaa7261cc3819ca",
+      "classes_sha256": "b16e61205f9d0ea822f447ddb11e0af3def2734838e6761193882cf876633368",
+      "full_log_sha256": "001de7ef6742a6d6179ff74650b121b07769773b3d571ed36a684565b77cd1d8"
+    },
+    "pair": {
+      "classes": 899,
+      "nodes": 6796384,
+      "direct": 53991002,
+      "survivors": 0,
+      "constants_sha256": "e281a7aed79a5b905107e75b4fbbb92bd398472e606e6a7c1c23d0b776487bdb",
+      "classes_sha256": "e87cdd256b99279d77379648ed7c5f42c04da31d9d24fdb444b83812bb5fa9f7",
+      "full_log_sha256": "c05de3ab85288eba3dcdd9f2bbdcc23ae8c52d60075df3a257a276cafc3d4481"
+    }
+  },
+  "source_sha256": {
+    "audit136.py": "f716eac76290941776bb4863f5ca7822f3d4fd468978b7afb741a4ba87c9331e",
+    "all_hits.c": "87fdaad2fb0098c71c4a806341e29dffbd2753a40b6cfcc4d8786aaeb5a9601d",
+    "six_run.cpp": "cb7f2599a6c95ab588d2ee5d2b3bef5a466d83750d4972c6b9003627f7ce3c46",
+    "prepare136.py": "191bfa84d06a2d7d839a1497f87cd493d9e19427187f8c2f2a534f51484446a0"
+  }
+}

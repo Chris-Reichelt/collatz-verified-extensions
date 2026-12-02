@@ -1,0 +1,62 @@
+Additional source review of the six-run predecessor enumeration
+
+I reviewed six_run.cpp at SHA-256
+cb7f2599a6c95ab588d2ee5d2b3bef5a466d83750d4972c6b9003627f7ce3c46
+at its production parameters B=86, M=114. This audit addresses the
+new 10- and 11-run scanner, rather than the full 136-cycle argument.
+
+For each first-odd M-bit word let K_i and S_i denote cumulative odd
+and even lengths. There are five represented pairs. A 10-run word
+uses S5=M as a zero final shift; the positive remaining final even
+length is M-K5-S4. An 11-run word has S4<S5 with K5+S5<M and the
+positive remaining final odd length is M-K5-S5. All other cumulative
+sequences increase strictly. The inverse odd block z -> (2/3)^k(z+1)-1
+alternating with the inverse even block z -> 2^l z produces the signed
+five-term-pair residue and final -1 used in the implementation.
+The even-ending omitted shift has total 2-adic valuation M, and the
+terminal odd-ending residual term likewise vanishes modulo 2^M. Thus
+the single sentinel zero is appropriate for both reconstructions.
+
+Given K5+S4<=M-1, K5>=K3+2, S4>=S2+2, we get S2<=M-K3-5.
+Since S2>=2 this gives K3<=M-7. Also S4>=4 gives K5<=M-5 and
+K4<K5. All these extrema are admitted by the loops. Left and right
+partial sums share precisely K3; testing e.s2<s3 completes the one
+unmatched order restriction. The cumulative-coordinate loops on
+the two sides impose no additional relation on an admissible word.
+
+At M=114 the 64-bit top entries discard the bottom 50 bits. Summing
+all five positive and at most five negative terms before the final -1
+gives a total truncation error of absolute value <5 in units of 2^50.
+For any acceptable start the complete unshifted sum modulo 2^114 lies
+in [1,2^86]. Its truncated sum modulo 2^64 must consequently be in
+[-6,2^36+6]. The left insertion puts every permitted right sum in
+the buckets between complement endpoints inclusive. The interval
+width 2^36+12 is smaller than the bucket width 2^42, so it spans
+at most two adjacent buckets even on wrapping. The stored bitmap
+only rejects buckets with no inserted left tuple. The second test
+adds six and checks the cyclic interval before the full exact check.
+None of these steps discards a valid modular sum. Every exact modular
+product or signed sum needs only its low 114 bits, so standard
+unsigned wraparound modulo 2^128 followed by the mask is valid.
+The Newton recurrence doubles known inverse precision seven times
+starting with the inverse mod 2. The sentinel P(k,M) remains zero.
+
+I recomputed max C(K3-1,2)C(109-K3,2)=2047761 at K3=55. The 2x
+insertion upper bound fits signed int indices. The global word count
+C(113,9)+C(113,10)=68058620813106 fits the 64-bit hit counters.
+At production every bit shift stays inside its type, and the OpenMP
+partitions give each worker its own mutable index and disjoint
+output slots. The bit-length descent loop tests >=2^71; a 100000
+step cutoff can only create a conservative unresolved report. All
+actual hits completed in fewer steps.
+
+For the entire production output I decoded the 16-byte little-endian
+records in Python, checked strict ordering and 1<=n<2^86, and iterated
+the literal shortcut map. Of the 250258 starts, 21663 had 10 parity
+runs in their first 114 steps and 228595 had 11. Every one first
+visited a value below 2^71 by step 672, with 672 attained. The sorted
+output SHA-256 was
+e8058d174b6dc833efede609dabb17416ee6c5c6e4ede3b247b5904131fefabf.
+Following the positive records alone checks their validity. The source
+and coverage argument above addresses exhaustiveness; the separate
+independent six-run enumeration is an additional computational check.

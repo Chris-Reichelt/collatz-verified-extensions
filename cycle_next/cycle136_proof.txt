@@ -1,0 +1,224 @@
+A cycle-specific six-sequence prefix ceiling excludes the last 136-minimum cases
+
+Theorem. Assume the computational verification below 2^71, the previously
+checked 22-row Terras ladder, the cycle product and growth estimates, the
+Bennett–Bugeaud–Mignotte 3-adic endpoint inequality, and Laurent's tail
+bound used in companion commit e326c17deeeac866a7c116d980a7463c035ec29a.
+Then a nontrivial positive cycle of the shortcut Collatz map cannot have
+136 local minima. With the previous exclusions it must have at least 137.
+The computer-assisted cycle exclusion is independent of the Lean results.
+
+1. Cycle-specific prefix budgets
+
+Write T(n)=n/2 for even n and (3n+1)/2 for odd n. A run is a maximal
+constant-parity string. A sequence consists of an odd run and the
+following even run. For r sequences let N_r be their odd-step sum plus
+all their even steps except the final even run. For an odd starting
+minimum, N_r>=M means the first M parity bits have at most 2r-1 runs.
+Suppose every x<2^B with such a prefix is known to enter [1,2^71).
+Then no nontrivial cycle minimum below 2^B can have such a prefix.
+Consequently N_r<=M-1 on the putative cycle, and its r-sequence odd
+step total is at most M-r, as at least r-1 earlier evens were counted.
+
+Every M-bit parity word specifies one residue modulo 2^M by the
+Terras bijection. Since B<M, its least residue is the only possible
+integer in [1,2^B). For r=2,3,4,5 the upstream MITM enumerates these
+residues; the all-odd word is 2^M-1 and outside the range. The
+single-threaded all_hits.c starts the actual T iteration at every
+positive hit. There is no large-endpoint condition. The following
+table gives the entire count and longest time to enter [1,2^71).
+
+  r      B      M      positive residues     max T steps
+  2     92     94                 1,033            669
+  3     92     97               107,646            698
+  4     90    103               173,763            724
+  5     89    107             1,246,845            817
+
+For r=6 take B=86 and M=114. A 114-bit word with at most nine runs
+has a 107-bit prefix with at most nine runs, and 2^86<2^89, so the
+r=5 row already excludes it on a cycle. The new enumeration of exactly
+10 or 11 runs gives another 250,258 starts; every one enters [1,2^71)
+within 672 T steps. Its complete sorted set of unsigned 16-byte
+little-endian integers has SHA-256
+e8058d174b6dc833efede609dabb17416ee6c5c6e4ede3b247b5904131fefabf.
+In particular the first six sequences from a cycle minimum below 2^86
+contain at most 108 odd steps.
+
+Let v_i=log_2(x_i+1), delta=log_2(3), eps=1/(2^71 log(2)). Each row
+consequently has
+  v_(i+r) < B+(delta-1)(M-r)-r+r eps <144.
+All five strict numerical comparisons use the prior rational log
+enclosures. In particular each row has BOTH a maximum odd-step sum and
+a bound on the endpoint. The previously proved one-sequence result
+also gives x_i>=2^98 when x_(i+1)>=2^144.
+
+2. The six-sequence enumeration
+
+In this section B=86, M=114. For a word starting odd with exactly
+10 or 11 runs, let K1<...<K5 be the cumulative lengths of the first
+five odd runs and S1<...<S4 the cumulative lengths of the first four
+even runs. If there are 10 runs, the final even steps are uncompleted
+for purposes of the telescoping congruence; set S5=M as a sentinel.
+For 11 runs take S4<S5<M-K5, the actual cumulative length through the
+fifth even run, with the remainder an odd run. For both cases require
+K5+S4<=M-1. All first run lengths and all successive differences are
+positive. These coordinates characterize the words uniquely.
+
+In Z/2^M let P(k,s)=2^(k+s)3^(-k) and P(k,M)=0. The residue of the
+starting value is
+  x = -1 + sum_{i=1}^5 (P(Ki,S_(i-1))-P(Ki,Si)),     S0=0.
+This follows by backwards composition of x_i+1 =
+(2/3)^k_i(2^l_i x_(i+1)+1) for completed sequences. When the word ends
+in even steps the leftover current value is divisible by the corresponding
+power of 2; when it ends in odd steps its value plus one is divisible by
+that power of 2. Equivalently it is the pinned upstream Terras sum for
+one additional odd/even pair.
+
+The implementation fixes K3 in [3,M-7]. Store a left sum
+  L=P(K1,0)-P(K1,S1)+P(K2,S1)-P(K2,S2)+P(K3,S2)
+for 1<=K1<K2<K3 and 1<=S1<S2<=M-K3-5. This upper limit follows
+from K5>=K3+2, S4>=S2+2 and K5+S4<=M-1. Probe the remaining sum
+  R=-P(K3,S3)+P(K4,S3)-P(K4,S4)+P(K5,S4)-P(K5,S5)
+for K3<K4<K5<=M-5, 3<=S3<S4<=M-K5-1, and each admissible S5 or
+sentinel M. Enforce S2<S3 at the match. The minimum lengths give
+K3<=M-7. These loops contain all valid coordinates and the final
+exact condition is (L+R-1 mod 2^M)<2^B.
+
+The coarse filter takes h=M-64=50, replacing each individual P by
+floor(P/2^h). In the complete signed sum before the final -1 there
+are five positive and five negative terms. The error in units of
+2^h has magnitude <5. Write T_L,T_R for the sums of the truncated
+left and right terms, computed modulo 2^64. An accepted x requires
+  (T_L+T_R) in [-6,2^(B-h)+6] modulo 2^64.
+Indeed the untruncated sum lies in [1,2^B] modulo 2^M. For fixed
+T_L, all allowed T_R are in one cyclic interval. Index the top 22 bits
+of this interval from first bucket through last, both inclusive. The
+interval has width at most 2^36+12 while a bucket has width 2^42.
+The boolean bitmap indicates exactly which heads were inserted. The
+second coarse comparison checks the stated cyclic interval before
+reconstructing the full modular sum and testing it with exact 128-bit
+integer arithmetic. Two filters can admit extra tuples, each receiving
+the full test. The sorted accepted values are checked for duplicates.
+
+Native unsigned 128-bit wrap before reducing modulo 2^114 is valid.
+Newton's seven inverse doublings from 1 invert 3 modulo 2^128, and
+the implementation also checks the inverse modulo 2^114. The sentinel
+column is zero-initialized. At fixed K3 there are at most
+C(K3-1,2)*C(109-K3,2)<=2,047,761 left tuples. At most two bucket
+entries are inserted per tuple, well within the signed integer indices.
+C(113,9)+C(113,10)=68,058,620,813,106 bounds all final residue tests
+and fits an unsigned 64-bit count. Each thread owns its own tables;
+K3 ranges partition the output. The physical descent checks use GMP.
+
+3. Recomputed 136-minimum interval frontier
+
+Let K,L denote total odd and even steps and lambda=(K+L)log(2)-Klog(3)>0.
+Use the previous rigorous continued fractions p_i/q_i for log_2(3).
+The cycle argument is rerun for exactly 136 minima over all 219 finite
+intervals [q_i,q_(i+1)) and the infinite tail. In any segment of n
+sequences from x<2^b, the classical recurrence bounds its total odd
+steps. Additionally any certified row (r,B,M,Bnext) with b<=B and n>=r
+gives the upper bound M-r+U(Bnext,n-r). Take the minimum over all
+eligible rows and the classical bound. This dynamic program U is valid
+by induction on n. Combine the same multiple-small-minimum bounds,
+3-adic terminal-run bound P(b)=148 b E^2 with
+E=max(12,bit_length(q_(i+1))+2), and the same Laurent infinite tail
+as in the earlier proof with m replaced by 136. The exact tail check
+uses t=floor(log_2(q219))=364 and
+  2^136 (41(t+4)^2+10) < 2^t,
+with the prior monotone tail argument for larger K.
+
+With the original 22 rows there are TWO surviving finite intervals:
+  i=43,  b0=81, K<=773608221884778239220;
+  i=44,  b0=83, K<=7737773882667638082549.
+The four all-hit rows through r=5 close interval 44. The six-sequence
+row further reduces the only remaining interval to
+  i=43,  b0=81, K<=488092444794641388075 < 3q,
+  q=205632218873398596256,  p=325919355854421968365.
+At least one minimum is <2^81 and hence <2^86.
+
+For ANY chosen anchor x_0<2^86, an additional small minimum x_j<2^b
+would imply
+  K<=min(U(86,j),U(86,j-1)+P(b))
+    +min(U(b,136-j),U(b,135-j)+P(86)).
+For K>=q the exact checks imply x_2,...,x_7>=2^86 and x_8,...,x_134
+>=2^144. At positions 0,1,135 only 2^71 is needed here. Let lambda43
+=p log(2)-q log(3)>0. Sum these weak reciprocal bounds to upper-bound
+lambda. The exact integer check gives q*lambda_upper+Kmax*lambda43_hi
+<log(2). Since q*lambda-K*lambda43=(q(K+L)-Kp)log(2), coprimality
+forces (K+L,K)=a(p,q) with a=1 or 2. No double-case gates enter that
+determinant. In the double case rerun the same split with K>=2q. It
+gives x_1,...,x_6>=2^86 and x_7,...,x_135>=2^144.
+
+4. Three certified residual searches
+
+Use the shifted logarithmic residual, CRT and directed parity search
+proved in cycle135_proof.txt. The C++ checker is byte-identical. In the
+double case take y=x_0<2^86, lambda=2 lambda43 and the positional
+gates just derived. In the single case a minimum y<2^86 can only
+have another such minimum at an immediate neighbor. Both neighbors
+cannot be small, as they are two positions apart. Thus either y is the
+only such minimum, or two are consecutive. In the second case let
+y=x_0 be the second and w=x_135 the first. The positional bounds from
+w give y's x_7>=2^144 and the bounds from y give x_8,...,x_134>=2^144.
+For each early endpoint use the six cycle-specific predecessor gates
+for distances r=1,...,6, with exponents 98,92,92,90,89,86.
+
+In each of the following lists the entries are exact lower exponents
+for that search, i.e. x_i>=2^g_i is necessary; stronger bounds could
+also hold. Index zero is the starting value used by the search.
+
+  double:     g_1,...,g_6 = 86,89,90,92,92,98.
+              g_7,...,g_135 =144.
+  singleton:  g_1,...,g_7 = 86,86,89,90,92,92,98.
+              g_8,...,g_134 =144, g_135=86.
+  pair:       g_1,...,g_6 = 86,89,90,92,92,98.
+              g_7,...,g_134 =144. Peel the final w-to-y sequence.
+
+The terminal correction sigma=2^-g_n uses n=135 for the first two
+cases, n=134 for the pair. With D,u as in the previous proof and
+R_i=sum_{h=i}^n 2^-g_h, a partial prefix in odd run j or the following
+even run forces
+  y >= (D+u+a0)/(lambda_hi+sigma) - (D+u),
+  y <= a0 + (H+a0)/(lambda_lo-R_(j+1)).
+Here H=D+u on an odd run and H=D on the following even run. The shift
+a0=0 for the first two cases. For the pair use
+  beta=3^k/2^(k+l), e=2^-l, a0=beta-e, y=beta(w+1)-e,
+  y=-2^-l modulo 3^k.
+Both members are in [2^71,2^86), so 1<=k<=86 and 1<=l<=70 suffice.
+If a 3^k step exceeds 2^87+1, only its least residue can lie in range.
+The generated 899 admissible pair classes have 0<a0<2^16.
+
+For the unshifted double and singleton, the depth-zero interval forces
+y<2^74. The first odd run increases D by at most 1. Every later odd run
+starts at x>=2^86 and adds at most (y+D)/2^86. Induction over at most
+seven later runs gives D<=1+7(2^74+2)/2^86<2. In the pair search
+there are at most seven runs before the 144-bit gate, y<2^86 and all
+subsequent minima are >=2^86. Hence the old bound
+D<=sum_{i=0}^6(1+2^-71)^i<8 applies. In all cases intervening iterates
+are >=y before the target, so u=(y+D)/x<2. The prior table caps and
+the lower subtraction of 16 remain safe. With a0<2^16, its 2^52-scaled
+integer and the coefficients <2^55 yield a product <2^125.
+
+For each generated class, let I=[lo,hi] and let d be its initial odd
+modulus. At a branching node (more than 32 representatives) at depth
+t, 32*d*2^t<=hi-lo. For each class containing such a node the generator
+checks its largest possible branching depth t<75 and
+(hi+1)(3/2)^t<2^125. A parity tree state at that depth fits by the
+shortcut growth bound. At a branching node the maximal state dominates
+32 times the slope; child formulas including the intermediate triple
+all fit unsigned 128-bit arithmetic. The 144-bit gate cannot be reached
+before direct checks, and direct exact or GMP checks through index 12
+use valid positional gates. With <=86*70 initial classes and depth <=75
+all node and candidate counts fit in the prior 128-bit counters.
+
+Actual exhaustive results
+
+  branch       classes          nodes       direct starts       survivors
+  double             1         54,770             426,811              0
+  singleton          1     15,206,938         139,607,737              0
+  pair             899      6,796,384          53,991,002              0
+
+All possibilities for 136 minima are therefore excluded under the
+stated inputs. This result does not decide arbitrary cycle lengths or
+the existence of a divergent positive orbit.
