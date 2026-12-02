@@ -1,0 +1,86 @@
+Finite excursions force disjoint high-floor predecessor families
+
+This combines the finite record argument with the selection of disjoint
+incoming branches. The result applies to actual finite excursions,
+including excursions on trajectories that later converge or cycle.
+
+Use the shortcut map, the definitions of sigma and N(F,b) from
+excursion_bridge.txt, and the uniform inverse-cut lower bound
+gamma(Y/t)^alpha for every nonperiodic unit target t and Y>=t.
+Set g=3/2, c=1/ln(g)+1/ln 2. Fix integers F>=1 and b>=2, and define
+
+  s = N(F,b),                  R=3(F+1)g^(s+2).
+  H >= (F+1)exp(b/c),          2R <= X < H.
+
+Let E(F,H;X) be the number of unit starts n in (X/2,X] that visit
+a value >=H before their first visit to [1,F]. This is a finite,
+decidable event: stop on crossing either threshold or on repeating
+a state strictly between them. Positivity and finiteness of that
+integer interval guarantee termination. The following implication holds:
+
+ If some unit a<=F ever visits a value >=H, then
+             E(F,H;X) >= gamma (X/(2R))^alpha.                  (1)
+
+All starts counted in the displayed lower bound may be chosen pairwise
+incomparable. They in fact hit one and the same integer H'>=H,
+and their attained minimum through the FIRST visit to that exact
+integer H' is one and the same integer m>F. The first visit to
+any value at least H may occur earlier. The stated count needs
+only the weaker threshold event and remains directly decidable.
+
+Proof. Let z_0=a,...,z_t=H' be the orbit stopped at the first time
+it reaches or exceeds H. This prefix has no repeated vertex, since
+an earlier repeat would prevent reaching a new height. Its strict
+suffix minima r_0<...<r_M=H', chosen with last occurrences, satisfy
+r_0<=F and r_(j+1)+1<=g(r_j+1). For j<M, the record r_j is odd
+since its successor is larger. Write r_j=z_(i_j), and put
+c_j=2T(r_j)=3r_j+1, the even sibling of r_j.
+
+There is at most ONE c_j on the full forward orbit of a. First,
+none is in z_0,...,z_(t-1). If c_j=z_l with l<t, equality after
+applying T forces l=i_j by distinctness of z_1,...,z_t, impossibly
+equating an even and an odd input. If some c_j occurs at an index
+l>=t, take the first such occurrence. Its next value z_(i_j+1)
+has already occurred (possibly at t). The resulting cycle repeats
+the block from i_j+1 through l. By construction the only c in that
+block is c_j. No other sibling can ever be visited.
+
+Delete this possible sibling and its index. Every remaining c_j is
+nonperiodic, as it maps onto the forward orbit and never reappears
+there. Its ancestors cannot lie on the forward orbit. Its full unit
+ancestor basin is disjoint from each other retained basin since
+after one step the orbit of each retained c_j stays on the forward
+orbit of a. Let b_j=min Anc_U(c_j), and m_j=min(b_j,r_(j+1)).
+The b_j are distinct off-orbit vertices, and the r_(j+1) are
+distinct on-orbit vertices. Hence all m_j are distinct.
+
+Every unit ancestor n of b_j reaches H'. Its route from n through
+c_j consists of unit ancestors of c_j, all >=b_j, and visits b_j.
+The part strictly after c_j through H' is the original prefix after
+r_j; its precise minimum is r_(j+1). Thus the minimum of the joined
+route is m_j. No such n has a prior visit to H': a visit before or
+at c_j would put c_j on the forward orbit of H'; the segment after
+c_j has H' only as its endpoint. In particular m_j has a forward
+path to H' all of whose values are >=m_j. If m_j<=F, the rise and
+possible subsequent fall bounds of excursion_bridge.txt imply
+sigma(m_j)>b, since H'>=H>=(F+1)exp(b/c). There are at most s
+distinct such labels.
+
+Choose the first record strictly above F. Its shifted value is at
+most g(F+1). The next s+2 records counting this one are all proper
+records before H', with shifted values at most g^(s+2)(F+1):
+otherwise the terminal H'+1 would be <=g^(s+2)(F+1), contradicting
+H'>=H>X>=2R. At most one of these records was removed and at most
+s of the other labels can be <=F. At least one remaining m_j>F,
+and b_j<=c_j=3r_j+1 < R. The inverse cut at b_j with Y=X/2 gives
+the claimed antichain and bound (1). Every start reaches H' while
+remaining above F, including the entire future segment from the
+moving root through H'. No conjecture about infinite trajectories
+or about E was used.
+
+This criterion compares a forward excursion with the frequency of a
+finite high-floor excursion event, whose membership permits inspection
+at finite integer thresholds. It avoids replacing an absolute floor
+by the moving start n. An upper bound for E(F,H;X) below (1) at a
+suitable sequence of scales would rule out the corresponding high
+excursions. No such upper bound is proved here.

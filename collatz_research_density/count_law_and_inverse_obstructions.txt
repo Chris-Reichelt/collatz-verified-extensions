@@ -1,0 +1,220 @@
+First-descent counts, inverse families, and the additive error
+
+1. What the stated count law E implies
+
+Let p>1, tau=1-h>0, P(b)=p^(-tau b+o(b)), and C*=1/tau. Let
+sigma(n) take positive integer values or infinity (allowing zero also
+causes no change). Write N(X,b)=#{positive n<=X:sigma(n)>=b}.
+Assume the proposed E: for each fixed K and 1<=b<=K log_p X,
+
+ |N(X,b)-X P(b)| <= epsilon(X) X P(b)+X^epsilon(X),
+
+with epsilon(X)>=0 tending to zero (it may depend on K). Fix
+0<C_-<C*<C_+, put b_-=floor(C_- log_p X), b_+=ceil(C_+ log_p X).
+Then as X tends to infinity,
+
+ #{X/2<n<=X: b_-<=sigma(n)<b_+} ~ (X/2)P(b_-),                  (1)
+ N(X,b_+) <= X^o(1).                                           (2)
+
+In (2) the upper-bound notation permits zero. For (1), XP(b_-) is
+X^(1-tau C_-+o(1)), of positive polynomial order, so dominates the
+additive error at X and X/2. E with the SAME integer b_- yields
+N(X,b_-)-N(X/2,b_-)~XP(b_-)/2. One can use any fixed K>C_+ plus
+one to cover rounding and the smaller X/2. At b_+, XP(b_+) tends
+to zero, giving (2). Removing at most (2) leaves (1); all remaining
+stopping times are finite. Consequently near-critical finite stopping
+times occur on every sufficiently large dyadic interval. For every
+fixed C>C*, the number of n<=X with sigma(n)>=C log_p n is X^o(1).
+To see this, on a shell (Y/2,Y] use any fixed C' strictly between
+C* and C and apply (2) with ceil(C' log_p Y), valid for large Y.
+For any eta>0 the shell count is eventually <=Y^eta. Summing the
+geometric series over dyadic Y and absorbing finitely many initial
+shells proves the assertion.
+
+E is stable under changing sigma on ANY integer set A with counting
+function A(X)<=X^o(1). Indeed the change in N is at most A(X), uniformly
+in b. Increasing epsilon to the maximum of epsilon and
+ln(X^epsilon+A(X)+1)/ln X retains its convergence to zero. This
+property obstructs a deduction of pointwise upper bounds from E as
+a statement about counts. It does not prove or disprove E for Collatz.
+
+Here is a coherent example with matching nested Haar probabilities.
+Take p=2 and any 0<tau<1. Define sigma_0(n)=floor(v_2(n)/tau).
+Then P(b)=2^(-ceil(tau b)) is exactly the Haar mass of the nested
+2-adic divisibility cylinder and N_0(X,b)=floor(X P(b)).
+Change sigma to infinity at every n in a geometric sequence, such as
+the powers of two. For all b and X>=2 the new error is at most
+2+log_2 X, absorbed by X^epsilon with
+epsilon=ln(3+log_2 X)/ln X. It violates every eventual logarithmic
+upper bound on sigma. One can take a denser geometric sequence with
+ratio tending to 3/2 (e.g. the distinct floors of (3/2)^j); the
+error remains O(log X). This example is a distributional countermodel
+to direct inference, not a counterexample realized by a prescribed
+Collatz-type affine map. To prove an upper bound for every large n
+one would need additional arithmetic information. A shell estimate
+which forces the integer late count to be <1 would suffice. For merely
+excluding divergent **Collatz** orbits, the weaker logarithmic count
+or interval-cover tests of excursion_bridge.txt already suffice.
+
+2. Finite-horizon transfer between affine and slope survival
+
+For the shortcut Collatz map, all iterates with a fixed b-bit parity
+prefix are affine in the initial n during those b steps. To avoid a
+one-step indexing discrepancy, this section uses counts of sigma>b
+(no strict descent through step b). The count of sigma>=b corresponds
+to the same construction through b-1. If the usual first hitting time
+(including the crossing step) is paired literally with P_s(b) at
+>=b, E already fails at b=1: N(X,1)=floor(X), whereas P_s(1)=1/2.
+If sigma counts only divisions strictly before the crossing, the
+shift is implicit and this objection does not apply. Let e_i=1 if T^i(n) is odd
+and zero otherwise, A_i=sum_{j=0}^{i-1}e_j and S_i=3^A_i/2^i,
+so S_0=1. The exact identity is
+
+ T^j(n)=S_j(n+C_j),    C_j=sum_{0<=i<j, e_i=1} 1/(3S_i).
+
+This follows by dividing each iterate by its slope; at an odd input
+the additive 1/2 becomes 1/(2 S_(i+1))=1/(3 S_i). If all S_i>=1
+through b, every actual state through b is >=n. If j<=b is the
+first slope crossing below one, all S_i for i<j are >=1 and
+C_j<=j/3. Put d=j ln 2-A_j ln 3>0. Actual survival at this crossing
+requires n<=C_j/(exp(d)-1)<=j/(3d). For every rho>4.1163051,
+Wu and Wang's Theorem 1 gives d>=c_rho j^(-rho). The logarithmic
+form is nonzero by unique factorization, the integer coefficients
+are <=j in absolute value, and a finite number of small inputs is
+absorbed in c_rho. Consequently the two b-step survival predicates
+coincide for all
+
+ n > b^(1+rho)/(3c_rho).                                       (3)
+
+This leaves open possible disagreement below (3), including n=1.
+The full coefficient stopping-time equality for all integers n>=2
+is a separate question. In particular when b<=K log_2 X, the two
+counts differ by O_K,rho((ln X)^(1+rho)), uniformly in b, and their
+pointwise predicates on (X/2,X] are identical for sufficiently large
+X. The finite-depth estimate is specific to the positive Collatz
+offset and the displayed slope bound, not a claim for arbitrary
+unit-multiplier tables.
+
+The first b parity bits give a bijection between vectors and residue
+classes modulo 2^b. In detail, if a prefix of length j is fixed,
+replacing its representative n by n+2^j changes T^j(n) by the odd
+integer 3^A_j and preserves all earlier parities; hence the two lifts
+supply the two choices of the (j+1)-st bit. Thus if P_s(b) is the
+Haar slope-survival mass, the accepted classes number 2^b P_s(b).
+Every class contributes within one of X/2^b. Combining with (3),
+
+ |#{n<=X:sigma(n)>b}-X P_s(b)| <= 2^b P_s(b)+O_rho(b^(1+rho)). (4)
+
+In particular E with matched horizon holds without further input
+when b<=log_2 X-w(X), for any positive w(X) tending to infinity:
+the first term relative to XP_s(b) is <=2^(-w(X)) and a suitable
+X^epsilon(X) dominates the displayed polylogarithm. For b roughly
+C* log_2 X, with C*>1, incomplete-period distribution is precisely
+the unresolved issue; (4) does not settle it. Formula (3) also allows
+slope counts to be used exactly for the gap test at shifted heights
+y whose sole possible contributing integers satisfy (2/3)y-1 above
+the bound in (3). No uniform numerical value for c_rho is computed.
+
+3. Disjoint inverse families along one hypothetical unbounded orbit
+
+Write z_i=T^i(a) for an unbounded orbit of a unit a, and let
+Anc_U(t) consist of unit starts eventually reaching t. The z_i are
+distinct. For every odd z_i, set c_i=2z_(i+1)=3z_i+1. This is the
+even unit predecessor of z_(i+1), whose other inverse child is z_i. No c_i lies on the spine:
+if c_i=z_j, taking one forward step gives j=i by distinctness, but
+z_i is odd. If i differs from j, c_i and c_j cannot reach one another
+because after their first step each stays on the spine. Determinism
+therefore makes all Anc_U(c_i) pairwise disjoint.
+
+More generally any incoming off-spine predecessor b of a later z_i
+has first spine entry exactly there, and its entire basin belongs
+to that same first-entry class. At i>=1, the only other predecessor
+is z_(i-1); there is at most one off-spine sibling at that node.
+Together with Anc_U(z_0), the single spine vertices z_i (i>=1), and
+the basins of ALL off-spine siblings at i>=1 give a disjoint partition
+of the unit starts which ever meet this rooted spine. Every such start
+has a well-defined first spine vertex; at entry to z_i (i>=1) from
+outside the spine the previous point is its sibling. A unit start
+entering at z_0 belongs to Anc_U(z_0). Starts already on the spine
+have first entry themselves. The cumulative families Anc_U(z_i) are
+nested and cannot simply be added.
+
+Suppose a scale-uniform inverse-tree bound is available with positive
+weights as in ../collatz_extension/substantialresultproof.txt, with
+exponent alpha and weight ratio h0/h>0. For every Y, all c_i<=Y are
+nonperiodic and their first-exit cuts at Y consist of distinct
+incomparable even vertices in (Y,2Y], each branch contributing at
+least (h0/h)(Y/c_i)^alpha. Combining the cuts gives a genuine lower
+bound for bad starts in that interval,
+
+ (h0/h) Y^alpha sum_{i:z_i odd, 3z_i+1<=Y}(3z_i+1)^(-alpha).     (5)
+
+Those starts all have sigma=1, since the immediate halving is a
+strict descent; they eventually join the unbounded orbit. Thus (5)
+is not a lower bound for long first-descent times. An exponent gain
+from (5) requires a polynomial lower bound on the displayed orbit
+sum. The deterministic log-scale count of spine minima permits
+geometric spacing, for which the corresponding sum converges. No
+such polynomial growth of this sum is established. The exact
+partition locates the remaining possible amplification in the count
+of well-placed siblings, rather than in overlapping whole basins.
+
+4. A ternary obstruction to getting smaller ancestors at bounded depth
+
+Let k>=1, r>1 and r=1 modulo 3^k. Every positive ancestor other than
+r itself reached by an inverse word with <=k odd inversions is >r.
+There is no limit on the number of doublings in the word. Indeed,
+apply exactly the same word from 1. After j odd inversions the two
+outputs differ by a multiple of 3^(k-j): doubling preserves this
+property and an available odd inversion divides the scaled difference
+by 3. Before each of the first k odd inversions the two current states
+are congruent mod 3, so either both odd inversions are legal or neither.
+All integers reached from 1 stay positive. Write the resulting affine
+map W(s)=lambda s-c with c>=0. Nonempty pure doublings have lambda>1.
+If there is an odd inversion, c>0, so W(1)>=1 implies lambda>1.
+Thus W(r)=lambda(r-1)+W(1)>r.
+
+The Chinese remainder theorem allows r=1 mod 3^k jointly with
+r=-1 mod 2^(L+1), for any L. During its first L forward steps the
+orbit strictly increases via odd inputs. The first root consequently
+has no smaller ancestor of bounded odd depth, and it genuinely
+survives these L steps. At each later point of this increasing stretch,
+the smaller immediate parent is precisely the preceding spine point,
+and the sibling is even and immediately descends. Thus pointwise
+bounded-depth evidence of non-descent does not force an extra smaller
+ancestor. This does not construct an eternal first-descent exception.
+
+One cannot impose this ternary shield on every point of a given true
+divergent orbit using the Chinese remainder theorem. Nor does it
+exclude smaller ancestors beyond the shield. It identifies a missing
+hypothesis in arguments that attempt a fixed-depth amplification at
+every sufficiently long survivor. Related and stronger finite-depth
+inverse-minimum and matched-spine obstructions appear in the prior
+research cited below.
+
+References and scope
+
+Q. Wu and L. Wang, On the irrationality measure of log 3, Journal of
+Number Theory 142 (2014) 264-273, Theorem 1:
+https://doi.org/10.1016/j.jnt.2014.03.007
+
+R. Terras, On the existence of a density, Acta Arith. 35 (1979);
+coefficient versus actual stopping time is a classical distinction.
+A direct earlier study of the comparison is accessible here:
+https://www.ams.org/journals/proc/1981-082-01/S0002-9939-1981-0603593-2/
+
+Reciprocal cuts of the Collatz inverse graph and a uniform hitting
+deadline, rStation 195/v1, notes that every unbounded orbit has
+infinitely many suffix minima:
+https://rstation.ai/problems/collatz/papers/195/v1
+
+Inverse minima and escape to smaller Collatz sources, rStation 1;
+Smaller Collatz sources along the climb leave a positive 3-adic
+share unpaid, rStation 100/v1:
+https://rstation.ai/problems/collatz/papers/1
+https://rstation.ai/problems/collatz/papers/100/v1
+
+All orbit assertions here concern the positive integers. No numerical
+or literature priority record is claimed. No proof of E, eventual
+pointwise logarithmic stopping, absence of divergence, or the full
+Collatz conjecture follows from these partial results.

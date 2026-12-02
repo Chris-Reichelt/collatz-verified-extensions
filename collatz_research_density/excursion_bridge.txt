@@ -1,0 +1,170 @@
+A finite first-descent test for the heights of Collatz excursions
+
+Throughout, T(n)=n/2 for even n and (3n+1)/2 for odd n. Define
+sigma(n)=min{j>=1:T^j(n)<n}, with infinity for the empty set. Set
+S_b(X)={positive integers r<=X:sigma(r)>=b} and N(X,b)=|S_b(X)|.
+The interval-cover and count arguments below use no conjectural
+distributional hypothesis. The criterion they give remains to be met
+at an unbounded sequence of heights.
+
+1. Finite excursion bound with overlap accounted for
+
+Take an integer a>=1, a real X>=a, and an integer b>=2. Put
+
+ c = 1/ln(3/2) + 1/ln 2,          H_b(X) = (X+1) exp(b/c).
+ Choose any integer D with 1<=D<=floor(b ln 2 / ln 3).
+
+For every r define V_D(r)=min_{1<=j<=D} T^j(r) and define the closed
+interval I_D(r)=[r+1, V_D(r)+1]; it is empty if its endpoints are
+reversed. If the orbit of a ever attains a value >=H_b(X), then
+
+ [a+1,X+1] is contained in the union of I_D(r) over r in S_b(X),     (1)
+ N(X,b) >= 1+floor(ln((X+1)/(a+1))/ln(3/2)).                       (2)
+
+The intervals are in ordinary shifted height; taking logarithms of
+their endpoints gives the equivalent logarithmic cover. In particular
+whenever (1) has a gap, or when
+
+ a+1 <= (X+1)(2/3)^N(X,b),                                          (3)
+
+every future value of a is strictly smaller than H_b(X). A large
+cardinality by itself can coexist with a gap. One may use a superset
+of S_b(X) when certifying a gap.
+
+Proof. Let z_0=a,...,z_t=H be a finite orbit segment with H>=H_b(X).
+Choose the largest index i_0 minimizing z over this entire segment.
+If i_j<t choose i_{j+1} to be the largest index attaining the minimum
+on [i_j+1,t]. Continue to i_m=t and set r_j=z_{i_j}. Last occurrences
+ensure r_0<...<r_m, r_0<=a and r_m=H, even if the prefix revisits
+states. For j<m, r_{j+1}<=T(r_j). Since T(n)+1<=(3/2)(n+1),
+r_{j+1}+1<=(3/2)(r_j+1).
+
+Consider r=r_j<=X. The segment from it to H contains no state <r.
+It takes u=t-i_j >= ln((H+1)/(r+1))/ln(3/2) steps, since shifted
+height grows by at most 3/2 per step. If a future state <r exists,
+the first such state lies strictly after H. From H it takes strictly
+more than ln(H/r)/ln 2 additional steps since T(n)>=n/2. Therefore
+
+ sigma(r) > ln((H+1)/(r+1))/ln(3/2) + ln(H/r)/ln 2 >= b,          (4)
+
+with the assertion also valid if sigma(r)=infinity. Both logarithms
+in the numerators are at least b/c by H>=H_b(X) and r<=X. In
+particular u>=b/(c ln(3/2))=b ln 2/ln 3>=D. The next D iterates
+of r occur before or at the chosen H, and r_{j+1} is the minimum
+over the whole remaining segment. Thus V_D(r)>=r_{j+1}. It follows
+that I_D(r) contains the full segment [r_j+1,r_{j+1}+1]. Concatenate
+up to the first r_j>X to obtain (1), in fact extending its right end
+strictly past X+1.
+
+Writing t_0 for the index of the first r_j>X gives t_0 distinct
+survivors <=X and
+  X+1 < r_{t_0}+1 <= (3/2)^t_0(r_0+1) <= (3/2)^t_0(a+1).
+This is (2), and (3) contradicts it. The proof uses an arbitrary
+finite excursion, including excursions that later return to a cycle.
+
+Because V_D(r)<=T(r), the logarithmic length of I_D(r) is
+g_D(r)=max(0, ln((V_D(r)+1)/(r+1)))<=ln(3/2). The actual concatenated
+cover extends past X+1, so sum_{r in S_b(X)} g_D(r) is strictly greater
+than ln((X+1)/(a+1)) whenever a reaches H_b(X). Bounding this sum or
+computing the union are intermediate tests stronger than counting.
+To test a missing point y in the interval, in shifted height, it
+suffices to examine r with (2/3)y<=r+1<=y. All other intervals miss
+y regardless of the survivor status of r.
+
+An integer-only variant useful for checking examples: choose integers
+u>=D>=1 and v>=0 with u+v=b, and integer H satisfying
+  2^u(H+1)>=3^u(X+1),       H>=2^v X.
+If H>X, these hypotheses give the same necessary cover and count for
+every orbit with a visited value at least H. They follow directly
+from the separate ascent and descent time estimates in (4).
+
+For the convention S_b={sigma>=b}, the peak threshold can be sharpened
+to H+1 >= (X+1)exp((b-1)/c). Indeed T(v)+1>=(v+1)/2 also at even v.
+With R=(H+1)/(X+1)>1, the ascent takes at least
+ceil(ln R/ln(3/2)) steps. Any subsequent strict drop below r takes
+at least floor(ln R/ln 2)+1 further steps. Their sum is strictly
+greater than b-1 at the sharper threshold and hence at least b.
+Also ceil((b-1)ln 2/ln 3)>=floor(b ln 2/ln 3), since ln 2/ln 3<1.
+Thus the same D works. More generally the two integer bounds just
+given suffice whenever their sum is >=b and the first one is >=D.
+For S_b={sigma>b}, retain the original threshold or raise b by one.
+
+2. Consequences for unbounded orbits and large finite peaks
+
+If a forward orbit on positive integers is unbounded, all its states
+are distinct and it tends to infinity. The increasing suffix minima of
+the infinite orbit are well-defined, tend to infinity and each has
+sigma=infinity. Successive shifted minima grow by at most 3/2. Thus
+if r_0 is its first suffix minimum, for EVERY X>=r_0, and every
+finite b(X), even one chosen independently at each X,
+
+ N(X,b(X)) >= 1+floor(ln((X+1)/(r_0+1))/ln(3/2)).                (5)
+
+Every pair of forward orbits that ever meet shares its subsequent tail.
+Take h unbounded orbits, no pair of which ever meet. Their suffix-minimum
+sets are disjoint, so (5) adds and gives
+
+ liminf_{X->infinity} N(X,b(X))/ln X >= h/ln(3/2).              (6)
+
+In particular a liminf strictly below 1/ln(3/2) rules out all unbounded
+orbits. Bounded orbits of a function on positive integers eventually
+cycle. The possible existence of a nontrivial finite cycle is a separate
+issue. A finite count bound cannot distinguish the single global minimum
+of a hypothetical finite cycle from finitely many permitted outliers.
+
+There is more information if an upper bound holds on all sufficiently
+large X. Suppose N(X,b(X)) <= kappa ln X with kappa ln(3/2)<1, and
+b(X)<=K log_2 X+O(1), with b(X)>=2. Write t=1-kappa ln(3/2)>0.
+Then every positive start a satisfies a polynomial peak bound
+
+ sup_{j>=0} T^j(a) << (a+1)^((1+K ln(3/2)/ln 3)/t).             (7)
+
+For large a choose X=(a+1)^(1/t); (3) holds since
+(X+1)(2/3)^N >= (X+1)X^(-kappa ln(3/2)) >= a+1.
+Now H_b(X) << X^(1+K/(c ln 2)). Apply (1)-(3).
+For each of the finitely many remaining a, take a sufficiently large X.
+All implicit constants can depend on the assumed upper bounds.
+
+As a purely spatial sufficient condition, choose unbounded heights
+X_j and any integer b_j>=2 and allowed D_j. If, for each j, the union
+in (1) misses some y_j<=X_j+1 with y_j tending to infinity, every
+positive orbit is bounded: given a, take j with a+1<=y_j. The size
+of N(X_j,b_j) can be large in this version. Neither infinitely many
+such gaps nor a sufficiently small liminf in (6) is proved here.
+
+3. Convention on observing the last step
+
+The definition sigma>=b means the first b-1 steps have no strict
+descent. The alternative count sigma>b means the first b steps have
+no strict descent. Equation (4) puts its constructed starts in both
+sets. The deductions therefore remain valid with either convention
+when the count in the hypotheses is changed consistently. For
+probabilistic and residue calculations the corresponding horizons must
+also match. A one-step shift can change a relative asymptotic by a
+constant, despite preserving the same exponential rate.
+
+4. A verified example and a limitation at short horizons
+
+At X=500, b=30, D=18, the exact pairs (r,V_D(r)) for S_b(X) are
+ (1,1), (27,31), (31,47), (47,71), (63,91), (71,91), (91,103),
+ (103,155), (111,167), (155,167), (223,319), (447,671).
+Thus the shifted height 447 is uncovered. The integer certificate
+u=19,v=11,H=1110635 satisfies both comparisons in section 1.
+It proves every orbit starting at a<=446 remains below 1110635.
+Using cardinality 12 alone in (3) certifies only a<=2 at this scale.
+This small example illustrates the improvement in the test; it
+does not extend published computational verification of Collatz.
+
+There is a limitation using exact arithmetic, independent of E.
+Let k=ceil((b-1)ln 2/ln 3). Each n=2^k t-1 (t>=1) follows at
+least k odd steps, multiplying n+1 by (3/2)^k. Every subsequent
+step multiplies shifted height by at least 1/2. Because
+3^k>=2^(b-1), all states through time b-1 have height >=n, hence
+sigma(n)>=b. For D as in section 1 one has D<=k, and so
+I_D(n)=[2^k t,(3/2)2^k t]. Successive intervals overlap for t>=2.
+For X+1>=2^(k+1), the union of these intervals with n<=X already
+covers [2^(k+1),X+1]. Indeed the final admissible t is at least
+two and its interval reaches the start of the next, which exceeds
+X+1. Also N(X,b)>=floor((X+1)/2^k). In particular, if b<=K log_2 X
++O(1) with K<log_2 3, this alone gives positive polynomial growth
+of N. The logarithmic-sized upper bound cannot work at those horizons.

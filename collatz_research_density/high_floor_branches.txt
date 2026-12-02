@@ -1,0 +1,247 @@
+A divergent orbit would force large fibers at increasing orbit minima
+
+Let T be shortcut Collatz on positive integers. Put
+  mu(n)=min_{j>=0} T^j(n),
+  D(F)=#{unit n<=F : mu(n)=n},
+  U_F(X)=#{unit n in (X/2,X] : mu(n)>F}.
+Here unit means coprime to 3. Write Anc_U(c) for unit starts which
+eventually equal c, including c itself if it is a unit. Unit starts
+stay units under forward iteration. The minimum mu(n) is attained.
+The condition mu(n)=n is precisely infinite first-descent time.
+
+The arguments below are implications of the existence of one unbounded
+positive orbit. They do not assert such an orbit exists. Their purpose
+is to compare large inverse fibers with upper bounds referring to the
+SAME population of starts and the SAME common minimum threshold.
+
+1. Distinct rich fibers attached to successive future minima
+
+Given an unbounded orbit, move along it to a unit start a if necessary.
+Indeed divide a multiple of 3 by its initial factors of 2 and take its
+next odd step. The unit orbit z_i=T^i(a) has no repeated state and
+eventually stays above each fixed number. Let r_0<r_1<... be its
+successive strict suffix minima, numbered by their occurrence along
+the orbit: r_0 is its global minimum; the next r_(j+1) is the minimum
+after the time of r_j. These minima exist, are unique, and tend to
+infinity. Each r_j is odd, since an even state immediately falls.
+Writing g=3/2, the next value is an upper bound on the next suffix
+minimum, so r_(j+1)+1 <= g(r_j+1).
+
+At the point T(r_j), take its even predecessor c_j=2T(r_j)=3r_j+1.
+Its other predecessor is the odd spine vertex r_j. No c_j lies on the
+spine: taking T of such an equality would identify two distinct-time
+spine points, except if c_j=r_j, which parity precludes. All c_j are
+nonperiodic and their unit ancestor basins are pairwise disjoint,
+since after one step a c_j stays on the spine and can never visit
+another c_i. Put
+  b_j = min Anc_U(c_j),        m_j = min(b_j,r_(j+1)).
+The positive minimum b_j exists and is at most c_j. It is nonperiodic.
+For EVERY n in Anc_U(b_j),
+
+  mu(n) = m_j.                                                  (1)
+
+Every state from n through c_j is a unit ancestor of c_j and hence
+at least b_j; the path actually visits b_j. The future of c_j after
+one step is the orbit just after r_j and has exact minimum r_(j+1).
+This proves (1), including equality of the attained minimum. Each
+m_j is a unit with infinite first-descent time. Moreover all m_j are
+distinct: the b_j are in disjoint off-spine basins, none is on the
+spine, and the r_(j+1) are distinct spine points.
+
+There is a precise alternative for each attachment. If b_j<r_(j+1),
+it gives an additional off-spine infinite first-descent start b_j.
+Otherwise r_(j+1) itself receives the whole inverse fiber supplied
+by b_j. Equality cannot occur between an off-spine and a spine state.
+The construction alone does not force the former alternative to recur.
+In both cases all starts in the fiber eventually join the same
+divergent tail, but the attained minima furnished by different
+attachments remain distinct.
+
+2. Quantitative selection at a common lower threshold
+
+Let F be any integer >=r_0. Choose the first r_j greater than F;
+it satisfies r_j+1<=g(F+1). Take the next D(F)+1 records counting
+this one. At most D(F) of their distinct m_j can be <=F. Hence some
+one of these indices gives a pair (b,m) with
+
+  F<m<=b<=3(F+1)g^(D(F)+1) =: R(F).                             (2)
+
+The upper bound follows from c_j=3r_j+1<3(r_j+1) and successive
+shifted growth by at most g. Every unit ancestor of this b has the
+same attained minimum m>F. In fact its full forward path, including
+the common tail, stays above F. Selection can be made for each F once
+and then used at every subsequent X, without changing the pair.
+
+Assume the established unit inverse cut bound at exponent alpha:
+for a nonperiodic unit b and Y>=b, at least gamma(Y/b)^alpha
+pairwise incomparable unit ancestors occur in (Y,2Y], where
+gamma=min H/max H>0 is uniform. Here H is a finite positive Bellman
+witness. With Y=X/2, (2) proves for EVERY X>=2R(F),
+
+  #{unit n in (X/2,X] : mu(n)=m} >= gamma (X/(2R(F)))^alpha.   (3)
+
+All the counted starts can be chosen even; their own first-descent
+times are one. The lower bound concerns their common attained minimum,
+which is a different statistic from their own descent times.
+
+For all X>=F, including X<2R(F), the following convenient consequence
+holds (replace a negative right side by the trivial D(F)>=0 if desired):
+
+ D(F) >= [ln(X/(F+1)) - (1/alpha)ln(max(1,U_F(X)))
+          + (1/alpha)ln gamma - ln 6]/ln g - 1.                 (4)
+
+For X>=2R(F) this follows by taking logs of (3). For X<2R(F)
+the cutoff inequality itself gives the same estimate without the
+nonpositive logarithmic-count term or the nonpositive ln gamma
+term. Thus (4) is valid without presupposing that the count is big.
+
+3. An elementary upper bound for the supply of small minima
+
+Put p=ln 2/ln 3 and h=H_2(p)=-p log_2 p-(1-p)log_2(1-p).
+Then 1/2<p<1. Without any conjecture about first-descent counts,
+
+  D(F) << F^h (1+ln F)^(1-h).                                  (5)
+
+Here are details giving a self-contained bound of the classical
+Terras entropy order. On the dyadic shell 2^(t-1)<n<=2^t set
+l=ceil(log_2(t+1)) and b=t-l. Treat the finitely many b<=0
+separately. Write S_i=3^A_i/2^i for the slope after i steps, where
+A_i counts odd steps. At a first S_i<1 with i<=b, affine iteration
+gives T^i(n)=S_i(n+C_i) with 0<=C_i<=i/3, since each earlier slope
+is at least one. For derivation see count_law_and_inverse_obstructions
+section 2, or sum the increments 1/(3S_j) at odd inputs. Actual
+survival at that time requires
+
+ n <= (i/3) 3^A_i/(2^i-3^A_i) < i2^i/3 <= t 2^t/(3(t+1)).
+
+This contradicts n>2^(t-1). Thus an infinite first-descent start
+has S_b>=1, requiring at least pb odd inputs among its first b.
+The parity words correspond bijectively to residues modulo 2^b.
+There are at most 2^(bh) qualifying words: under independent
+Bernoulli(p) bits, each of the words with at least pb ones has
+mass at least p^(pb)(1-p)^((1-p)b)=2^(-bh). The entire shell
+contains at most 2^(t-b) representatives of each word. Thus its
+contribution is <=2^(ht) 2^((1-h)l) << 2^(ht)(t+1)^(1-h).
+Summing the dyadic shells to ceil(log_2 F) proves (5).
+
+As a rational check on the example below, 2^100>3^63 gives p>0.63.
+For x>=1/2, ln 2 + x ln x+(1-x)ln(1-x)>=2(x-1/2)^2, by
+twice integrating its second derivative 1/[x(1-x)]>=4 from 1/2.
+Using ln 2<7/10 therefore gives h<=1-2(13/100)^2/(7/10)
+=3331/3500<20/21. The actual entropy value is about 0.950.
+
+4. Consequences for high attained minima
+
+Fix 0<u<1/h. Set F=floor((ln X)^u); an integral attained minimum
+strictly above F is also strictly above (ln X)^u. By (5),
+D(F)=o(ln X), and the bound R(F) in (2) is X^o(1), with implicit
+constants independent of X. Provided an unbounded orbit exists, at
+every sufficiently large X there is one unit m>(ln X)^u with
+
+  #{n in (X/2,X] unit : mu(n)=m} >= X^(alpha-o(1)).             (6)
+
+All starts in the supplied subfamily are pairwise incomparable, join
+the same unbounded orbit, and have first-descent time one. The moving
+m itself satisfies m<=X^o(1) and has infinite first-descent time.
+
+The level-15 certificate in ../collatz_extension/substantialresultproof.txt
+gives alpha_1=0.88124804 with a strict margin and positive weights.
+Taking alpha=alpha_1 in (3) absorbs the subpower loss at the smaller
+exponent alpha_0=0.881248. In particular u=21/20=1.05 is admissible
+by the elementary entropy bound above. There is an absolute c>0
+such that existence of any positive divergent orbit implies that for
+ALL sufficiently large X some single attained minimum m>(ln X)^1.05
+has at least c X^0.881248 distinct unit starts in (X/2,X]. The
+onset may depend on the putative orbit's first suffix minimum.
+This numerical dyadic statement needs no theorem on linear forms in
+logarithms. It uses the finite inverse witness and elementary reasoning.
+
+The stronger shrinking-window inverse theorem also applies at the
+selected b. Its z=X/b satisfies ln z~ln X uniformly under (2).
+Choose 1/5<d'<1/4.1163051 and apply that earlier theorem with d'
+to obtain the same count and same single minimum in
+
+  (X-X/(ln X)^(1/5), X].                                        (7)
+
+Indeed (ln z)^d'>(ln X)^(1/5) eventually. With its strict witness,
+the routed starts reach b within O(log(2X)) steps, and the remainder
+of their common tail need not have any bounded clock. Account for
+that theorem's subpower cost and b=X^o(1) using the strict excess
+alpha_1-alpha_0; do not apply a uniform alpha_0 bound and then
+silently drop a further factor b^(-alpha_0). This optional narrower
+interval invokes the earlier Wu-Wang estimate, unlike (6).
+
+If proposed E holds with matching physical first-descent horizon,
+D(F)<=F^o(1), since D(F)<=N(F,ceil(C log_2 F)) for C>C*.
+Consequently (6) and (7), with the same certified numerical exponent,
+apply to every fixed u>0. In particular, conditional on E, an upper
+bound U_F(X)<=X^beta for beta<0.88124804 with F=(ln X)^u along an
+unbounded sequence of X would rule out divergence; use (6) directly
+with alpha_1 and its o(1) exponent loss. Without E the same sufficient
+condition holds for u<1/h. Even an upper bound of this order for the
+LARGEST single attained-minimum fiber above F suffices. No such
+upper bound is proved here. A density-zero estimate by itself leaves
+room for X^0.881248 starts per shell, even with this rising floor.
+
+If desired the E-conditional floor exponent u may tend to infinity
+sufficiently slowly: choose integers v_j increasing to infinity and
+successive onsets such that for all X beyond the j-th onset,
+D(floor((ln X)^v_j))<=sqrt(ln X) and v_j ln ln X<=sqrt(ln X).
+This is possible for each fixed v_j by the subpower bound. Choosing
+the largest j whose onset has passed gives a superpolylogarithmic
+floor with R(F)=X^o(1). No rate of growth of this u(X) is asserted.
+
+5. Many different minima at the same scale
+
+More generally let F=F(X) satisfy D(F)=o(ln X). Fix 0<beta<alpha
+and any positive delta<(1-beta/alpha)/ln(3/2). On the same hypothetical
+divergent orbit keep the first J=floor(delta ln X) suffix minima,
+starting at r_0. For every retained index,
+  b_j <= c_j < 3(r_0+1)(3/2)^J <= 3(r_0+1) X^(delta ln(3/2)).
+Only D(F)=o(ln X) of the distinct m_j can be <=F. The uniform
+dyadic cut at every remaining b_j thus gives at least
+  (min H/max H) (X/(6(r_0+1) X^(delta ln(3/2))))^alpha >= X^beta
+starts for all sufficiently large X, by the strict choice of delta.
+It follows that EACH large shell contains at least
+  (delta-o(1)) ln X distinct attained minima above F,
+  EACH attained by at least X^beta unit starts in that shell.     (8)
+One can choose a single antichain containing all these subfamilies:
+within each branch use the cut antichain; distinct off-spine branches
+cannot reach each other. The high minima themselves are distinct bad
+units with infinite first-descent time. The counted starts themselves
+are even and descend at their first step.
+
+The interval in (7) also works in (8). In the shrinking-window proof
+z_j=X/b_j is at least a constant (depending on r_0) times
+X^(1-delta ln(3/2)); hence ln z_j is bounded below by a fixed positive
+multiple of ln X. Choose d'>1/5 as before. The subpower routing loss
+is uniform in all b_j and its exponent is absorbed by the positive
+slack alpha(1-delta ln(3/2))-beta.
+
+For example, for alpha=0.88124804 and beta=0.881248, delta=4/10^8
+is admissible. For beta=0.85 one can instead take delta=0.08.
+In both cases F=floor((ln X)^(21/20)) works unconditionally in this
+implication, and E permits any fixed logarithmic power. The bound
+(8) controls multiplicity from both sides: different small minima
+that could absorb these fibers are counted one at a time, and the
+remaining fibers carry separate guaranteed populations.
+
+The attainment and selection arguments proceed within a single positive
+Collatz component. They rely on disjointness of the side basins, not
+on disjointness of the nested inverse basins of the spine vertices.
+They give a mechanism for moving the common lower floor above a
+prescribed slowly growing threshold, with exact accounting for the
+scarce small first-descent exceptions that can obstruct it. They neither
+settle existence of divergence nor exclude hidden finite cycles.
+
+Related literature already uses minimum-ancestor labels on disjoint
+parent basins. See Power bounds for first Collatz landings and moments
+of ancestor labels, section 6 and Proposition 6. That manuscript
+specifies its labels as the least odd sources reaching a parent.
+Here m_j is an attained FORWARD orbit minimum and the selection uses
+distinct suffix minima at different points on one unbounded orbit.
+https://rstation.ai/problems/collatz/papers/102
+
+Tao's almost-bounded-minimum theorem concerns a logarithmic-density-one
+set and does not supply an upper bound of the form used after (7).
+https://arxiv.org/abs/1909.03562
