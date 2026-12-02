@@ -1,0 +1,162 @@
+{
+  "status": "Checked partial results; no proof or disproof of general positive Collatz convergence.",
+  "date_utc": "2026-12-02",
+  "baseline_companion_commit": "5180c60369253657ed6a04d1c70e09b42087f9c6",
+  "map": "T(n)=n/2 if even, (3*n+1)/2 if odd; unit means positive and coprime to 3",
+  "calibration": {
+    "predicate": "Q(k,u): the actual k-step route maximizes gain at T^k(u) among positive unit routes of length at most 2*k",
+    "least_source": "A(k) is nondecreasing; A(k)->infinity iff every positive orbit is bounded",
+    "explicit_finite_bound": "A(k) <= (9/2)*4^k",
+    "plateaus": [
+      {
+        "k_from": 0,
+        "k_to": 1,
+        "A": 1
+      },
+      {
+        "k_from": 2,
+        "k_to": 6,
+        "A": 7
+      },
+      {
+        "k_from": 7,
+        "k_to": 55,
+        "A": 31
+      },
+      {
+        "k_from": 56,
+        "k_to": 80,
+        "A": 703
+      },
+      {
+        "k_from": 81,
+        "k_to": 107,
+        "A": 45055
+      },
+      {
+        "k_from": 108,
+        "k_to": 128,
+        "A": 45127
+      }
+    ],
+    "next_lower_bound": {
+      "k": 129,
+      "A_strictly_greater_than": 99999
+    },
+    "checker": {
+      "physical_endpoints": 880,
+      "physical_legal_words": 50898,
+      "extended_dyadic_tests": 10,
+      "extended_dyadic_legal_words": 22809,
+      "small_exact_values": 19,
+      "small_source_comparisons": 279,
+      "reduced_CRT_endpoint_tests": 1210,
+      "plateau_source_comparisons": 66672
+    },
+    "independent_predicate_comparisons": 1474,
+    "asymptotic_escape_proved": false
+  },
+  "lean": {
+    "version": "4.35.0",
+    "compiler_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "warnings_as_errors": true,
+    "leanchecker_replay": "passed",
+    "con_ron_verified_declarations": 2596,
+    "exported_theorems": [
+      "Calibration.calibrated_mono",
+      "Calibration.prefix_gain_gt_one",
+      "Calibration.better_source_bound"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "general_boundedness_equivalence_formalized": false,
+    "CRT_construction_formalized": false,
+    "escape_of_A_formalized": false
+  },
+  "first_exit_count": {
+    "bound": "D(Y)=O(Y^(h/3)/(1+ln Y)^(3/2)), h=H_2(log_3 2)",
+    "critical_weighted_dyadic_tail": "sum_(k>=K) 2^(-k*h/3) D(2^k)=O(K^(-1/2))",
+    "fixed_source_counts": "E_X(Y) eventually equals the number of unbounded components represented by units at most X",
+    "lifetime_sandwich": "sum_(K0^3*u^3<=Y) 1_(Y<B(u)) <= D(Y) <= sum_((2*u^3-1)/3<=Y) 1_(Y<B(u))",
+    "dyadic_birth_cutoff_gap_at_most": 53,
+    "physical_starts_checked": 65532,
+    "unit_survivors": 2329,
+    "parity_barrier_depth": 13,
+    "rotation_lower_bound_depth": 256,
+    "fixed_source_cutoffs": 12,
+    "merged_heights": 21,
+    "terminated_heights": 23,
+    "unchanged_heights": 70,
+    "infinite_empty_scale_theorem_proved": false
+  },
+  "window_certificate": {
+    "reciprocal_tail_exponent_descriptive": 0.03461555826779561,
+    "logarithmic_tail_exponent_descriptive": 0.35620656539521756,
+    "comparison_scope": "Improves the preceding inverse-moment proof in this repository; no best-known or priority claim.",
+    "finite_simple_path_reciprocal_sum_strictly_less_than": 34,
+    "correction_product_strictly_less_than": 131072,
+    "exact_rational_shells": "0 through 512, with a proved geometric tail from 513",
+    "partial_sum_descriptive": "33.693899352734",
+    "tail_upper_descriptive": "0.002803889267",
+    "total_upper_descriptive": "33.696703242001",
+    "parity_residue_checks": 4095,
+    "literal_affine_path_checks": 102345,
+    "grouped_image_window_checks": 275,
+    "simple_path_window_depth_checks": 34020,
+    "independent_integer_recurrence_replay": "passed"
+  },
+  "stopped_operator": {
+    "domain": "Positive units n>=2; physical first exits F(n)>n^3; retain least-ancestor incoming edges",
+    "critical_strong_stability": "Equivalent to boundedness of every positive orbit",
+    "critical_spectral_radius_below_one": "Equivalent to nilpotence, uniformly bounded tower lengths and a uniform polynomial peak bound",
+    "higher_weights": "For every p>2 the operator is compact and quasinilpotent without an orbit-boundedness assumption",
+    "genuine_cube_exit_source_cap": 4096,
+    "genuine_cube_exits_found": 0,
+    "relaxed_edges": 1382,
+    "relaxed_retained": 708,
+    "relaxed_depth": 5,
+    "synthetic_cubic_edges": 6,
+    "synthetic_retained": 4,
+    "synthetic_depth": 3,
+    "formalized_in_lean": false
+  },
+  "review": {
+    "separate_agent_mathematical_reviews": true,
+    "external_human_peer_review_claimed": false,
+    "root_replayed_new_exact_checkers": true
+  },
+  "unchanged_cycle_scope": "Conditional exclusion through 137 local minima; a nontrivial positive cycle would need at least 138 under the prior stated inputs.",
+  "remaining_obligations": [
+    "Prove A(k) tends to infinity, or supply another global boundedness argument.",
+    "Prove arbitrarily large empty qualifying first-exit cutoffs if using D(Y).",
+    "Exclude every remaining positive cycle."
+  ],
+  "sha256": {
+    "SCALE_PROOF_CHECKPOINT.txt": "3aa9203e68a1069c77b9494fe160aa648e8bdb70871ddfeed705a8c53ccca09f",
+    "global_formal/Calibration.lean": "e24870eb98742f36b9189ae81394020e6d1bb26faf3221369077f7c57c133e07",
+    "global_formal/README.md": "6fe9aa1cf5d5a578004c1d7685b86c9818e5b7aa52f98f649d64d6564a8e6fee",
+    "global_formal/verify.log": "ce060f5f63b21c4e67f093805bc90dab3d9cd85f01830b36582cc80ba4783953",
+    "global_formal/verify.sh": "d99082006d5fe66a81a7c2985c75f4bd0e11a39e91ff906b39782e01964419ca",
+    "global_review/README.md": "923e25e0f7eeb4002a350b13b43abb8a400177963791fa6640f571a81e0b777e",
+    "global_review/calibrated_prefixes.txt": "4039441279dd255d0daa15248a15ff953cd86d745d8c41109eb4c4f6df36646c",
+    "global_review/check_calibrated_prefixes.py": "5f28cc1b885ce3e794586792805c5ab4ec7996e165521e2494e387c2e6f8475e",
+    "global_review/verification.txt": "0a6ebccac144cb609c139a154c123253aeaad4edb8202540423280aeca3f7469",
+    "global_scale/README.md": "06773180f95b81186bcb1872e8a4aac127cc5435276d25945460f7d793f9ff45",
+    "global_scale/calibration_independent_review.txt": "ba884d40a28f932c8ad266946493d3dc5b49fa20543777a9dbc4532a72ad768b",
+    "global_scale/check_first_exit_scale_counts.log": "9839219fe21083b611cf58e31c4923a0e7fe52c49a7595b523c30883b1ac7877",
+    "global_scale/check_first_exit_scale_counts.py": "452d5e5e70df6d1ae110b2a1ebbc2a403086b65a6b4a9a23936ced7c8489e772",
+    "global_scale/first_exit_scale_counts.txt": "f99976939d987353609f68788c51ad50a1b6a63bc8104b4304885e8dac0092be",
+    "global_stopped/README.md": "fcc9ff31f9f7df54790060c335e818223b51c5e6985038f710f31980da5146fd",
+    "global_stopped/check_cube_exit_shift.log": "49dda89c3e2240545313887b928e0a3f9f1a3c749d7c0f4549b8ee2397de2ea4",
+    "global_stopped/check_cube_exit_shift.py": "8f1f56f1ccae911c3b031bffb4aa9698a4860f76b32f28fea5ec7ac38b370e2c",
+    "global_stopped/cube_exit_shift.txt": "a00198b783f042836c6c80bdc65bb36ecb9d44a8f2cae585347aa4d87ff29060",
+    "global_window/README.md": "c9962ab49041af236b21e6aa969a0b22e98e579e5de170d7aa32a6ad54584bdf",
+    "global_window/check_window_bound.log": "f6ee95d257f37f6676666e806d70dc6dae56a78b12e120017093d337a9bd2024",
+    "global_window/check_window_bound.py": "299d00b02fcf7fd9a05c5db7525e6768ef37ec0c1b8472038f40e180597dba1a",
+    "global_window/window_bound.py": "af3c7865f0a96a1933b3a5e6e0feb24d18d14b998b5eb16e4a2fa0a3d389913a",
+    "global_window/window_bound.txt": "d8d83a8741c5db22205c535c8c95df1a8f449fd3dabb5265e5fe1b55d50ad475"
+  }
+}
