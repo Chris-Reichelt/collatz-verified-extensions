@@ -1,0 +1,249 @@
+Global maximizing sources on a divergent component and exact finite models
+
+Use the shortcut map T(n)=n/2 for even n and (3n+1)/2 for odd n.
+All physical vertices below are positive integers coprime to 3.
+Two vertices are in the same component if their forward orbits meet.
+Write s(n)=1/2 or 3/2 according to the parity of n, and g for the
+product of the s factors along a path, including g=1 on the empty
+path. The inverse letters at v are E(v)=2v and O(v)=(2v-1)/3,
+the latter allowed only when its value is a unit integer. G(v) is
+the supremum of gains of finite inverse words at v. A reverse odd
+letter contributes 3/2 to gain, a reverse even letter 1/2.
+
+1. All eventual maximizing sources on a divergent component
+
+Suppose a unit component C contains an unbounded orbit. Every forward
+orbit in C is nonrepeating and tends to infinity. For u in C let
+
+  h(u)=u product over all odd inputs x on its forward orbit of
+             (1+1/(3x)).
+
+The uniform reciprocal theorem in ../global_audit/reciprocal_gain.txt
+gives convergence and u<=h(u)<=K*u. By separating the first factor,
+
+                         h(Tu)=s(u)h(u).
+
+Hence the gain from any ancestor u to v equals h(v)/h(u). All
+sublevel sets of h on C are finite because h(u)>=u. The number
+b=min_{u in C}h(u) therefore exists, and
+B={u in C:h(u)=b} is nonempty and finite. For every v in C,
+
+             G(v)=h(v)/min_{u ancestor of v}h(u).                (1)
+
+Each member of B eventually joins the orbit of any fixed a in C.
+Since B is finite, for every sufficiently large j the complete set
+of sources attaining G(T^j a) is exactly B. In particular this
+set is independent of a. If u belongs to B, then its own path
+attains G(T^j u) for EVERY j>=0, and G(u)=1. Moreover every
+nonempty prefix of this path has gain strictly above one. Indeed
+h(T^j u)>=h(u); equality of a nonempty gain with one would require
+3^q=2^j with j>0. Two distinct members of B reach any common vertex
+after precisely the same numbers of steps and odd inputs: their
+rational gains to that vertex coincide, so unique factorization
+gives equality of the powers of 2 and 3 separately.
+
+For a quantitative localization, let m be the least vertex of C.
+All its future states are >=m. For any admissible exponent d in
+the uniform tail estimate for the reciprocals,
+  max_{u in B} u <= b <= h(m) <= m exp(C_d m^(-d)/3).           (2)
+In particular all the eventual maximizing sources lie in the short
+interval [m,m+O_d(m^(1-d))]. This statement is conditional on C
+being divergent. Formula (1) also gives the older conclusion that
+some single source eventually realizes every maximum along an orbit;
+it additionally identifies the entire eventual maximizing set.
+
+2. Simultaneous forward expansion and finite inverse optimality
+
+For any integers s,L>=0 there is a full residue class of positive
+unit sources b, of modulus 2^s 3^(L+1), with the following property.
+For x_j=T^j(b), 0<=j<=s, the path from b to x_j consists of j odd
+steps and uniquely realizes the maximum gain among ALL legal inverse
+words at x_j of lengths at most j+L. In particular the gain is (3/2)^j.
+One may take the least positive solution of
+  b=-1 mod 2^s,     b=1 mod 3^(L+1).
+This gives b<=2^s 3^(L+1). The whole prefix is strictly increasing
+when s>=1. Both lengths can be prescribed independently.
+
+Proof. First extend inverse arithmetic temporarily to the positive
+dyadic rationals whose reduced numerator is coprime to 3. E is always
+allowed; O is allowed when its value is again a positive dyadic rational
+with numerator prime to 3. Congruences modulo powers of 3 on dyadic
+rationals use the inverse of the denominator. A reverse word of length
+d is legal as far as ternary divisibility and unit tests are concerned
+on a union of residue classes modulo 3^(d+1). Indeed differences lose
+one power of 3 at each reverse odd division and lose none at E. The
+extra ternary digit ensures that every intermediate value stays a unit.
+On integers these successful arithmetic tests give true integer
+preimages, with automatic positivity at every allowed reverse step.
+
+Let z_j=2(3/2)^j-1, so z_0=1 and O(z_j)=z_(j-1) for j>=1.
+These positive dyadic rationals are units. The first j reverse
+odd moves are legal and have total gain (3/2)^j. We claim this is
+the maximum over all finite legal reverse words from z_j.
+
+For words of length at most j the claim follows by bounding each
+factor by 3/2. For a longer word, its first j reverse moves end at
+a positive unit integer v. To see this, the dyadic denominator of
+z_j divides 2^j. Each reverse move doubles its input before possible
+subtraction of one and division by three. An allowed division by
+three does not introduce a denominator factor of three. Thus j moves
+clear all dyadic denominator factors. Every intermediate value
+after t<=j moves is at least z_(j-t)>=1, by monotonicity and
+O(w)<=E(w) for w>=1. This last bound also shows that ternary tests
+alone ensure positivity on this portion of any word from z_j.
+After the first j moves the remaining reverse path consists of
+ordinary positive integer preimages and ends at an integer u>=1.
+
+Suppose the total gain strictly exceeds (3/2)^j. Reverse the word
+to view z_j as the value of a forward affine composition at u.
+Its linear coefficient is its total gain g and its intercept is
+nonnegative. Thus
+                  1<=u<=z_j/g<z_j/(3/2)^j<2,
+so u=1. The part from u to v is now an ordinary forward trajectory
+of 1, hence v is either 1 or 2. The gain along it is at most v by
+the same affine identity. If v=1 the first j reverse moves already
+have gain at most (3/2)^j, a contradiction. If v=2, at least one
+of these j moves is even because j pure odd moves reach 1. Their
+gain is therefore at most (3/2)^j/3. Even with the remaining gain
+at most 2 the total is strictly less than (3/2)^j. This proves
+the claim, including j=0.
+
+For a physical b in the displayed residue class, all s inputs are
+odd because 2^s divides b+1, and x_j=(b+1)(3/2)^j-1. Therefore
+                     x_j=z_j mod 3^(j+L+1).
+Every physical inverse word of length at most j+L at x_j passes the
+same ternary tests at z_j. The preceding positivity argument covers
+the first min(j,d) moves. Any remaining moves start at a positive
+unit integer and allowed integer reverse moves preserve positivity.
+The dyadic maximum bound transfers to x_j. Its actual path supplies
+the matching lower bound. For any word of length d with q odd moves,
+equality 3^q/2^d=3^j/2^j forces d=q=j by unique factorization.
+Only the all-odd word has these counts, proving uniqueness.
+
+An improved source bound follows by comparing only first crossings.
+Let t_L be the largest integer t>=0 with 2*3^t<=3*2^L, that is,
+floor(log_3((3/2)2^L)). The same assertion holds on the larger
+residue class b=-1 mod 2^s, b=1 mod 3^(t_L+1), with a representative
+
+                     b <= (9/2) 2^(s+L).                         (3)
+
+In fact a word W with q reverse odd letters needs only q+1 ternary
+digits for its unit and divisibility tests, since only the odd
+moves consume digits. If any word of length at most j+L at x_j
+strictly beats (3/2)^j, stop it at its first strictly beating prefix.
+Its gain then lies in ((3/2)^j,(3/2)^(j+1)]. If that prefix has d
+letters including q reverse odd moves, this gives
+  3^q <= (3/2)^(j+1) 2^d <= 3^j (3/2) 2^L,
+so q<=j+t_L. The weaker CRT condition still gives x_j=z_j modulo
+3^(j+t_L+1), enough to transfer this entire prefix to z_j and
+contradict its maximal gain. Uniqueness follows as before. The
+least positive CRT solution is at most 2^s 3^(t_L+1), which implies
+(3). This is the same first-crossing digit-saving principle used
+for high-gain words in ../global_theory/gain_transport.txt.
+
+This verifies joint expansion and maximal gain at every vertex of
+one arbitrary finite segment even with L extra steps available for
+competing inverse paths. It rules out an argument that these two tests
+must be incompatible within fixed finite horizons just from their
+definitions. The representative generally depends on both horizons.
+The construction establishes neither an infinite calibrated expanding
+physical path nor a qualifying cubic first exit. Its proof uses the
+known forward orbit of 1 only and is independent of the conditional
+component analysis in section 1.
+
+3. An exact boundedness criterion using one finite comparison per source
+
+For an integer k>=0, let A(k) be the least positive unit u for which
+its actual length-k path to x=T^k u attains the largest gain among
+all legal inverse paths at x of lengths at most 2k. Check the maximum
+over different lengths as well as all words of any particular length.
+Part 2 gives A(k)<=(9/2)4^k, hence this definition can be evaluated
+by a finite search with a specified source bound and a finite tree
+at each source. For any boundedness criterion below, bounded is meant
+individually for each starting value.
+
+A(k) is nondecreasing, and all positive Collatz orbits are bounded
+if and only if A(k) tends to infinity.
+
+To prove the nesting, suppose u qualifies at k and j<=k. If a word at
+T^j u of length at most j+k beats the actual j-prefix, appending the
+actual remaining k-j forward steps gives a competing inverse path at
+T^k u of length at most 2k and gain strictly exceeding the actual one.
+Thus every prefix already attains the maximum at its own endpoint
+through depth j+k, and in particular through depth 2j. Consequently
+u qualifies at j. Comparing with the empty word, every such nonempty
+prefix has gain strictly above one, by unique factorization.
+
+If A(k) stays bounded, its nondecreasing integer values stabilize at
+some u. This u passes every horizon and all its prefix gains exceed
+one. A bounded orbit would eventually enter a cycle. A positive cycle
+contains an odd input (halving alone cannot give a return), and the
+positive affine correction in the product for a return shows that
+the cycle gain is strictly less than one. Repeated traversals would
+give prefix gains tending to zero. This contradiction proves the
+orbit of u is unbounded. Conversely, any unbounded positive orbit
+eventually reaches a unit, since after any initial halvings the next
+odd step maps a multiple of 3 to a unit. Its divergent unit component
+has a member of B from part 1, whose actual prefix maximizes at every
+depth at every endpoint, so A(k) is bounded by this member for all k.
+
+There is a faster exact predicate for a specified u. Reject a repeated
+state in the actual k-prefix: deleting its positive cycle gives a
+strictly larger gain from u to the same endpoint in fewer steps. Also
+reject any coefficient prefix below one, by the nesting argument.
+For the remaining simple path put x=T^k u, g=g_k and V=floor(x/g).
+Any strictly better inverse path has a positive unit source v<x/g by
+the affine formula, hence v<=V. For every positive unit v<=V trace
+at most 2k forward steps, stopping on the first visit to x or on a
+repeat. Any second visit to x has smaller gain than the first by the
+cycle identity. Thus testing the gain of these first visits is exact.
+On surviving simple prefixes x/g=uP<=Ku, so this procedure takes
+O(k u) Collatz steps for k>=1 with an absolute implicit constant.
+This bound counts iterations, leaving the cost of big integer
+arithmetic separate. The actual cutoff V is directly computable
+without a numerical value for K.
+
+The two tests give these examples. Every positive unit below each
+listed least candidate is excluded either by direct enumeration or
+by failure at an earlier horizon and nesting.
+
+         k               A(k)
+         0--1               1
+         2--6               7
+         7--55             31
+        56--80            703
+        81--107        45,055
+       108--128        45,127
+       129              >99,999   (lower bound only)
+
+The inverse comparison genuinely strengthens a positive-prefix test:
+at u=10,087 all of the first 81 prefix gains exceed one, but its
+81-step endpoint 26,963 with 52 odd inputs is also reached from
+2,215 in 17 steps with 13 odd inputs, and 3^13/2^17>3^52/2^81.
+Similarly u=45,055 passes through k=107 and has all positive
+coefficient prefixes at k=108, but 30,511 reaches its 108-step
+endpoint 115,850 in 6 steps with 5 odd inputs, beating the actual
+gain 3^69/2^108. Both alternatives have unit sources.
+These computations supply no asymptotic growth bound for A(k).
+Earlier source-escape characterizations solely in terms of positive
+coefficient prefixes are listed below.
+
+Related work. The stabilization for one maximizing source on a given
+orbit and the inverse-word congruence test appear in
+../global_theory/gain_transport.txt. The uniform reciprocal summability
+used in section 1 is discussed with Garcia--Tal attribution in
+../global_audit/reciprocal_gain.txt. Coefficient stopping and
+positive gain of every finite prefix are established concepts; see
+J. C. Lagarias, The 3x+1 Problem and Its Generalizations, American
+Mathematical Monthly 92 (1985), 3-23, p. 7, equation (2.7), DOI 10.2307/2322189.
+The GettysburgResearch/collatz project also describes prefix-supercritical
+sources and their least representatives in
+https://github.com/GettysburgResearch/collatz/tree/main/research/integrated/coefficient-stopping
+No
+priority assertion is made for the conditional characterization or
+finite construction here.
+
+Verification. Run python3 global_review/check_calibrated_prefixes.py.
+It enumerates every candidate word up to the specified horizons at
+the actual positive endpoints and also performs separate exact dyadic
+checks. Those finite checks supplement the proofs.
