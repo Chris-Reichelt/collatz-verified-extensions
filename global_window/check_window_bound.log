@@ -1,0 +1,10 @@
+parity residues checked: 4095
+literal affine paths checked: 102345
+grouped image windows checked: 275
+simple-path interval/depth checks: 34020
+rational fifth-power comparisons: 2 passed
+exact reciprocal certificate: total_upper < 34
+partial_0_to_512 (descriptive): 33.693899352734
+infinite_tail_upper (descriptive): 0.002803889267
+total_upper (descriptive): 33.696703242001
+uniform product consequence: P < 2^17
