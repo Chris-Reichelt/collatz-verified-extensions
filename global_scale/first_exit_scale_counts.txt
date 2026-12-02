@@ -1,0 +1,242 @@
+Counting physical first exits using every prefix of a parity word
+
+Let T(n)=n/2 for even n and T(n)=(3n+1)/2 for odd n. A unit is a
+positive integer prime to 3. For integer Y>=1 let D(Y) count distinct
+first-exit heights H>Y attained from a unit u<=Y with gain g satisfying
+g^3>=H^2. Gain is 3^q/2^j for j steps with q odd inputs. Write
+
+  p=log_3(2),   h=-p log_2(p)-(1-p)log_2(1-p).
+
+Theorem 1. Uniformly for Y>=3 and K>=2,
+
+  D(Y) << Y^(h/3)/(1+ln Y)^(3/2),                            (1)
+  sum_{1<=k<=K} D(2^k) << 2^(Kh/3)/(1+K)^(3/2),
+  sum_{k>=K} 2^(-kh/3) D(2^k) << K^(-1/2).                  (2)
+
+These bounds improve the single logarithmic power 1/2 in
+../global_theory/discrete_gain_operator.txt to 3/2 and establish
+convergence of the series at the displayed exponential weight.
+The unweighted counts can still be at least one at every scale.
+
+1. A parity-word estimate with a fixed allowance
+
+For a word of s bits write a_t for the number of ones in its first t
+bits and S_t=a_t-pt. For each fixed b>=0 the number of words with
+S_t>=-b for every 1<=t<=s is
+
+             O_b(2^(h s)/(1+s)^(3/2)).                         (3)
+
+Here is an elementary proof. Give independent bits probability p of
+one, so S_t has centered bounded increments and variance t*v, with
+v=p(1-p)>0. For this walk or its negative, and any a>=0 and m>=1,
+
+  Pr(min_{t<=m} S_t>=-a) <= C (a+1)/sqrt(m).                   (4)
+
+For a<=sqrt(m) put L=sqrt(m) and stop on first crossing strictly
+below -a or reaching L, or at m, whichever comes first. At this
+bounded time tau, E S_tau=0 and E S_tau^2=v E tau by the two
+elementary stopped martingale identities. At every stopped value x,
+-a-1<=x<=L+1. Hence x^2<=(L-a)x+(a+1)(L+1), which bounds E tau
+by (a+1)(L+1)/v. Also the probability of exiting through L by m is
+at most (a+1)/(L+a+1) by E S_tau=0 and the lower endpoint -a-1.
+Survival to m entails an upper exit or tau=m. Markov's inequality
+gives (4). For a>sqrt(m) the bound follows from probability <=1.
+
+Fix the endpoint S_s=d with d>=-b, and take three consecutive blocks,
+the outside two of length m=floor(s/3). On the event being counted,
+the first block stays >=-b. The increments of the last block read
+backwards have all sums <=d+b, since S_s-S_(s-t)<=d+b. These two
+block events are independent. Conditional on the outside blocks, the
+middle block must have one specified binomial count; its largest
+atom is O(1/sqrt(s)) by Stirling, since p is fixed in (0,1).
+Applying (4) to the first block and to the negated reversed last
+block gives, for s>=3,
+
+  Pr(min_{t<=s}S_t>=-b, S_s=d) <= C (b+1)(d+b+1)/s^(3/2).
+
+The probability of each word ending at d is exactly
+2^(-hs)(p/(1-p))^d. Summing its reciprocal factor over the allowed
+d>=-b gives (3): the possible d have spacing one, and the factor
+((1-p)/p)^d decays geometrically since p>1/2. Small s are absorbed
+in the constant.
+
+2. Transfer to integer starts and first exits
+
+Consider the unit starts in I_s=[4*2^s,8*2^s) for an integer s>=0.
+Denote by B_s those that satisfy T^t(r)>=r through all t<=s.
+Writing q_t for their number of odd inputs up to time t gives
+
+ T^t(r)=(3^q_t/2^t)(r+A_t),
+ A_t=sum_{0<=i<t, odd input} 2^i/3^(number of odds through i)
+       <=(2^t-1)/3.
+
+Since r>=4*2^s, physical survival requires 3^q_t/2^t>=12/13 at
+EVERY such t. Use (3) with b=log_3(13/12). Each s-bit parity word
+is one residue modulo 2^s. Indeed, changing r to r+2^s leaves the
+first s bits unchanged and changes T^s(r) by the odd number 3^q_s;
+thus the two lifts to modulus 2^(s+1) split by the next bit,
+starting from the single empty word. There are four lifts in I_s
+per parity word. Consequently
+
+             |B_s| << 2^(h s)/(1+s)^(3/2).                      (5)
+
+For each counted H, pick one witnessing first-exit path and route
+it from its least state r before exit. The prefix from u to r has
+gain <=r/u<=1 since the affine correction is nonnegative. Thus the
+suffix still qualifies, and every state on it is >=r. Distinct
+heights H give distinct r by determinism of the first exit. The
+full path satisfies H>=u*g, so r^3<=u^3<=H<=(3Y+1)/2.
+
+If r belongs to I_s, no step t<=s can exit: since T(x)+1<=
+(3/2)(x+1), we have T^t(r)+1<=(r+1)(3/2)^s<=(r+1)r/4.
+This is <(2r^3-1)/3<=Y for r>=4. Thus r belongs to B_s.
+There are at most three additional starts r<4. With
+X=((3Y+1)/2)^(1/3), summing (5) over all s with 4*2^s<=X gives
+O(1+X^h/(1+ln X)^(3/2)). For example the terms with s at least
+half of the largest index have comparable denominators, and the
+smaller indices contribute only an exponentially smaller sum.
+This proves (1). The same geometric-sum bound in k proves the first
+part of (2); the second follows by summing k^(-3/2).
+
+3. Sharpness of the finite-depth physical filter
+
+For the B_s in (5), a matching LOWER bound holds:
+
+             |B_s| >> 2^(h s)/(1+s)^(3/2).                      (6)
+
+Take q=ceil(p s), so q-ps>=0. Among the binom(s,q) words of this
+weight, every cyclic rotation class has a representative with all
+prefixes S_t>=0: rotate to start immediately after a lowest partial
+sum, taken among times 0,...,s-1. Partial sums after wrapping gain
+the nonnegative total S_s. A class has at most s words. At least
+binom(s,q)/s words therefore satisfy 3^a_t>=2^t throughout.
+Every one of their physical lifts survives by the nonnegative affine
+correction, and among four consecutive lifts spaced by 2^s at least
+two are units. Stirling gives binom(s,ceil(p s)) comparable to
+2^(hs)/sqrt(s), proving (6) for s>=1. The case s=0 is direct.
+In particular, sqrt(s)*2^(-hs)|B_s| has divergent sum over s.
+This lower bound is for short surviving starts, not for D(Y): the
+physical first exit typically requires more bits than this filter
+uses. No estimate here asserts that a single large D(Y) is positive.
+
+4. Stabilization when the source cap is fixed
+
+Fix a positive integer X. For Y>=X let E_X(Y) count distinct
+ordinary first exits from units u<=X. Define D_X(Y) by retaining only
+the exits with g^3>=H^2 for at least one such source. Then
+
+  E_X(Y) is nonincreasing in Y.
+  For Y>=max(X,(K0 X)^3),  D_X(Y)=E_X(Y),
+  where K0 is the uniform simple-unit-path correction product bound
+  from ../global_audit/reciprocal_gain.txt.
+
+Indeed, for Y2>Y1>=X each first exit H1 at Y1 either is already >Y2
+or has at most one first exit at Y2 on its future trajectory. Every
+exit at Y2 arises this way by following its source from time zero.
+Multiple H1 can merge into one later exit, and a branch can fail to
+exit. This proves monotonicity. Every first-exit prefix is simple,
+so its gain satisfies g>=H/(K0 u); the threshold on Y ensures
+H>(K0 u)^3, hence g>H^(2/3). This proves equality.
+
+Two unit orbits are in the same coalescence component when they have
+a common vertex. Eventually both counts equal the number of unbounded
+components represented by the finite set of units u<=X. For each
+bounded source its whole orbit is below a finite cutoff. For every
+two sources in a common unbounded component choose a meeting point;
+above the maxima of the two finite prefixes to that point their first
+exits coincide. Sources in distinct components cannot have the same
+exit, and each unbounded source continues to exit every larger cutoff.
+Take the maximum of the finitely many cutoffs so obtained and the
+gain threshold above. No effective stabilization index is needed.
+
+In particular, the total number of unbounded components, allowing
+infinity, is at most liminf_{k->infty} D(2^k): every fixed finite
+collection of such components is represented under some fixed X.
+This distinguishes persistent contributions from sources admitted
+as the unrestricted cap grows. The bounds in (1)-(2) give no finite
+upper bound on this liminf.
+
+An exact marginal decomposition also describes the effect of adding
+sources. Set E_0(Y)=0. For a unit u and integers Y>=u, the difference
+E_u(Y)-E_(u-1)(Y) is 1 precisely when u exits at a height not used
+by any smaller unit. Once this difference is zero it stays zero:
+if u fails to exit it can never exit a larger cutoff, and if its exit
+is shared then both sources have the same possible continuation to
+each larger cutoff. Thus there is an integer B(u)>=u or B(u)=infinity
+for which
+
+          E_X(Y)=sum_{unit u<=X} 1_{Y<B(u)}     (Y>=X).
+
+Here B(u) is the first Y>=u with zero marginal, or infinity if there
+is none. This follows by telescoping over source caps, with zero
+marginals at nonunits. B(u)=infinity exactly when u is the least unit
+in an unbounded component: bounded orbits eventually fail to exit,
+and sources in the same unbounded component eventually share every
+exit. A unit in a different component can never share an exit.
+
+Combining the expansion with the two source cutoffs proves, for Y>=3,
+
+  sum_{unit u: K0^3 u^3<=Y} 1_{Y<B(u)}
+       <= D(Y) <= sum_{unit u: (2u^3-1)/3<=Y} 1_{Y<B(u)}.      (7)
+
+Indeed below the smaller cap every ordinary exit qualifies; the
+larger cap includes every source that could qualify. Distinct exits
+in the latter pool may lack a qualifying source, hence the inequality.
+For Y>=3 both pools contain only starts <=Y. The equalities for E_X
+count each height once even if several starts use it.
+
+Summing (7) over 2<=k<=N gives lower and upper bounds by summing,
+over units u, the number of dyadic cutoffs satisfying respectively
+
+   K0^3 u^3 <= 2^k < B(u),     (2u^3-1)/3 <= 2^k < B(u)
+
+in the specified k-range. For each u the two predicted intervals
+differ on at most ceil(log_2(3 K0^3)) scales since their lower
+endpoints have ratio at most 3 K0^3. The explicit bound K0=2^17
+in ../global_window/window_bound.txt gives at most 53 scales. The
+heights B(u) still require
+knowledge of when branches merge or stop. One B(u)=infinity would
+contribute at every dyadic scale beyond its lower endpoint.
+
+5. Related work and the arithmetic beyond the binary digit length
+
+The order 2^(h s)/s^(3/2) for the zero-allowance coefficient
+survivor word count already appears, for example, in rStation
+paper 101, section 1. The proof above includes a fixed allowance and
+the application to ordinary integer first exits. No priority claim
+for the tilted-walk count or the parity-word correspondence is made.
+https://rstation.ai/problems/collatz/papers/101/v1
+
+A longer stopping-time theorem would transfer directly. Specifically,
+suppose that for alpha=3/5 and some 0<epsilon<alpha*h, the number
+of n<=2^(alpha L) with T^t(n)>=n through all 1<=t<=L is at most
+2^((alpha*h-epsilon)L) for all sufficiently large L. Then
+
+             D(Y) << Y^(h/3-epsilon/(3*alpha)).                  (8)
+
+Take the same X=((3Y+1)/2)^(1/3) as above and
+L=ceil(log_2(X)/alpha). Every candidate r<=X remains below Y up to
+time L, since T^t(r)+1<=(X+1)(3/2)^L
+=O(X^(1+log_2(3/2)/alpha))=o(X^3). Each routed r survives that
+whole horizon relative to r. Substitution gives (8), rounding L
+costing only an absolute factor. This derivation uses the count of
+ordinary stopping times, which directly includes the needed starts.
+
+H. Nashida, A strict improvement of the Terras-type bound for integers
+with long Collatz stopping times (2026 preprint), Theorem 1.2, reports
+such an input. Its revision-r6 formal statement
+CollatzND.m1_sigma_explicit_06 uses epsilon=5.35e-14 subject to an
+explicit external m-adic logarithm hypothesis derived in that work
+from Bugeaud's Theorem 2. The external formalization and its analytic
+input have not been replayed or audited here. Equation (8) is stated
+as a conditional transfer; (1)-(7) do not depend on that work.
+https://github.com/harappa/collatz-terras-bound-improvement/blob/master/README.md
+https://doi.org/10.5281/zenodo.22986641
+
+Finite checks. From the repository root, run
+  python3 global_scale/check_first_exit_scale_counts.py
+The program independently enumerates physical survivors and parity
+barriers over complete octaves, checks the rotation lower bound and
+the fixed-cap transport identity, including coalescing and terminating
+branches. All tested inequalities on concrete words use integer
+powers. Finite enumeration does not verify the asymptotic constants.
