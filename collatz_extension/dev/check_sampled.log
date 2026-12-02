@@ -1,0 +1,3 @@
+PASS 224 comparisons with published scanner, 76 nonzero
+PASS 48 exhaustive forward-start counts
+PASS 192 exact independent bitwise-inverse counts

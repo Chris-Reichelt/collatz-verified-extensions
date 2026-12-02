@@ -1,0 +1,2 @@
+PASS 128 synthetic positive width-52 cases, 32 alignment offsets x 2 sample lanes x 2 borrow states
+Each matched a completely enumerated direct modular reference. Inputs use synthetic first-block seeds.
