@@ -1,0 +1,231 @@
+{
+  "status": "PASS conditional exclusion for exactly 137 local minima; independent all-m logarithmic-band obstruction",
+  "prior_commit": "9d1efae1305bfe6563ebf62881701e795226fffa",
+  "prior_input_sha256": {
+    "cycle_next/audit136.py": "f716eac76290941776bb4863f5ca7822f3d4fd468978b7afb741a4ba87c9331e",
+    "cycle_next/verified_136.json": "a8e3946f67d3cef58046df840bec5a2729aff858b7f558255d26992c92aa4709",
+    "collatz_research_135/cluster_check.cpp": "77d7328adb95cc0b8d137e393b740cf5078f1f3d6d9bfa53d3c13124735342f9",
+    "collatz_research_cycle/audit134.py": "9e2b06713af1128643619a49c72be9b5f9c1f2e4bfadf2ddfcac9cfa274c3805"
+  },
+  "frontier": {
+    "m": 137,
+    "finite_intervals": 219,
+    "cutoff_count": 37,
+    "survivors": [
+      {
+        "index": 43,
+        "initial": 81,
+        "Kmax": 773608221884778239213,
+        "q": 205632218873398596256,
+        "lambda_sign": 1,
+        "det": true,
+        "gates": {
+          "1": [
+            [
+              71,
+              3
+            ],
+            [
+              86,
+              1
+            ],
+            [
+              89,
+              1
+            ],
+            [
+              90,
+              1
+            ],
+            [
+              92,
+              3
+            ],
+            [
+              144,
+              5
+            ],
+            [
+              247,
+              121
+            ],
+            [
+              71,
+              2
+            ]
+          ],
+          "2": [
+            [
+              71,
+              2
+            ],
+            [
+              86,
+              1
+            ],
+            [
+              89,
+              1
+            ],
+            [
+              90,
+              1
+            ],
+            [
+              92,
+              3
+            ],
+            [
+              144,
+              5
+            ],
+            [
+              247,
+              123
+            ],
+            [
+              71,
+              1
+            ]
+          ],
+          "3": [
+            [
+              71,
+              1
+            ],
+            [
+              86,
+              1
+            ],
+            [
+              89,
+              1
+            ],
+            [
+              90,
+              1
+            ],
+            [
+              92,
+              3
+            ],
+            [
+              144,
+              5
+            ],
+            [
+              247,
+              125
+            ]
+          ]
+        }
+      }
+    ],
+    "tail_power": 364,
+    "tail_numerator": 967363467467580005838469319708930676059661139968,
+    "tail_pass": true
+  },
+  "branches": {
+    "one_alone": {
+      "classes": 1,
+      "nodes": 58709124,
+      "direct": 403761812,
+      "survivors": 0,
+      "classes_sha256": "bd6beedaa356a67a63601742b5f7afaada8fc24d106c9a8b975263c754ea7201",
+      "constants_sha256": "3aef3cd5efe5add630ad3d1a1a5aef3b234237c9cb6ace45de95b3057faefa88",
+      "full_log_sha256": "3f16e0372ba167031c05640aadf7b6078e13563451fdae4581eced2b88e2210e"
+    },
+    "one_adjacent_high": {
+      "classes": 910,
+      "nodes": 35363263,
+      "direct": 298221055,
+      "survivors": 0,
+      "classes_sha256": "daaa918bd93bee6fb0853f565275bab49c15bf5490fb5cb51394c6a2c5556315",
+      "constants_sha256": "424ebae8bfdb03b3bf637814a0b7274650960c8ef2d8beece3dc08c94ec7025a",
+      "full_log_sha256": "3e6457a6ab1413f8ade9bf7c0c8cde44936aa63ff307196ef208f9664d2b4825"
+    },
+    "one_adjacent_medium": {
+      "classes": 143949,
+      "nodes": 230470975,
+      "direct": 1823522636,
+      "survivors": 0,
+      "classes_sha256": "9c49d491b451e3d32a5532854ea1eae748d5817d0ee5eb3d72a3cc465d203937",
+      "constants_sha256": "ee45585ae504e38909f7be7b609f63040e750aff5a94e376dc3ad2d8cfcc4533",
+      "full_log_sha256": "b10d8f1c535f59e87bd875faedc4315da164ae871c4a9c192526bfb26dcd9b35"
+    },
+    "one_span_two": {
+      "classes": 278626,
+      "nodes": 109425652,
+      "direct": 835157238,
+      "survivors": 0,
+      "classes_sha256": "cc5d36fa36d28fa30c09a570d0eece61694e66f69c41d12fbba60a874ba4122e",
+      "constants_sha256": "e281a7aed79a5b905107e75b4fbbb92bd398472e606e6a7c1c23d0b776487bdb",
+      "full_log_sha256": "8b51160f88fada72e7161feda9bb6c79caf75aef9f5f5b3f94d069df551bf2e1"
+    },
+    "two_alone": {
+      "classes": 1,
+      "nodes": 2307971,
+      "direct": 20528978,
+      "survivors": 0,
+      "classes_sha256": "adb11ccc447dfcbe95e998c5d0db2357dc0ca50c431d39813688c1149e9c813a",
+      "constants_sha256": "79efebf23e5289eb39ecf6f65d03bc6aeb65444b15fc9c96d557b721b1d48086",
+      "full_log_sha256": "1760eeb3838cc91a0120607f8c675da82c1e9fb7adbfe9aa2507d78504d2855e"
+    },
+    "two_adjacent": {
+      "classes": 927,
+      "nodes": 1746613,
+      "direct": 13577776,
+      "survivors": 0,
+      "classes_sha256": "f5c486f51ab18082f69e39ed8579a5977617ba20d9084a2fd6cad6c1f5041add",
+      "constants_sha256": "a65d84c69824cafa741eca11127f2572e7d74638bf12a15494f2d7fb8832379d",
+      "full_log_sha256": "9632d636813b4434d2ffdb9a3c1232b495c51c39b6b5cb002819709cfcc062bf"
+    },
+    "three_alone": {
+      "classes": 1,
+      "nodes": 22079,
+      "direct": 186734,
+      "survivors": 0,
+      "classes_sha256": "a836a525b54dfeffe875b7a00415d52d4aad9918464759b1c5bb44cf2c012b1b",
+      "constants_sha256": "a655813d1f1ec3e51d7afd1b87c8b991eee607d85136e45acbb6d17654647137",
+      "full_log_sha256": "0970b3e8401411ea83422fa5111d88fb102ead84ae10f1a8a38bcec5a7089b74"
+    }
+  },
+  "all_m_band": {
+    "m_at_least": 13,
+    "lambda_numerators": [
+      430,
+      431
+    ],
+    "lambda_denominator_power": 82,
+    "lower_gates_1_to_12": [
+      86,
+      89,
+      90,
+      92,
+      92,
+      98,
+      144,
+      144,
+      144,
+      144,
+      144,
+      144
+    ],
+    "excluded_tail_reciprocal_mass_at_most": "2^-86",
+    "search": {
+      "classes": 1,
+      "nodes": 17158071,
+      "direct": 147917437,
+      "survivors": 0,
+      "classes_sha256": "b55d0884a7cefb0ed1b91f5cace5b57bdcf0885030ca08b5b9a1dcd1d7633630",
+      "constants_sha256": "938a8e079c119dc60263ddf66584b471149674e305d0c218c56b271381a7149c",
+      "full_log_sha256": "26d2581e861db4b7a8dbc23a989ca7e82fa01fdf9fbf35f3c2886f932d5954d6"
+    }
+  },
+  "source_sha256": {
+    "audit137.py": "e437d997d5a23533291ed417e0f8ef103f267ea5c6281546e208e3c991b7e1c1",
+    "frontier.py": "724c559b3c962f86b9f953a88822e77e393297cd17d5eb1c8642be4c2a4acc89",
+    "prepare137.py": "853e4ece1566559c84b835d8a5fc944b2b85f546053ddc848656340813c40607",
+    "two_step.py": "c6ccc76055757998707a19c919746a38f1cd5d508885ed07435e94fc05a9c0a1"
+  }
+}
