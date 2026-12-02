@@ -1,0 +1,253 @@
+Inverse gain on an actual divergent orbit and a finite first-exit criterion
+
+1. A global consequence of a single divergent orbit
+
+Use the shortcut Collatz map T on positive integers, with odd step
+(3n+1)/2 and even step n/2. A unit is a positive integer prime to 3.
+All forward images of units are units. Every positive orbit eventually
+has a unit vertex, since the initial even run ends and the next odd
+step sends any multiple of 3 to a unit.
+
+At a unit v use the reverse letters E(v)=2v, and O(v)=(2v-1)/3 when
+v is 2 or 8 modulo 9. These give exactly the positive unit preimages.
+For a legal reverse word of length j with q odd letters put
+g(w)=3^q/2^j. Write G(v)=sup g(w) over all such finite words,
+including the empty word. For a unit v<=H let G_[H](v) use only
+reverse paths whose every vertex is <=H. Natural logs are denoted ln.
+
+Theorem. There is an absolute constant K such that every simple unit
+path from a to H has gain at least H/(Ka). In particular, if the
+path on an unbounded orbit from a has a new record H, then
+
+                     H/(Ka) <= G_[H](H) <= G(H) <= H.           (1)
+
+For every fixed 0<eps<1 and every Y>=max(a,(Ka)^(1/eps)), that orbit
+supplies a unit first exit H with
+
+  Y<H<=(3Y+1)/2,    G_[H](H)>=H^(1-eps).                       (2)
+
+Consequently, infinitely many unbounded bands Y with no such first-exit
+witness for one fixed eps would prove that every positive orbit is bounded.
+Ruling out nontrivial positive cycles is a separate requirement for full
+convergence to 1.
+
+Proof. Write a=x_0,...,x_j=H with x_i=T^i(a) along a unit orbit.
+The finite reverse-word moment and shell estimate proved in
+../global_audit/reciprocal_gain.txt, equations (1)-(2), gives an
+absolute C such that on EVERY finite nonrepeating unit segment
+
+                      sum_{i<=j}1/x_i <= C.                     (3)
+
+For clarity, at depth l the maximal admitted inverse gain M_l(y) is
+periodic modulo 3^(l+1), and its normalized unit 3/2-moment is bounded
+by [(1+sqrt(3))/sqrt(8)]^l. Taking l=floor(log_6(R/3)) on the shell
+[R,2R) puts all forward endpoints above one full period. Distinct
+segment indices have distinct l-step endpoints when these lie in the
+segment. The companion proof sums the periodic majorant by octaves,
+bounds the last l indices separately and obtains a power-saving shell
+bound uniform in the segment. This proves (3) without a statement about
+randomness of the orbit or a density-one exceptional set.
+
+The product of the actual step ratios gives
+
+   H = a (3^q/2^j) prod_{i<j,x_i odd} (1+1/(3x_i)),
+
+where q counts odd inputs. Its correction product lies between 1 and
+K=exp(C/3), proving the gain lower bound. When H is a record the
+reversed actual path is admissible within [1,H]. The same exact
+identity for any unit ancestor u gives u<=H/g and thus G(H)<=H.
+An unbounded positive integer orbit has no repeats. For Y>=a it first
+crosses Y by an odd step from <=Y. Its first exit H>Y is a new record
+and (1) gives (2) at the stated threshold.
+
+2. A finite version of the missing estimate
+
+For integer Y>=2, 0<eps<1, let D_eps(Y) count distinct exit states
+H in (Y,(3Y+1)/2] reached for the first time above Y by some unit
+start u<=Y, for which the accumulated gain g at that exit is at
+least H^(1-eps). The comparison is effective for rational eps,
+without logarithms, by raising both positive sides to integer powers.
+Only u<=H^eps<=((3Y+1)/2)^eps need to be examined, since H>=ug.
+Stop each orbit when it first exceeds Y or repeats a state <=Y.
+The former supplies an exact certificate and the latter precludes a
+new exit. At most floor(Y) steps precede or attain an exit. This
+gives a terminating computation for each Y, independent of Collatz.
+In particular (1) implies
+
+  existence of divergence ==> D_eps(Y)>=1 for all large integer Y
+                              for every fixed 0<eps<1.           (4)
+
+Thus infinitely many zeros for a single rational eps suffice to rule
+out divergence. The condition permits arbitrarily many ordinary exits
+at those scales if their multiplicative gains are sufficiently small.
+There is no proof here that it has infinitely many zeros. An arbitrary
+unrestricted G(H) is also attained: if g>=1 then u<=H, and for any
+particular source the first visit to H maximizes its gain among all
+visits. Indeed a positive return cycle has gain strictly less than
+one by the product identity (a positive cycle must have an odd step).
+Only finitely many u<=H are possible, and the empty word has gain one.
+This attainment gives no effective deadline for a small source's first
+visit to H. The capped first-exit search avoids that issue entirely.
+
+3. Transport of gain on the least unit in a component
+
+For a unit v, let L(v) be the least positive unit ancestor, allowing v.
+Since the ancestor set only enlarges along forward iteration, L(Tv)<=L(v).
+For fixed a, the union of Anc_U(T^j a) over j is its entire unit
+coalescence component, i.e. all unit vertices whose orbit meets that of
+a. Its least vertex is attained in some member of the union. Thus
+L(T^j a) eventually equals this component minimum. If m is already the
+component minimum then L(T^j m)=m for all j and every x_j>=m.
+Conversely that identity implies that m is the least in its component.
+A counterexample would yield a unit counterexample; working with the
+least *unit* counterexample avoids assuming that the least over all
+positive integers must itself be prime to 3.
+
+On positive unit roots G>=1 is finite, and its Bellman equation is
+  G(v)=max(1, G(2v)/2, (3/2)G((2v-1)/3) if v=2 or 8 mod9).
+For a forward step let s_i=3/2 on odd x_i and s_i=1/2 otherwise.
+The nonnegative local quantity
+  d_i=ln(G(x_(i+1))/(s_i G(x_i)))
+measures how much bigger the best gain at the next state is than the
+gain supplied by the incoming branch. At a component minimum m,
+G(m)=1 and G(x_i)<=x_i/m by the product identity and minimality
+of all competing physical ancestors. Telescoping therefore proves,
+for EVERY forward prefix from m,
+
+  0 <= sum_{i<j}d_i = ln(G(x_j)/(3^q/2^j))
+    <= sum_{i<j,x_i odd}ln(1+1/(3x_i)).                         (5)
+
+This inequality couples all alternative unit inverse paths to the
+actual binary path. A sufficient contradiction for a proposed
+component minimum is any prefix violating (5). For a divergent orbit
+the right side is bounded by ln K, uniformly in the length and in m.
+For every fixed delta>0 at most (ln K)/delta actual edges on its
+entire path can have d_i>=delta. On a complete cycle from m, (5)
+is an equality; an indefinitely repeated cycle lies outside (3).
+
+Strict defects, including arbitrarily small ones. On any nonrepeating
+unit orbit from a, put P_j=prod_{i<j,x_i odd}(1+1/(3x_i)). The number
+of strictly positive d_i among 0<=i<j is at most floor(a P_j/G(a)).
+For a component minimum a=m it is at most floor(m P_j)-m. On every
+infinite nonrepeating unit orbit a single fixed positive source
+eventually realizes the maximal gain at every successive vertex.
+
+To prove this, choose an actual maximizing source u_i for x_(i+1)
+at every edge with d_i>0. Its route cannot come into x_(i+1) from
+x_i: the gain of every such word is <=s_i G(x_i)<G(x_(i+1)).
+The empty word is allowed, including u_i=x_(i+1). Distinct positive
+defects have distinct chosen sources. Indeed if i<k and u_i=u_k, its
+orbit visits x_(i+1) and then reaches x_(k+1) along the spine, with
+incoming vertex x_k. The orbit after x_(i+1) is nonrepeating, so the
+same source cannot also visit x_(k+1) earlier or return there later.
+This contradicts maximality at the later strict defect, and also
+rules out the empty-word exception there. The product identity gives
+  u_i <= x_(i+1)/G(x_(i+1)) <= a P_(i+1)/G(a) <= a P_j/G(a).
+For a component minimum m each such source is >=m and cannot equal
+m itself, whose path to the next vertex uses the original incoming
+edge. Counting positive integer sources gives the two stated bounds.
+
+By (3), P_j<=K for all j. Only finitely many strict defects occur.
+Choose an actual maximizing word at a vertex after the last one.
+Successive extensions along the actual forward orbit attain equality
+in the one-step Bellman bound; the same source keeps attaining every
+maximum thereafter. No contradiction with an infinite calibrated tail
+is obtained here.
+
+4. The Haar tail and an explicit finite integer comparison
+
+The gain for paths legal on the unit ternary integers has the same
+definition. Haar measure here is normalized on Z_3^*. A specified
+word with q odd letters is admissible with measure exactly 3^-q.
+Indeed the affine forward map for that word sends any terminal
+reverse endpoint u in Z_3^* to (3^q u+C)/2^j. Every intermediate
+forward letter sends units to units; the odd branch always lands in
+a unit, and its inverse is legal when its preimage is a unit. The
+linear coefficient scales additive Haar measure by 3^-q. Relative
+to the units the image still has measure 3^-q. More concretely its
+legal roots are two residue classes modulo 3^(q+1), including q=0.
+
+For R>1 stop reverse words at their first gain >=R. Their bit words
+form a prefix code. For the biased bit measure with odd probability
+3/4, an individual stopped word has mass 3^q/4^j=3^-q g(w)^2.
+Summing and taking a union bound on legal root classes gives
+
+                      Pr_Haar(G>=R) <= R^-2.                     (6)
+
+For a possible unattained supremum apply the estimate first to any
+R'<R and take the limit. No disjointness of ternary cylinders is
+used. At level 1, stop on the first STRICT increase above gain one.
+The immediate odd word has legal mass 1/3 and biased bit mass 3/4;
+all remaining stopped words have legal mass <= their biased bit mass,
+which in total is at most 1/4. Thus Pr_Haar(G=1)>=5/12.
+
+There is also a direct finite interpretation of the last estimate.
+For integer t>=1 stop at the first gain strictly above one by length
+t. Such a word has 1<g<=3/2, hence 3^q<= (3/2)2^t. All its legal
+root classes are determined modulo a single common power M of 3 with
+M<=(9/2)2^t. Their unit complement has at least fraction 5/12 of
+the unit residues modulo M. In any (Y,2Y] this gives at least
+(5/18)Y-O(2^t) unit roots without a gain increase up to t.
+
+If t*2^t<=2Y, those roots have no smaller physical unit ancestor at
+any reverse depth <=t. Otherwise stop a physical inverse path at its
+first vertex below its original root m>Y. Each prior vertex v is >=m.
+The actual reverse height multiplier equals its slope 1/g times
+the product of (1-1/(2v)) over odd reverse steps, hence this correction
+product is >=1-t/(2m). If g<=1 then 1-g>=2^-t (positive length makes
+2^j!=3^q). Falling below m would require that the correction product
+be strictly less than g, impossible when t/(2m)<=2^-t. This supplies
+a positive proportion of physically protected integer roots through
+log_2Y minus O(log log Y) reverse steps. For a fixed family of
+forward s-bit parity words the same root residue statistic can be
+conditioned on those binary cylinders by CRT whenever 2^(s+t)=o(Y):
+every joint cell has (Y/(2^s M))(1+O(2^s M/Y)) representatives.
+This comparison tests the root's bounded-depth inverse paths; it
+does not impose protection at every future vertex.
+
+The far-tail problem in (4) is much stronger. If an integer octave
+count were uniformly bounded by O(Y R^-2)+o(1) at R=Y^(1-eps),
+for all roots admitting a qualifying first exit, then it would be
+zero for large Y when 0<eps<1/2. The Haar estimate (6) provides no
+such error. A finite-length cutoff allows counting any one legal
+word by its two classes, but summing the integer boundary errors over
+all stopped words can overwhelm the expected count. Finite
+decidability of D_eps(Y) likewise proves nothing about infinitely many
+bands. These are precise missing estimates in the criterion.
+
+Sources and overlap
+
+M. V. P. Garcia and F. A. Tal, A note on the generalized 3n+1
+problem, Acta Arithmetica 90 (1999), 245-250, Proposition 1, equation
+(6), and Corollary 1 give an orbit window estimate implying reciprocal
+summability by dyadic summation. See the independent proof and the
+finite-segment formulation in ../global_audit/reciprocal_gain.txt.
+https://matwbn.icm.edu.pl/ksiazki/aa/aa90/aa9033.pdf
+
+B. Nikzad, K. Frinkle and F. Bagherzadeh, On Bounds for Reciprocal
+Sums and Residues in Collatz Orbits, and Their Consequences (2026
+preprint), report a sharper correction constant for simple segments
+with inputs greater than one. No sharp constant is needed here.
+https://hexagonmath.org/2611.00033v1
+
+The first meeting with a smaller Collatz orbit, rStation paper 178,
+uses inverse gain and the least-ancestor identity. Its equation (3)
+quotes the same squared-gain tail from paper 177, section 7, for
+all ternary roots and all visitors, with the same prefix-code proof.
+It gives finite-sample first-meeting laws through the available
+parity-clock horizon. Its root convention
+allows all positive visitors. The present note uses unit visitors
+throughout, and the record and defect arguments concern one actual
+orbit. No priority claim is made for the gain transform or the
+ternary martingale estimate.
+https://rstation.ai/problems/collatz/papers/178
+
+
+Finite checks. check_gain_transport.py computes exact unrestricted gain
+and least ancestors for units up to 1500 by tracing every potential
+source <=1500 to a repeat and checking that the repeat is on the known
+cycle. Positive gain >=1 or a smaller ancestor only needs such sources.
+The script then tests (5) on prefixes protected through their endpoint.
+It also checks stopped-word legal cylinders, finite inverse-path
+protection and the first-exit test by literal positive integer paths.
+These small finite computations do not imply any infinite band gaps.

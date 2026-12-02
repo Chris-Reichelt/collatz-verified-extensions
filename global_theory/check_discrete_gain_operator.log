@@ -1,0 +1,3 @@
+depths 0..6, endpoint classes 2186, verified integer sources 10922, 42 row moment identities
+all-unit first-exit search at 124 cutoffs, 0 qualifying, 4660 ordinary exit routes, 2064 with a strictly smaller suffix source
+Green identity verified on all 223 vertices of a forward-closed graph, uniform injection one

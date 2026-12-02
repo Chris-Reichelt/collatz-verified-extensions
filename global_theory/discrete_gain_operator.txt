@@ -1,0 +1,192 @@
+Physical first-exit counts and a restriction on squared-gain transfer
+
+Use the positive shortcut Collatz map T, its unit states (prime to 3),
+and the first-exit count D(Y)=D_(1/3)(Y) in gain_transport.txt. Thus
+D(Y) counts distinct H>Y reached at the first exit from [1,Y] of a
+unit start u<=Y, when the path gain g=3^q/2^j satisfies g^3>=H^2.
+Always H<=(3Y+1)/2 and u^3<=H. All logs in entropy formulas are in
+base two; the harmonic-sum arguments use natural logs.
+
+1. A power saving in actual dyadic counts
+
+Put p0=log_3(2) and h=-p0 log_2(p0)-(1-p0)log_2(1-p0).
+Then for Y>=3, with an absolute implied constant,
+
+ D(Y) << Y^(h/3)/sqrt(ln Y),
+ sum_{1<=k<=K} D(2^k) << 2^(K h/3)/sqrt(K).
+
+Here h/3=0.31665184..., improving the direct exponent 1/3 but far
+above the scale of a bound forcing infinitely many empty bands.
+
+For each H select one witnessing first-exit path. Let r be its least
+state before exit. Its prefix u to r has gain <=r/u<=1 by the exact
+positive affine product identity. The remaining path from r retains
+gain >=H^(2/3), stays >=r and has its first exit at H. Different
+exit states give different r, since first exit from each r is unique.
+Also r<=u<=((3Y+1)/2)^(1/3). Consider each octave Z/2<r<=Z in this
+range (including a possible partially occupied final octave, so
+Z<=2((3Y+1)/2)^(1/3)). For s=floor(log_2(Z/8))>=1, the exit is
+strictly after s for sufficiently large Y, since all earlier heights
+are bounded by (3/2)^s(Z+1)<<Z^log_2(3)<<Y. The finitely many
+small octaves cause only an absolute additive constant.
+
+Writing a for the first s odd letters, the exact affine correction
+gives T^s(r)<=3^a 2^-s [r+(2^s-1)/3]. Since T^s(r)>=r this requires
+3^a/2^s>12/13. Thus a>=p0 s-O(1). Each admissible word of length s
+represents one residue modulo 2^s, with O(1) shell representatives.
+Since p0>1/2, the upper binomial tail starting at p0 s-O(1) is
+O(2^(h s)/sqrt(s)) by the geometric ratio bound on adjacent
+coefficients and Stirling's formula. Summing these dyadic estimates
+first in Z and then in Y=2^k gives the stated bounds. The argument
+uses actual first exits and discards information after the represented
+bits. It yields no convergence of the unweighted infinite scale sum.
+
+2. What eventual emptiness would imply
+
+Let M(u)=sup_{j>=0}T^j(u), allowing infinity. For any fixed delta>0,
+
+  M(u)<<u^(3-delta) for all units
+   ==> sum_{k>=1}D(2^k)<infinity
+   ==> M(u)<<u^3 for all units.                                (1)
+
+The left implication follows from u^3<=H at a qualifying exit.
+Both inequalities on M refer to hypothetical upper bounds. In (1)
+summability of nonnegative integer counts is exactly eventual emptiness,
+which is stronger than infinitely many empty bands.
+
+For the right implication let K be the absolute correction-product
+bound on every simple unit segment, proved independently in
+../global_audit/reciprocal_gain.txt and applied in gain_transport.txt.
+If all D(2^k) vanish for 2^k>=Y0, choose the least dyadic
+Y>=max(Y0,K^3 u^3,u). A first exit H>Y of u would have gain
+g>=H/(K u)>H^(2/3), hence would qualify. Thus
+M(u)<=Y<=2 max(Y0,K^3 u^3,u), proving the claimed uniform cubic
+bound, including at the finitely many small u.
+
+The tail form of the reciprocal estimate gives a sharper constant:
+
+  eventual D(2^k)=0  ==>  limsup_(u->infinity, unit) M(u)/u^3<=2.
+  eventual D(Y)=0 at EVERY integer Y  ==>  the same limsup <=1.
+  A limsup strictly below 1 suffices for eventual D(Y)=0 at every
+  integer Y.
+
+For the first two claims use the boundedness just proved. Fix eta>0.
+There is an r0 such that the correction product on every simple
+segment staying above r0 is at most 1+eta. There is a fixed B bounding
+all orbit peaks of the finitely many unit r<=r0. Choose the first
+allowed cutoff Y>=max(B,Y0,(1+eta)^3 u^3), using dyadics or integers
+as appropriate. If u exits at H>Y, its minimum r before exit exceeds
+r0 since M(r)>=H>B. Thus the suffix from r has gain >=H/((1+eta)r)
+>H^(2/3), a contradiction. The dyadic rounding factor is at most 2
+and the integer rounding cost at most 1. Letting u grow, then eta
+decrease to zero, proves both upper limits. For the converse, a
+finite limsup already bounds all individual peaks: an unbounded unit
+u would yield unbounded peaks at all unit starts 2^i u. When the
+limsup is strictly below one, every large u has M(u)<u^3 and hence
+cannot give a qualifying exit. The finitely many remaining starts
+also have bounded peaks. The boundary case of limsup exactly one
+is left open by this argument.
+
+3. A discrete gain operator cannot be contractive in any one
+   polynomially comparable counting norm
+
+On all positive unit vertices let s(n)=3/2 for odd n and 1/2 for
+even n. Set Uf(n)=s(n) f(Tn). Give the vertex n mass w(n)>0,
+where c n^p<=w(n)<=C n^p for constants 0<c<=C and any real p.
+This includes any bounded multiplicative modulation bounded away
+from zero, without periodicity restrictions. The operator is bounded
+on ell^2(w) since there are at most two inverse children and each
+child/parent height ratio is between 1/3 and 2. Its spectral radius
+satisfies, uniformly over these choices,
+
+ r(U)^2 >= max{ (3/2)^(2-p),  2^(p-2)(1+3^(1-p)) }
+         >= (3/2)^(1-log_3(2)) > 1.                            (2)
+
+In particular r(U)>=1.077... . Powers of this full physical operator
+cannot have a uniform bounded norm. The claim concerns the full
+operator. A bound confined to cube-root starts and first exits,
+or a norm outside this class, is not ruled out.
+
+Write g_j(n)=3^(number of odd steps)/2^j along the actual path. By
+grouping at the forward endpoint and testing individual point masses,
+
+ ||U^j||^2 = sup_v sum_{T^j n=v} g_j(n)^2 w(n)/w(v),            (3)
+
+where n,v range only over positive units. For fixed j use starts
+n=2^j 3l-1, l=1,2,... . They are units with j initial odd steps,
+endpoints 3^j 3l-1, and gain (3/2)^j. Sending l to infinity gives
+the first lower bound in (2) after taking jth roots; a multiplicative
+constant c/C disappears.
+
+For the other bound fix j and a unit endpoint residue modulo 3^(j+1).
+Every legal j-letter inverse word remains legal at its positive lifts.
+As a lift v tends to infinity with j fixed its source is v/g-O_w(1);
+all intermediate states are positive integers and remain units.
+Different words give distinct sources for this fixed endpoint by
+determinism of prescribed forward parities. The limit inferior of
+the row of (3) is therefore at least (c/C) sum_word g^(2-p), the
+sum taken over all words legal at this class. Its maximum over
+classes is at least its mean. A word with q odd letters is legal on
+the fraction 3^-q of unit endpoint classes (the two residue classes
+modulo 3^(q+1)); see gain_transport.txt. Consequently the mean sum is
+
+  sum_{q=0}^j binom(j,q) 3^-q (3^q/2^j)^(2-p)
+   = [2^(p-2)(1+3^(1-p))]^j.
+
+Here only a fixed, finite collection of literal integer lifts is
+used before taking the norm. The spectral-radius formula then gives
+the second lower bound. The two bases agree at p*=1+log_3(2).
+The odd-path base decreases to its value there for p<=p*, and
+the other base increases for p>=p*: its logarithmic derivative is
+ln(2)-ln(3)*3^(1-p)/(1+3^(1-p))>=ln(2)-(ln3)/3>0.
+Their common value is (3/2)^(1-log_3(2)), proving (2).
+
+4. An exact alternative weight criterion
+
+Every positive unit orbit is bounded if and only if there exists a
+strictly positive summable weight w with the row inequalities
+
+  sum_{Tn=v} s(n)^2 w(n) <= w(v)  for every positive unit v.   (4)
+
+Indeed (4) even for a bounded strictly positive weight gives
+g_j(u)^2 w(u)<=w(T^j u)<=sup_v w(v), by iterating along the actual
+path. An unbounded orbit from fixed u would have unbounded record
+gains since its simple record prefixes give g>=H/(K u).
+Hence all orbits
+are bounded. Conversely, if all are bounded, each orbit is eventually
+periodic and every positive cycle has period gain less than one by
+its positive affine correction. Thus Z_u=sum_{j>=0}g_j(u)^2 is
+finite for each u. Choose a_u=2^-u/(1+Z_u) and set
+
+  w(v)=sum_{u,j:T^j(u)=v} a_u g_j(u)^2.
+
+All terms are nonnegative. The total sum is at most sum_u 2^-u<=1,
+and w(v)>=a_v>0. Regrouping by the last step gives the exact equation
+w(v)=a_v+sum_{Tn=v}s(n)^2w(n). This establishes the equivalence,
+including if there are other positive cycles. The construction of
+the seeds a_u assumes boundedness and is not a way of proving it.
+
+A more quantitative sufficient target is a bounded positive w
+satisfying (4) and w(u)>=c u^-q with c>0 and q<4. At any qualifying
+first exit g<=C u^(q/2), by the same iteration. When 0<=q<4,
+u<=H^(1/3) makes this smaller than H^(2/3) for all large H. For
+q<0 the lower bound itself is incompatible with bounded w at
+infinity. Thus the achievable case would prove eventual emptiness.
+No such weight is constructed here. The polynomial comparability
+excluded by (2) differs from allowing an entire range between a
+decaying lower envelope and a positive constant upper envelope.
+
+The unresolved requirement is a stopped, source-localized control
+at the level of individual height bands. The unconditioned Haar
+first-crossing estimate, the physical power saving in Section 1,
+and verification on any fixed finite range cannot establish
+that requirement without a further uniform argument. No priority
+claim for weighted composition-operator identities or classical
+parity-word estimates is made.
+
+Finite checks. Run python check_discrete_gain_operator.py. The script
+enumerates every unit endpoint residue through inverse depth six,
+tests all 42 integer-power moment identities supplied there against
+literal positive paths, verifies minimum-suffix routing on actual
+first exits, and checks the exact Green equation with a positive
+injection on a finite forward-closed graph.

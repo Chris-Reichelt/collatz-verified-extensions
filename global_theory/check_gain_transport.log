@@ -1,0 +1,18 @@
+literal finite persistent prefixes=894, edges with strictly positive local defect=1
+ternary t=12 threshold=1 stopped=41 actual_mass=1022/2187
+ternary t=12 threshold=3/2 stopped=72 actual_mass=2531/6561
+ternary t=12 threshold=2 stopped=40 actual_mass=331/2187
+ternary t=12 threshold=3 stopped=71 actual_mass=389/6561
+ternary t=12 threshold=4 stopped=93 actual_mass=527/19683
+physical octave=(128,256] reverse_t=5 no_gain=47 no_smaller=47
+physical octave=(512,1024] reverse_t=7 no_gain=186 no_smaller=186
+physical octave=(2048,4096] reverse_t=8 no_gain=743 no_smaller=743
+Y=100 eps=1/3 high-gain first exits=0 first=[]
+Y=100 eps=1/2 high-gain first exits=0 first=[]
+Y=100 eps=2/3 high-gain first exits=0 first=[]
+Y=1000 eps=1/3 high-gain first exits=0 first=[]
+Y=1000 eps=1/2 high-gain first exits=1 first=[1079]
+Y=1000 eps=2/3 high-gain first exits=2 first=[1079, 1457]
+Y=5000 eps=1/3 high-gain first exits=0 first=[]
+Y=5000 eps=1/2 high-gain first exits=0 first=[]
+Y=5000 eps=2/3 high-gain first exits=0 first=[]

@@ -1,0 +1,59 @@
+Independent mathematical audit of the reciprocal estimate
+
+Reviewed file: ../global_audit/reciprocal_gain.txt
+SHA256 caffd0e4c2a5da496107309f24a6df1a94afc9aee789f3c341686598382604a7
+
+The finite and infinite simple-unit segment conclusions pass the following
+checks. This is a mathematical audit, independent of a numerical bound on
+any physical trajectory.
+
+1. On the unit residues an odd forward letter injects classes at modulus
+3^k into classes at 3^(k+1), since its affine multiplier is 3/2. Even
+letters permute at each modulus. Starting at the two unit classes mod 3
+gives two terminal residue classes modulo 3^(q+1); solving backward gives
+positive integer unit preimages for every positive endpoint in those
+classes. The shortcut input parity follows from the inverse formula.
+Thus the mean admission probability is 3^-q conditional on units.
+Extending M_j by zero to nonunits decreases the mean. Raising the
+maximum to power 3/2, bounding by the sum and applying the binomial
+theorem gives [(1+sqrt(3))/sqrt(8)]^j. The rho<1 inequality and the
+mean(M_j)<=rho^(2j/3) consequence follow with the stated signs.
+
+2. For inputs x in [R,2R) with j successors present, the actual endpoint
+y is unique among all such inputs, since the segment contains no repeated
+states. At most j segment indices lack j remaining steps. Expanding the
+affine recurrence by an odd step at position t gives 2^t divided by
+3 to the count of odds through t in the offset D. Hence 0<=D<2^j/3
+for j>0 and D=0 for j=0. Since R>=3*6^j, D<=x and
+1/x=(1+D/x)g/y<=2M_j(y)/y. The lower endpoint A=R/2^j exceeds or
+equals the full modulus L, even at equality. For V>=L at most V/L+2
+period blocks meet [V,2V), so its harmonic sum of M_j is at most
+3rho^(2j/3). Finally B/A<=3^(j+1), so 3(j+1) half-open octaves suffice.
+This checks the numerical prefactor 18 and the endpoint tail j/R,
+including j=0. Each dyadic shell is bounded by O_d(R^-d) with any
+0<d<-2ln(rho)/(3ln6), and these bounds sum uniformly on [r,infinity).
+The initial nonunit halving chain contributes at most 2/r there.
+
+3. Consequently g>=H/(Ku) on all simple unit paths. At a first exit from
+u, H>Y>=K^3 u^3 implies g>H^(2/3). Choosing the first allowed dyadic
+above the uniform threshold bounds every unit peak by O(u^3) if all
+large cutoffs have D=0. The finite strict-defect source count in
+gain_transport.txt also applies directly. The proof supplies no upper
+bound on how often high-gain first exits occur.
+
+4. Checked the source article, M. V. P. Garcia and F. A. Tal, Acta
+Arithmetica 90 (1999), 245-250. On p. 245 equation (1) explicitly
+identifies the ordinary shortcut by d=2, m=3 and odd representative -1,
+where 3<2^2. On p. 249 equation (6) and Proposition 1 give a uniform
+power saving times log for complete representatives of equal-time
+coalescence. Corollary 1 embeds every infinite orbit into such a set.
+This implies reciprocal summability, uniformly on infinite orbits.
+Their Lemma 3 also gives the truncated simple-segment conclusion by
+dropping its final floor(log_2 R) indices before the same collision
+test. The 2026 Nikzad–Frinkle–Bagherzadeh preprint states the stronger
+explicit correction bound for simple paths with all inputs >1. Its
+separate proof and constant are unnecessary for this review.
+
+Primary article: https://doi.org/10.4064/aa-90-3-245-250
+University-hosted source: https://repositorio.usp.br/bitstreams/a02b7ba9-c8be-42d8-bbae-4d836520ec13
+Preprint statement: https://hexagonmath.org/2611.00033v1
