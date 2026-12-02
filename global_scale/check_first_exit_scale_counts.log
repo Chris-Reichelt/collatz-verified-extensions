@@ -1,0 +1,5 @@
+Physical starts checked: 65532; unit survivors: 2329.
+Strict and soft parity barriers matched through depth 13.
+Integer rotation lower bound passed through depth 256.
+Fixed-source transport and marginal nesting passed on 12 cutoffs: 21 merged, 23 terminated, 70 unchanged heights.
+Independent calibrated-source predicate comparisons: 1474.
