@@ -1,0 +1,5 @@
+Independent literal-lift recurrence: PASS
+weight_vector_sha256=5b0c4ff996a83d23dc966196f92c3a5befdd8ce681f32f9289b5fe305ca14a1f
+unit_classes=4374 checked_lifts=13122
+min_weight=55206206 max_weight=196992499 min_slack=4790496
+Exact clock coefficient >21/10: PASS

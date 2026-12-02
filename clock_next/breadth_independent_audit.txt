@@ -1,0 +1,47 @@
+Independent review of the finite ternary breadth certificate
+
+Reviewed files:
+ density_next/tree_breadth_clock.txt
+ SHA-256 868bda33d7b18e97a14db3699d48b4a92abfb0794580d75cf8b1dcf649626db0
+ density_next/check_tree_breadth.py
+ SHA-256 495f8a1c88ab6f61dab9478d601803342893fd17bd6ea1bfd44ba23810824850
+
+Conclusion: the uniform exact-depth and up-to-deadline unit-ancestor
+counts follow from the finite integer potential, and its comparison
+with the prior inverse-cut lower bound gives a common-clock coefficient
+strictly greater than 2.1. This is not a Collatz convergence theorem.
+
+The reviewer regenerated the vector by a separate dictionary-based
+recurrence which evaluates all actual lifts a<3M and their literal
+integer inverse children, rather than the production index formula.
+The entire vector hash matched:
+ 5b0c4ff996a83d23dc966196f92c3a5befdd8ce681f32f9289b5fe305ca14a1f.
+All 13,122 lifted row inequalities held, with minimum slack 4,790,496.
+The positive weight extrema were 55,206,206 and 196,992,499.
+See check_breadth_independent.py and its recorded output.
+
+For any positive unit a, the actual even child is 2a. The odd inverse
+child is a positive odd unit exactly for a=2 or 8 modulo 9. Reduction
+modulo 3M determines its residue modulo M, so the checked inequalities
+cover every positive a, including representatives larger than 3M.
+Repeated labels across different inverse depths do not invalidate the
+weighted induction; the computation bounds paths, which safely bounds
+distinct integers. At a fixed depth the deterministic forward map in
+fact gives a unique path for each endpoint. No acyclic-root hypothesis
+is used in the upper bound.
+
+Summing the geometric series lambda^j with lambda=107/80 yields the
+factor lambda/(lambda-1)=107/27. Comparing the total with a specified
+lower population gives the displayed logarithmic time inequality. The
+inequality 107^2500<2^1049 80^2500 was independently checked as an
+integer comparison; multiplying 1049/2500 by 21/10 gives less than
+the certified inverse exponent 0.88124804. Thus the claimed strict
+2.1 coefficient does not depend on floating-point rounding.
+
+The cited tree-search precedent and maximum-over-lifts precedent are
+relevant. The numerical upper growth rate is not claimed as a record
+or a new method. The present check establishes this exact vector and
+its time comparison without relying on the correctness of an external
+spectral computation. This is an independent computational and
+mathematical review by a separate agent, not external human peer review
+and not a Lean formalization.

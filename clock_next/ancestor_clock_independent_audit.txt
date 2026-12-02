@@ -1,0 +1,46 @@
+Independent review of the two-state ancestor-clock bound
+
+Reviewed ancestor_clock_barrier.txt at SHA-256
+0e4f473db67ffbf422428f32d8cdb37992b6e26c8a39b4f26cfcc42fc9e8a269.
+The bound A_t(b;X)<=39(b/X)^eta lambda^t and both inverse-cut time
+consequences follow under the assumptions given.
+
+A path reaching b in j<=t steps with q odd steps has
+2^j b>=3^q n. The strict lower shell n>X/2 justifies
+3^q X<2^(t+1)b, also when q=0. Counting all admissible words gives
+an upper bound if repeated visits identify the same starting vertex.
+Every word decomposes uniquely into nonnegative even-run lengths before
+each odd predecessor and one trailing even run, including zero-length
+runs. Only a unit odd child is eligible. For v=1 mod 3 the first two
+permitted exponents within the six-cycle are odd and for v=2 mod 3
+they are even. Directly listing 2^e v mod 9 at e=0,...,5 reproduces
+all six row numerators in Section 3. In particular when an even-chain
+endpoint has residue 2 mod 9 its odd child has residue 1 mod 3,
+whereas residue 8 mod 9 gives child residue 2 mod 3.
+
+The positive vector (z,1) therefore has the row bound in (4). Iterated
+multiplication bounds the total product of even-doubling weights and
+terminal unit weight by A^q U(b). Replacing the terminal weight with
+its lower bound z costs 1/z, while the unrestricted last run costs
+1/(1-z). For every individual word of total length <=t its
+even-doubling weight is at least z^(t-q), in the correct direction
+because z<1. Together these yield the complete geometric sum in (5).
+The critical case q=0 also obeys this majorant. With z=3/4,
+B=4032/3367=576/481>1. The bounds
+  B^Q < (2^(t+1)b/X)^eta,
+  (16/3) [B/(B-1)] 2^eta <129024/3325<39
+give (1). Floors of positive deadlines only weaken its upper bound.
+The constant K from the dyadic lower cut enters only the population
+comparison, and disappears from the exponent. The integer/rational
+Taylor bounds in the source certify beta<.8783170 and
+c_(.88124804)>1.8050613. The breadth certificate uses a separate
+upper bound and has its own assumptions and arithmetic.
+
+I reran check_ancestor_clock.py at SHA-256
+343914909c5f8753747e0e50a151b38124ba16f79edaf37de3a021d6c35afbbe.
+Its output reproduced the recorded SHA-256
+d5d1f8f104bc15003526b1334a14753d501b35f8ecddbf17c319f25b9b71b973.
+This includes 1151 finite reverse-word count comparisons and 3600
+literal forward shell count comparisons. The proof gives the uniform
+upper bound beyond these tested sets; the comparison with a lower
+inverse population is conditional on the separate inverse-cut theorem.

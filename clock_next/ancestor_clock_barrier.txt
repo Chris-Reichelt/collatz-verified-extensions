@@ -1,0 +1,150 @@
+An explicit size-and-time bound for unit Collatz ancestors
+
+This is a mathematical proof with an exact finite checker, not a Lean
+formalization. It is independent of hypotheses about convergence or cycles.
+No priority claim is made for predecessor counting or generating functions.
+
+1. Statement
+
+Let T(n)=n/2 on even positive integers and T(n)=(3n+1)/2 on odd ones.
+A unit is a positive integer prime to 3. For a unit b, a real X>0 and
+an integer t>=0 put
+
+ A_t(b;X)=#{unit n in (X/2,X]: T^j(n)=b for some 0<=j<=t}.
+
+Set
+ B=4032/3367, eta=ln(B)/ln(3), lambda=(4/3)*2^eta.
+
+Then, uniformly in b,X,t,
+
+                 A_t(b;X) <= 39 (b/X)^eta lambda^t.            (1)
+
+The numerical values are eta=0.1640618737..., lambda=1.4939163547....
+The constants and these enclosures are checked with integer and rational
+arithmetic in check_ancestor_clock.py. This bound can exceed the trivial
+number of integers in the shell; it is useful when the target is small
+compared with the shell and the deadline is relatively short.
+
+In particular, at t=floor((9/5)log_2(X/b)), when X>=b,
+
+ A_t(b;X) <=39 (X/b)^beta,
+ beta=(9/5)log_2(4/3)+(4/5)eta=0.8783169977... <0.881248.      (2)
+
+Compare this with the previously checked inverse-cut lower bound. For a
+nonperiodic unit b and X>=2b, the number of all its unit ancestors in
+the shell is at least K(X/(2b))^alpha, where K>0 is uniform and the
+checked finite witness permits alpha=0.88124804. Thus the fraction of
+those ancestors reaching b by this deadline is at most
+
+                 (39*2^alpha/K)(X/b)^(beta-alpha).             (3)
+
+As X/b tends to infinity, this fraction tends to zero. This comparison
+uses the inverse-cut input only for the denominator in (3); (1) is an
+unconditional bound for every unit target, including periodic ones.
+
+More precisely, any family of at least kappa(X/b)^alpha starts reaching
+b by a common deadline t must satisfy
+
+ t >= c_alpha log_2(X/b) + log_2(kappa/39)/log_2(lambda),
+ c_alpha=(alpha+eta)/(log_2(4/3)+eta).
+
+For alpha=0.88124804 this coefficient is 1.8050613805.... The separate
+finite breadth certificate in density_next/ strengthens the numerical
+time coefficient further. The present two-state proof explains the
+size dependence directly and can be checked without a large table.
+
+2. Counting odd inverse steps from height
+
+For a length-j parity word with q odd steps, the exact affine identity is
+
+                 2^j b=3^q n+C,                  C>=0.
+
+If n>X/2 and j<=t, necessarily 3^q X<2^(t+1)b. Let Q be the largest
+nonnegative integer satisfying that strict inequality. If no such integer
+exists there are no ancestors in the shell by time t. Otherwise only
+q<=Q need be counted. Assign each counted n its first hitting word for b;
+counting all possible reverse words gives an upper bound, even if b is
+periodic. Different reverse words may reach the same n, which causes
+only overcounting.
+
+3. Two states controlling all possible odd predecessors
+
+Fix z=3/4 and put U(v)=z for v=1 modulo 3, U(v)=1 for v=2 modulo 3.
+Every reverse word with q odd steps can be uniquely described by q even
+run lengths e_1,...,e_q before successive odd predecessors, followed by
+an unrestricted final even run e_(q+1). The allowed odd unit predecessor
+after e doublings from v is
+
+                 w=(2^(e+1)v-1)/3,
+
+and exists exactly when 2^e v is 2 or 8 modulo 9. When that parent is
+2 modulo 9 its odd child has U=z; when it is 8 modulo 9 its child has
+U=1. Enumerating the six doubling phases gives
+
+ sum_{e allowed} z^e U((2^(e+1)v-1)/3) <= A U(v),
+ A=max(z+z^2,1+z^5)/(1-z^6)=5376/3367.                         (4)
+
+Here are the six exact numerators before division by 1-z^6:
+
+ v mod 9        weighted numerator          U(v)
+    1               z^2+z^3                    z
+    2               z+z^2                      1
+    4               z+z^6                      z
+    5               z^3+z^4                    1
+    7               z^4+z^5                    z
+    8               1+z^5                      1
+
+The comparison z+z^2 >=1+z^5 at z=3/4 is exact. Applying (4)
+successively shows that the sum of z^(e_1+...+e_q) U(v_q) over all
+q-step choices is at most A^q U(b), where v_q is the vertex after the
+last odd predecessor. This induction can be made with finite sums first
+and then increasing limits; the geometric tails converge. Since U(v)>=z,
+dropping the last weight and allowing the final even run gives total
+unweighted generating mass at most A^q U(b)/(z(1-z)).
+
+Any word of total length at most t with q odd steps has even-step count
+at most t-q. Its weight z^(even count) is at least z^(t-q). Therefore
+
+ A_t(b;X) <= U(b)/(z(1-z)) * z^(-t) sum_{q=0}^Q (zA)^q
+          <= (16/3)(4/3)^t (B^(Q+1)-1)/(B-1),                (5)
+
+where B=zA=4032/3367>1 and we used U(b)<=1. Formula (5), with Q
+computed by integer comparisons, is a finite rational version of (1).
+The sum includes words of every length at most t without an extra factor
+of t; the final even run was already included in the generating mass.
+
+4. Constants and the time consequence
+
+By the defining strict bound on Q,
+ B^Q=(3^Q)^eta <(2^(t+1)b/X)^eta.
+Substituting into (5) gives (1) with constant
+
+             C=(16/3) [B/(B-1)] 2^eta =36.23140296....
+
+For the convenient rational upper bound 39, observe B^4<3, so eta<1/4.
+Also 2^(1/4)<6/5 since 2*5^4<6^4. Consequently
+
+ C < (16/3)(4032/665)(6/5)=129024/3325 <39.
+
+This proof also covers t=0; when Q is negative the count is zero.
+Taking logarithms of (1) and comparing a specified lower population
+gives the stated c_alpha bound, without discarding any factor depending
+on b. The rational logarithm check gives beta<0.8783170 and
+c_(0.88124804)>1.8050613. These margins exceed the rounding errors by
+many orders of magnitude.
+
+5. What this changes in the proposed proof strategy
+
+The earlier physical parity counts used the deadline floor(log_2(X/8)),
+which fits in the represented binary digits of the starting interval.
+For b=X^o(1), log_2(X/b)=(1-o(1))log_2 X. Equations (2)-(3) prove
+that a polynomially large inverse family at the certified exponent is
+mostly unavailable even after 1.8 times that digit length. A transfer
+of such a family to the earlier finite-clock upper bound cannot be made
+simply by improving the unknown clock on the forward tail after b.
+The time needed to reach b already exceeds the early deadline.
+
+This identifies a quantitative requirement for a successful next step:
+an estimate that remains valid beyond the digit horizon, or a different
+population whose deadline is genuinely shorter. It does not rule out a
+proof using either possibility, and does not decide the Collatz conjecture.
