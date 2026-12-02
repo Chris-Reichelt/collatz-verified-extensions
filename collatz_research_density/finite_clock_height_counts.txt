@@ -1,0 +1,174 @@
+Finite-clock counts of high excursions in shortcut Collatz orbits
+Research note; mathematical proof with independent audit, not formalized in Lean.
+
+1. Statement
+
+Write T(n)=n/2 for even n and T(n)=(3n+1)/2 for odd n. A unit
+means an integer coprime to 3. For real X>=16, 0<F<=X/8, H>=X,
+let t=floor(log_2(X/8)). Let E_t(F,H;X) count units X/2<n<=X
+reaching [H,infinity) by time t, before first entering [1,F].
+Time zero is included. Write E for the same event without a deadline.
+
+Set theta=log_2(3), rho_*=(3/4)theta-1=0.1887218755...,
+and rho_max=theta-1. All logarithms denoted by ln are natural.
+
+(A) For all X in the stated domain and every H>=X,
+
+       E_t(F,H;X) <= (X+t/4)X/H.                              (1)
+
+For all sufficiently large X, uniformly in X<=H<=X^(1+rho_*) and
+0<F<=X/8,
+
+       X^2/(192H) <= E_t(F,H;X).                               (2)
+
+On any fixed smaller range H<=X^(1+rho), 0<=rho<rho_*, the
+denominator in (2) may be replaced by 48 for all sufficiently large X.
+The point of the deadline is that all its parity words are represented
+with controlled multiplicity among actual integer starts in the shell.
+
+(B) For fixed rho in [0,rho_max), take H=X^(1+rho). Then, uniformly
+for real 0<F<=X/8,
+
+  E_t(F,H;X) = X^(f(rho)+o(1)),
+
+  f(rho) = 1-rho                          for 0<=rho<=rho_*,
+           h_2((1+rho)/theta)              for rho_*<=rho<rho_max,
+
+where h_2(q)=-q log_2(q)-(1-q)log_2(1-q). The formulas agree at
+rho_* since h_2(3/4)=2-(3/4)log_2(3). For rho>=rho_max there
+are no hits for all sufficiently large X with this choice of deadline.
+O(1) changes to the deadline can affect the last endpoint.
+
+2. Exact cylinders and affine orbits
+
+Write the first t parities as bits e_i and A_j=sum_{0<=i<j}e_i.
+Put S_j=3^(A_j)/2^j and S_0=1. Each t-bit word represents one
+residue modulo M=2^t. Indeed n and n+2^j have identical first j
+letters and their jth iterates differ by 3^(A_j), as follows by
+iterating the affine maps. Their two next parities differ. Induction
+from j=0 gives the bijection. Each residue occurs floor L or ceil L
+times in (X/2,X], where L=X/(2M) is in [4,8). Among floor L
+consecutive representatives at least floor(2 floor(L)/3) are units,
+since M is prime to 3. This number is at least L/4, and the total
+is at most L+1<=X/M. Thus for any set of t-words of fair probability
+p, the number of unit starts realizing those words is between Xp/8
+and Xp. Partial-word stopping events can be counted by all their
+length-t extensions.
+
+For a positive real x and any word, define Z_j(x) by composing the
+indicated even and odd affine maps, irrespective of integrality.
+When the word is that of n, Z_j(n)=T^j(n). Direct induction gives
+
+  Z_j(x)=S_j(x+sum_{0<=i<j,e_i=1} 2^i/3^(A_i+1)).             (3)
+
+Every term of the sum is nonnegative. The whole sum is at most
+(2^j-1)/3. In particular for j<=t and n<=X,
+
+             n S_j <= T^j(n) <= (25/24)X S_j.                  (4)
+
+3. Uniform physical estimates
+
+Let P be the fair independent-bit law on this finite word space.
+The pair of affine steps at value z has average z+1/4. Hence
+Z_j(X) is a nonnegative submartingale with E_P Z_t(X)=X+t/4.
+Both affine maps preserve order. A physical hit from n<=X requires
+max_{j<=t}Z_j(X)>=H on its word. The maximal inequality gives
+probability at most (X+t/4)/H, and the cylinder upper count proves (1).
+
+Let Q assign the letters 1,0 independent probabilities 3/4,1/4.
+On a prefix of length j the likelihood ratio Q/P is exactly S_j.
+Under Q, 1/S_j is a nonnegative martingale starting at 1, since
+(3/4)(2/3)+(1/4)2=1. Put W=2H/X>=2 and a=2F/X<=1/4.
+The chance under Q of ever having S_j<=a by time t is at most a.
+Let B be the event that S first reaches [W,infinity) by t without
+previously entering (0,a]. If S_t>=W and S_j>a throughout, B holds.
+Consequently
+
+   Q(B) >= Q(Bin(t,3/4)>=k)-a,
+   k=ceil((ln W+t ln 2)/ln 3).                                 (5)
+
+A finite version of every lower estimate is obtained by using this
+exact binomial tail, truncated below at zero. At the first upper
+hit tau, W<=S_tau<(3/2)W. Summing the disjoint stopped prefixes
+gives P(B)=E_Q[1_B/S_tau]>=(2/(3W))Q(B). By (3), every shell
+representative of B stays above F through the successful prefix
+and reaches at least H. (The start is strictly above X/2.) Therefore
+
+  E_t(F,H;X) >= (X/(12W)) max(0,Q(Bin(t,3/4)>=k)-a).           (6)
+
+For uniformity through rho_*, note 8*2^t<=X<16*2^t. If
+ln W<=ln 2+rho_* ln X, the quantity k-(3/4)t is bounded above
+by the absolute constant 1+(ln 2+rho_* ln 16)/ln 3. Hence the
+binomial central limit theorem implies Q(Bin(t,3/4)>=k)>=3/8 for
+all sufficiently large t on this entire range. Taking a<=1/4
+leaves Q(B)>=1/8. Substitution in (6) proves (2). For fixed
+rho<rho_* the difference (3/4)t-k is bounded below by a positive
+multiple of t for large X. Chebyshev's inequality, using variance
+3t/16, gives Q(Bin(t,3/4)>=k)>=3/4 uniformly on that range.
+This gives Q(B)>=1/2 and the stated denominator 48. No central
+limit approximation is required for the explicit finite bound (6).
+
+4. Heights past the crossover
+
+Fix rho_*<=rho<rho_max and q=(1+rho)/theta. Then 3/4<=q<1.
+For lambda>=1 let D_lambda=(1+3^lambda)/2^(lambda+1).
+Convexity gives D_lambda>=1, and S_j^lambda/D_lambda^j is a
+nonnegative mean-one P-martingale. At a physical hit, (4) implies
+S_j>=(24/25)H/X. A maximal inequality and the cylinder upper bound
+therefore give
+
+  E_t <= X D_lambda^t (25X/(24H))^lambda.
+
+Choose lambda=ln(q/(1-q))/ln 3. Then lambda>=1. As
+t=log_2 X+O(1), the resulting exponent is
+
+  1+log_2 D_lambda-lambda rho
+  =log_2(1+3^lambda)-lambda(1+rho)=h_2(q).
+
+For the lower bound take k as in (5). Then k/t -> q and 1<=k<=t
+for all sufficiently large X. Every word with exactly k odd letters
+has S_t>=2H/X. At least binom(t,k)/t such words have S_j>=1 at
+every prefix. To verify the count, rotate each length-t word just
+after a minimum of the partial sums of its log-increments, using
+indices 0,...,t-1. The final sum is positive. In the portion
+before wrapping, all partial sums are nonnegative, including the old
+endpoint since the old minimum is <=0. Wrapped sums are at least
+the positive final sum. Every resulting word has at most t original
+words mapping to it. Each corresponding shell start stays >=n>F and
+ends at >=H by (3). The finite cylinder lower count gives
+
+  E_t >= (X/8) binom(t,k)/(t 2^t) = X^(h_2(q)+o(1))
+
+by Stirling's formula. Together with (A), this proves (B). Finally
+T^j(n)+1<=(3/2)^j(n+1) holds for both parities at every step.
+For rho>=rho_max, (3/2)^t(X+1)<=8^(-rho_max) X^rho_max(X+1)
+is strictly below X^(1+rho) for all sufficiently large X.
+
+5. What the comparison with a forward-excursion criterion permits
+
+The earlier finite_high_floor_excursions.txt proves, under its stated
+hypotheses, that an orbit from a unit <=F reaching H entails
+E(F,H;X)>=kappa (X/(2R))^alpha for its explicitly defined R.
+For H<=X^(1+rho) with fixed rho<rho_*, (A) already forces
+E>=E_t>=X^2/(48H). Consequently the proposed sufficient comparison
+E<kappa (X/(2R))^alpha requires
+
+                 H > (2R)^alpha X^(2-alpha)/(48 kappa).
+
+In particular if rho<1-alpha this comparison is impossible at large
+X even with R bounded below by a positive constant. At larger H,
+the early-time upper bound (1) only counts starts reaching the
+height on this deadline. The inverse lower bound supplies no upper
+bound on the time from its target to the peak. It cannot be compared
+with (1) without another time estimate.
+
+Method and prior work. The parity-word bijection is classical. The
+same 3/4 change of measure, reciprocal martingale, and overshoot
+bound appear explicitly for two slope barriers in Lemma 2 of
+“Reciprocal cuts of the Collatz inverse graph and a uniform hitting
+deadline”, rStation paper 195, version 1, Section 3. The derivation
+above applies this method at the shell's full parity deadline and
+computes the physical height spectrum, including the moving floor
+and the change to the entropy exponent. No priority claim is made.
+
+https://rstation.ai/problems/collatz/papers/195/v1

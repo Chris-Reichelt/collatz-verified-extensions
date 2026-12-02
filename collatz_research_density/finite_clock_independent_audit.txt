@@ -1,0 +1,93 @@
+Independent mathematical audit of the finite-clock height count
+
+Scope
+
+Reviewed finite_clock_height_counts.txt, sections 1--5, and reran
+check_finite_clock.py. This is a mathematical and computational review,
+not a Lean formalization or external human peer review. The conclusion
+is restricted to the stated deadline t=floor(log_2(X/8)).
+
+1. The cylinder argument is valid for real X.
+
+At M=2^t, the number of representatives of each parity class in
+(X/2,X] is floor(L) or ceil(L), L=X/(2M) in [4,8). Because M is
+coprime to 3, among any floor(L) consecutive representatives at least
+floor(2 floor(L)/3) are units. This is at least L/4; the upper count
+is at most L+1<=2L. Thus a family of fair word mass p has between
+Xp/8 and Xp unit representatives. This bounds actual integers, with
+no assumption on statistical independence beyond their available
+parity digits.
+
+2. The upper bound uses a genuine nonnegative submartingale.
+
+Compose the two real affine maps starting at the fixed real value X.
+Under independent fair choices their conditional mean is z+1/4,
+so E Z_t(X)=X+t/4. Both maps are increasing, and an actual trajectory
+started at n<=X follows the same composition below Z_j(X). Doob's
+maximal inequality, followed by the cylinder upper bound, gives
+E_t<=X(X+t/4)/H. It is legitimate to discard the lower-floor
+condition for this upper bound.
+
+3. The lower bound and its constants check.
+
+Under the law with odd probability 3/4, the fair-law likelihood
+ratio on a prefix is S_j=3^{A_j}/2^j. Its reciprocal is a
+nonnegative martingale. The chance of reaching slope <=a=2F/X
+is at most a<=1/4. At the first crossing of W=2H/X, overshoot is
+less than 3W/2. Converting stopped word probabilities therefore
+gives fair success probability at least 2Q(success)/(3W).
+
+Every shell representative of a successful word remains strictly
+above F and attains H: T^j(n)>=n S_j with n>X/2. Multiplication
+by the cylinder lower bound proves equation (6). If
+H<=X^{(3/4)log_2 3}, its binomial threshold exceeds 3t/4 by at most
+an absolute constant. The central limit theorem gives the uniform
+eventual tail lower bound 3/8. Subtracting 1/4, and using W=2H/X,
+gives X^2/(192H). Strictly below the crossover Chebyshev's
+inequality gives tail >=3/4 eventually, yielding X^2/(48H).
+No effective onset is supplied by the CLT argument; the exact
+finite binomial expression in (6) remains available.
+
+4. The entropy branch also checks.
+
+The exact affine correction in the manuscript satisfies
+sum_{i<j, e_i=1}2^i/3^{A_i+1}<2^j/3, and 2^t<=X/8. Hence
+T^j(n)<=(25/24)X S_j. For lambda>=1, D_lambda>=1 by convexity;
+S_j^lambda/D_lambda^j is a mean-one martingale. A physical upper
+hit forces this martingale to exceed the fixed threshold
+(24H/(25X))^lambda/D_lambda^t. Optimizing lambda gives the stated
+binary-entropy upper exponent.
+
+For the lower exponent, every fixed-composition word with positive
+total log-slope has a cyclic rotation whose every prefix log-slope
+is nonnegative. Rotate immediately after a minimum among prefix
+indices 0,...,t-1. At most t original words map to any resulting
+word, so at least binom(t,k)/t such words exist. Their actual
+trajectories stay above their starts and attain H at time t.
+The cylinder lower bound and Stirling's formula give the matching
+exponent. The largest possible shifted trajectory under this exact
+deadline has the factor 8^{-log_2(3/2)}<1 at the endpoint, so
+the zero-hit statement at and above rho_max is consistent.
+
+5. Interpretation
+
+The unrestricted hitting event includes these early hits, so their
+lower bound obstructs the proposed comparison at heights with
+rho<1-alpha. The finite-clock upper bound does not extend to
+unrestricted hitting. In particular, no assumption about convergence
+or absence of exceptional orbits enters this argument, and no
+convergence result follows from the displayed two-sided estimate.
+
+Verification and attribution
+
+The root replay passed all 90 finite shell/floor/height cases, 35
+rotation classes, and four exact tilted binomial endpoint checks.
+The checks include additional hits after the deadline, illustrating
+why the deadline cannot be silently discarded.
+
+The primary source https://rstation.ai/problems/collatz/papers/195/v1
+was inspected directly. Its Lemma 2 uses the same 3/4 change of
+measure, reciprocal martingale, and overshoot argument, as the
+manuscript acknowledges. This review establishes the argument above
+without accepting other results in that source. No priority claim
+is made for these methods or for the resulting height-count formula.

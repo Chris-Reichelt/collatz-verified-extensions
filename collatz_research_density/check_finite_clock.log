@@ -1,0 +1,11 @@
+X=256 cases=15 counted-within-deadline=357 additional-later-hits=294
+X=287 cases=15 counted-within-deadline=423 additional-later-hits=336
+X=1024 cases=15 counted-within-deadline=1578 additional-later-hits=1107
+X=1157 cases=15 counted-within-deadline=1776 additional-later-hits=936
+X=4096 cases=15 counted-within-deadline=6630 additional-later-hits=1141
+X=8197 cases=15 counted-within-deadline=13726 additional-later-hits=1849
+positive endpoint rotation classes=35
+boundary p=64 t=61 required-odds=47 Q-tail (floor ppm)=421654
+boundary p=256 t=253 required-odds=191 Q-tail (floor ppm)=461420
+boundary p=1024 t=1021 required-odds=767 Q-tail (floor ppm)=480782
+boundary p=2048 t=2045 required-odds=1535 Q-tail (floor ppm)=486419

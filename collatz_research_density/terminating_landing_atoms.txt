@@ -1,0 +1,219 @@
+Large first-landing fibers at many increasing targets on convergent Collatz orbits
+
+Let T(n)=n/2 for even n and T(n)=(3n+1)/2 for odd n. The unit
+integers are those coprime to 3. For integer m>=1 define the first
+landing L_m(n) as the value at the earliest nonnegative time at which
+T^j(n)<=m, and give it the value infinity if no such time exists.
+Write mu(n)=min_{j>=0} T^j(n) and sigma(n)=min{j>=1:T^j(n)<n},
+with sigma=infinity in the absence of descent. Two integers are
+incomparable if neither appears on the other's forward orbit.
+
+The distinction tested here is that L_m(n)=m requires no dip below
+m before the visit to m, whereas mu(n)=m also requires that the orbit
+of m never falls below m. We construct many large, mutually disjoint
+first-landing fibers in a single shell such that every selected orbit
+subsequently reaches 1. Thus estimates ignoring the future of the
+landing point face a quantitative obstruction.
+
+Input from the checked finite inverse certificate
+
+Fix a feasible finite positive inverse-row exponent alpha, 0<alpha<1.
+The previously proved cut bound supplies a number 0<kappa<=1 such
+that, for any nonperiodic unit t and real Z>=t, the first inverse
+crossings of Z from t are an antichain in (Z,2Z] of cardinality
+
+                 >= kappa (Z/t)^alpha.                           (1)
+
+Every vertex strictly after each crossing through t is <=Z; the
+crossings are even. For a strict active witness, at least one half
+of this count has time to t at most C log(2Z), with one constant
+for all roots. The audited level-15 data permit alpha=0.88124804.
+These are the only outside mathematical inputs to sections 1-3;
+section 4 gives an optional comparison with recent first-passage
+work and is not used to prove the obstruction.
+
+For recall, (1) follows by giving a unit v the weight H(v) v^(-alpha),
+where H is the witness on finitely many ternary classes. At each vertex
+the even predecessor and the available odd unit predecessor have total
+weight at least the parent weight. Stop at the first vertex >Z; the
+acyclic interior has at most floor(Z) vertices. The leaf-weight sum
+bounds the root weight from below and each leaf has weight <=max(H)
+Z^(-alpha). This proves (1) with kappa=min(H)/max(H).
+
+1. Polynomially many disjoint, large first-landing atoms in every shell
+
+Fix any 0<gamma<1. Put C0=(kappa/2)(3/256)^alpha. For every real X
+sufficiently large there are at least C0 X^(alpha gamma) DISTINCT
+odd unit integers m satisfying
+
+           C0 X^(alpha gamma) < m <= X^gamma.                   (2)
+
+For each m there are at least kappa 2^(-alpha) X^(alpha(1-gamma))
+distinct unit starts n in (X/2,X] satisfying
+
+           L_m(n)=m,            mu(m)=mu(n)=1.                  (3)
+
+All these starts, across all the different targets, can be selected as
+one antichain. Every state strictly after each start through m is
+<=X/2. With a strict witness, at least half the number stated per
+target reaches m in O(log(2X)) steps. The constants are uniform over
+all the targets. All these starts are even and immediately halve.
+
+Proof. Set Y=(3/64)X^gamma. It suffices that Y>=4, X^gamma<=X/2,
+and C0 X^(alpha gamma)>1. Apply (1) to root 4 at Y. This root is
+nonperiodic and reaches 1. For each crossing v in (Y,2Y], choose
+the first POSITIVE l such that 2^l v is congruent to 2 or 8 modulo
+9. The unit doubling cycle modulo 9 gives 1<=l<=4. Form the odd
+unit ancestor c=(2^(l+1)v-1)/3. It is positive and satisfies
+v<c<(32/3)v<=X^gamma. It takes one odd step to 2^l v and l even
+steps to v. Descendants of different cut vertices are disjoint;
+the resulting c are an antichain of nonperiodic odd units in the
+basin of 4.
+
+For each c let b(c) be the least positive unit ancestor of c,
+including c among its ancestors. If b(c)=c it is odd. Otherwise
+an even b(c) would have b(c)/2 as a smaller unit ancestor of c.
+Thus b(c) is odd. The b(c) for different c are distinct and have
+disjoint ancestor sets. Each is nonperiodic: it reaches 4, and a
+periodic point cannot reach the nonperiodic 4.
+
+Every unit ancestor n of b(c) satisfies L_t(n)=t for t=b(c). Indeed every state through
+b(c) is a unit ancestor of c, hence >=b(c). On its subsequent tail
+it reaches c, then 4, then 1. The cut has at least
+kappa(Y/4)^alpha=2C0 X^(alpha gamma) members. At most
+floor(C0 X^(alpha gamma)) of the distinct b(c) can fall below or
+at that threshold. The other b(c) provide (2). For each retained
+m=b(c), use (1) at Z=X/2. This gives the count and confinement in
+(3), and the short-clock variant if desired. All chosen starts for
+different m are incomparable, since comparability would place one
+in two of the disjoint precursor trees.
+
+At alpha=0.88124804 and gamma=0.03 the exponents are 0.0264374412
+for the number and lower size of distinct targets, and 0.8548105988
+for the size of each fiber. This example exceeds the polynomial count
+X^0.85 per target in the earlier divergent-orbit necessary condition,
+at targets well above (ln X)^1.05, all using convergent starts.
+More generally, for every beta<alpha choose 0<gamma<1-beta/alpha;
+each count in (3) then exceeds X^beta for all sufficiently large X.
+An upper bound X^beta on generic first-landing atoms cannot be used
+at these moving floors. No assertion about a nontrivial actual attained
+minimum is made by this construction: every actual attained minimum
+here equals 1.
+
+2. Odd sources and the accelerated odd map
+
+A version with odd sources holds throughout a fixed factor-32 band.
+For each m from (2), apply (1) with Z=X/32 and route each resulting
+crossing v to an odd ancestor w=(2^(l+1)v-1)/3 as above. Take X
+large enough that X^gamma<=X/32. Then X/32<w<2X/3 and w reaches
+m as its first landing at or below m. It reaches 1 subsequently.
+The whole family is an antichain, giving at least
+kappa 32^(-alpha) X^(alpha(1-gamma)) odd sources per target.
+The auxiliary route adds at most five shortcut steps and its peak
+2^l v=(3w+1)/2 is at most X (also follows directly from v<=X/16
+and 2^l<=16). If one insists on a single dyadic octave, divide
+(X/32,X] into five octaves. For each target choose one containing
+at least one fifth of its sources. One octave serves at least one
+fifth of all targets, at that same per-target lower bound. Its upper
+end lies between X/16 and X. This is a common octave within each
+factor-32 band; the particular octave can depend on X.
+
+For odd w and odd m the accelerated odd map (3w+1)/2^v2(3w+1)
+visits m as well and has no earlier odd value <=m. Thus the same
+odd-source lower bound applies to its first-landing atom at m.
+It places a limitation on a uniform atom-only upper bound for either
+map, even if initial oddness and logarithmic time to the target are
+retained. The proof does not assert an abundance of late first
+descents for all individual m from section 1.
+
+3. The target itself can have a growing finite first-descent time
+
+Keep gamma fixed. With the same feasible alpha, for each sufficiently
+large X there are X^(alpha gamma-o(1)) distinct odd unit targets
+m in [X^(alpha gamma-o(1)),X^gamma], each with a fiber as in (3),
+and also with
+        (1-o(1)) log_2(ln X) <= sigma(m) < infinity.             (4)
+Here the two lower bounds involving o(1) mean at least the displayed
+orders; no upper counting exponent is asserted. All targets and all
+selected sources still converge to 1.
+
+Put k=floor(log_3(ln X/ln ln X)) and Y=X^gamma/(4*2^(2*3^k)).
+For sufficiently large X, k>=1, Y=X^(gamma-o(1))>=4 and
+Y(2/3)^k>2. For each cut vertex v in (Y,2Y] at root 4, choose
+0<=j<2*3^k with d=2^j v congruent to -1 modulo 3^(k+1).
+Such j exists because 2 generates the unit group modulo 3^(k+1).
+For a direct proof, v3(2^(2*3^u)-1)=u+1 for u>=0, by induction
+using (1+s)^3-1=3s+3s^2+s^3 for 3|s and the base 2^2-1=3.
+The order is even and divides 2*3^k by Euler's theorem; the
+valuation formula rules out each proper even divisor (and modulo
+3 rules out odd order). This proves the claim.
+
+Take k consecutive odd inverse steps from d to
+       c=2^k(d+1)/3^k-1.
+For every 1<=i<=k the intermediate 2^i(d+1)/3^i-1 is an integer
+congruent to -1 modulo 3, is odd, and is positive by
+Y(2/3)^k>2. The original d is an even unit. Hence c is an odd
+unit in this same disjoint precursor tree. It satisfies
+c<=d<=2^(2*3^k)2Y<X^gamma. Its first k shortcut steps are odd
+and strictly increasing, ending at d. Put b=b(c) as in section 1.
+The trajectory from b to c stays >=b, and from c to d stays >=c.
+Because d+1=(3/2)^k(c+1), a descent below b after d requires
+strictly more than k log_2(3/2) additional steps: shifted height
+can decrease by at most a factor 2 per step. Thus sigma(b)>k log_2 3.
+All retained b>1 converge, so each sigma is finite. Finally
+k log_2 3=log_2 ln X-O(log_2 ln ln X), giving (4). The same
+pigeonhole argument with half of kappa(Y/4)^alpha yields the
+stated number and sizes. Applying the final cut at b gives all
+the source counts, disjointness, and optional clock from section 1.
+This disproves a count-only approach that filters targets by any
+fixed future horizon or by horizons below the bound in (4). It
+does not establish the same obstruction at order log X in the
+target's future, nor does it eliminate genuinely infinite survivors.
+
+4. An upper bound directly attributable to an existing analytic input
+
+For every odd m>=3 and X>=2m, let A_m(X) count all starts in
+(X/2,X] with actual attained minimum m. Theorem 1 of the rStation
+manuscript Power bounds for first Collatz landings and moments of
+ancestor labels reports an odd-source first-landing atom bound
+C m^(-eta), uniformly on odd octaves above m, with
+eta=1-H_2(log_3 2)+7/2500, about 0.05284447.
+Accepting that external theorem gives
+                     A_m(X) <= C' X m^(-eta).                    (5)
+To see the reduction, write every source uniquely as 2^j w with w
+odd. If its attained minimum is m, the orbit of w first lands at
+or below m exactly at m under the odd map. For each j the odd
+interval is (Z/2,Z], Z=X/2^j. If Z< m there is no contribution.
+If Z>=2m use the cited odd-octave bound with the relevant endpoint
+convention, adding at most one for rounding as necessary. If
+m<=Z<2m the eligible odds are contained in [m,2m], giving the same
+O(Z m^(-eta)) bound. Since eta<1 and Z>=m in the nonempty
+terms, any endpoint unit error is absorbed. Summing Z over j proves
+(5). A nontrivial attained minimum is necessarily odd, because the
+next iterate of an even number is smaller. The proof of the cited
+transport estimates was not independently reproduced for this note.
+
+For m a fixed power of ln X, (5) saves a power of ln X against X
+and is compatible with every lower bound above. More importantly,
+for each beta<alpha section 1 gives many *terminating* large m for
+which the corresponding generic first-landing bound X^beta is false.
+The same lower bound would be irrelevant to (5) at those m because
+their actual attained-minimum fibers are empty. Thus a sufficiently
+strong result for actual minimum fibers would need a restriction
+beyond their common stopped initial segments. A first-landing atom
+plus the condition sigma(m)=infinity is exactly equivalent to
+attaining m as a minimum; no quantitative improvement using that
+condition is proved here.
+
+Sources and status
+
+Local inverse-cut proof and checked witness:
+../collatz_extension/substantialresultproof.txt, sections 1 and 3.
+The clone of the checked public repository is accompanied by the
+archived finite data in the previous checkpoint.
+
+Analytic first-landing theorem used only in section 4:
+https://rstation.ai/problems/collatz/papers/102
+The result there is presented as a manuscript incorporating further
+analytic inputs, with ineffective constants. No priority claim or
+new verification of that primary theorem is made here.

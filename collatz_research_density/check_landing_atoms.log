@@ -1,0 +1,5 @@
+First cut (Y, odd roots, least label, largest label): [(16, 2, 23, 85), (32, 6, 23, 469), (64, 10, 59, 1099), (128, 19, 31, 1813), (256, 27, 271, 5461)]
+Exact least-unit-ancestor labels: 64
+Even-source first landings and global antichain checks: 3664
+Odd-source first landings: 240
+Increasing-odd-prefix routes by k: [(1, 27), (2, 27), (3, 27), (4, 27), (5, 27)]

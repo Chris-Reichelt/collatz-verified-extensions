@@ -1,0 +1,117 @@
+Independent review of terminating first-landing atoms, sections 1–3
+
+Reviewed terminating_landing_atoms.txt SHA-256
+3cd02f73502fbcc88c8adffa96d9f536f0d7eedbe0d4e24c26fb68ea7cb3c681
+and check_landing_atoms.py SHA-256
+9e9315ee152dbec3d80c0189fcb9072fc1599a02184d4909358bbd4c82c584ec.
+The dynamical input is the established first-exit bound on inverse unit
+trees, including its short-clock refinement when a strict active witness
+is available. Section 4 uses an external first-landing theorem whose
+proof is outside this review.
+
+Disjoint families and the first landing
+
+The shortcut orbit 4,2,1,2,... verifies directly that 4 is nonperiodic.
+Every positive integer reaching 4 is also nonperiodic and reaches 1.
+Distinct first inverse crossings v at 4 are incomparable under full
+forward reachability: a path reaching two such leaves would put one
+strictly inside the other's path to 4, contrary to the defining first
+crossing, or require a later return to 4. Thus their entire precursor
+basins are disjoint and cannot communicate in either direction.
+
+For a unit leaf v>Y>=4 choose the first positive l with 2^l v active.
+The six unit classes modulo 9 give 1<=l<=4. At u=2^l v, the integer
+c=(2u-1)/3 is positive, odd, and a unit, and T(c)=u. Its next l steps
+are doublings read backwards. Thus c is a precursor of its designated
+leaf. From l>=1 and v>1 follows c>= (4v-1)/3>v. From l<=4 follows
+c<(32/3)v<=(64/3)Y=X^gamma. The c from different leaves retain the
+same disjointness and incomparability.
+
+Let m=b(c) be the least unit ever reaching c. It exists and m<=c.
+If m differs from c, it must take at least one step to c, and an even
+m would have a smaller unit successor on the same path. As c is odd,
+m is always odd. Every state on the path from a unit ancestor n of m
+through m is itself a unit ancestor of c. All such states are >=m,
+and the first equality is precisely a visit to m. Hence the first
+landing in [1,m] is m; later the orbit passes through 4 and reaches 1.
+Its full attained minimum is 1. This distinction also applies to m
+itself. Pairwise incomparable cones at the c are still disjoint after
+restricting to ancestors of their respective m. In particular labels
+cannot be repeated across the first cut.
+
+Constants and time bounds
+
+The cut at 4 has cardinality at least
+kappa(Y/4)^alpha=kappa(3/256)^alpha X^(alpha gamma).
+For C0=(kappa/2)(3/256)^alpha, at most floor(C0 X^(alpha gamma))
+distinct labels can lie at or below C0 X^(alpha gamma). There remain
+at least C0 X^(alpha gamma) distinct labels strictly above that
+quantity and no larger than X^gamma. The inverse cut at each m<=X/2
+then contributes at least kappa 2^(-alpha) X^(alpha(1-gamma))
+even sources in (X/2,X]. After the first step through m all their
+states are <=X/2. Comparability across two constructed cuts would
+force membership in both precursor cones. The union is thus a single
+antichain. The short clock is available for at least half the stated
+per-target count under the strict active witness, with the same
+O(log(2X)) bound for all targets.
+
+At cutoff Z=X/32 the initial cut has at least
+kappa 32^(-alpha) X^(alpha(1-gamma)) leaves per target. Each yields
+one odd precursor w with X/32<w<(32/3)(X/16)=2X/3. Its intermediate
+peak is bounded by 16v<=X. It still belongs to the original precursor
+cone; distinct leaves, including leaves of different cuts, cannot
+generate comparable starting points. Since the target is odd,
+passing from the shortcut orbit to its odd subsequence preserves
+the first landing m. The pair of five-way choices costs a factor five
+in per-target population and a separate factor five in number of
+targets for the common octave. If the time bound is imposed at the
+same time, first take the half-count from the strict cut and then use
+those choices. The extra route has at most five shortcut steps.
+
+Growing finite first descent of the targets
+
+The order argument for 2 modulo 3^(k+1) is valid. The valuation
+v3(2^(2*3^u)-1)=u+1 follows by induction using cubic expansion, and
+the order must be even mod 3. Thus it equals the full group order
+2*3^k. Taking 0<=j<2*3^k with d=2^jv congruent to -1 modulo
+3^(k+1) is legitimate for every unit v. In particular d is even.
+For 1<=i<=k the integer 2^i(d+1)/3^i-1 is odd and congruent to -1
+modulo 3. It is positive because (2/3)^kY>2. These intermediates are
+legitimate shortcut predecessors, and the branch's c follows k
+strictly increasing odd steps to d. Its inclusion in the same
+precursor cone does not depend on whether c exceeds v.
+
+The least ancestor b reaches c while remaining at least b. The odd
+segment to d stays above that floor. An eventual strict descent below
+b has shifted terminal height at most b<c+1, while d+1=(3/2)^k(c+1).
+Since each forward step loses at most a factor two in shifted height,
+the post-d segment must have length strictly larger than k log_2(3/2).
+Adding the k odd steps gives sigma(b)>k log_2 3; any time from b to c
+only increases this bound. For b>1 a later strict descent necessarily
+occurs since b reaches 1. With k as chosen, 2*3^k=O(ln X/ln ln X),
+so Y=X^(gamma-o(1)) and k log_2 3=log_2 ln X-O(log_2 ln ln X).
+The first cut and removal of the smaller half-threshold labels therefore
+give the claimed number and sizes. The logarithmic clock to b in the
+final cut places no extra time bound after the landing.
+
+Finite implementation checks
+
+The supplied program reproduced its stored results: 64 least labels
+over five cuts, 3,664 even sources, 240 odd sources and 27 delayed routes
+for each k=1,...,5. The dynamic-programming least-label check enumerates
+all positive unit n up to the largest c; any least ancestor is within
+that range. It checks the trajectories of the roots and verifies that
+none can reach a second root. Its finite trajectory replays establish
+these examples without assuming universal convergence. The delay test
+directly tests c, and the proof above transfers delay to b. I separately
+tested the transfer by listing literal orbits for all unit starts up to
+the largest c in a small sample. At Y=16,32,64 and k=1,2,3, retaining
+the positive-shift hypotheses and c<=5000 gave 31 routes and 17 distinct
+c. Each actual b reached d before any drop below b and satisfied
+2^sigma(b)>3^k; 20 route cases had b different from c. For example at
+Y=16,k=1 the leaf v=20 gives c=53,b=23.
+
+No fatal discrepancy was found in sections 1–3. These terminating
+families constrain the use of first-landing bounds at moving targets;
+their full orbit minima all equal 1. The results leave the status of
+positive Collatz convergence unchanged.
