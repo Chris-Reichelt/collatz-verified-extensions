@@ -1,0 +1,127 @@
+{
+  "baseline_companion_commit": "9d1efae1305bfe6563ebf62881701e795226fffa",
+  "baseline_upstream_commit": "805ba3ef5342cab52f725ab7944cf4a8d321fac4",
+  "status": "Checked partial results; no proof or disproof of general Collatz convergence",
+  "cycle": {
+    "excluded_local_minima_through": 137,
+    "minimum_for_nontrivial_cycle": 138,
+    "scope": "Conditional on inherited analytic and computational inputs in cycle137_proof.txt",
+    "direct_candidates": 3394956229,
+    "survivors": 0,
+    "root_replay_matches": true,
+    "separate_all_length_theorem": {
+      "minimum_length": 13,
+      "gap_interval": "[430,431]/2^82",
+      "direct_candidates": 147917437,
+      "survivors": 0,
+      "scope": "Explicit early-minimum gates imply a reciprocal-tail lower bound; no external convergence threshold"
+    }
+  },
+  "lean": {
+    "version": "4.35.0",
+    "modules": [
+      "ClimbShield",
+      "GainLocalization"
+    ],
+    "declarations_accepted": 3016,
+    "checks": [
+      "warnings treated as errors",
+      "leanchecker",
+      "con-ron --verified",
+      "independent root replay matched recorded log"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "scope": [
+      "Coupled forward-climb and inverse odd-budget lower bound on any visiting source",
+      "Actual high-gain path has source cube at most endpoint"
+    ],
+    "does_not_prove": [
+      "General Collatz convergence",
+      "Infinitely many empty first-exit scales",
+      "Complete absence of positive nontrivial cycles"
+    ]
+  },
+  "first_exit": {
+    "gain_test": "3^(3q) >= H^2*2^(3j)",
+    "localized_source_bound": "u^3 <= H <= floor((3Y+1)/2)",
+    "differential_cases": 678,
+    "nonempty_differential_cases": 79,
+    "exact_integer_root_checks": 2121,
+    "zero_scales": [
+      1000,
+      1000000,
+      1000000000,
+      1000000000000,
+      1000000000000000
+    ],
+    "largest_scale_unit_sources": 76314,
+    "largest_scale_max_source": 114471,
+    "largest_scale_resolved_states": 122535,
+    "largest_scale_max_visited": 1241055674,
+    "scope": "Finite certificates for the specified first-exit event; no new convergence-range claim"
+  },
+  "analytic": {
+    "uniform_correction": "Self-contained periodic inverse-gain moment proof of an absolute correction-product bound on every simple unit path",
+    "prior_work": "Reciprocal summability is attributed to Garcia and Tal (1999), with recent related preprint acknowledged",
+    "gain_transport": "Linear record gain and eventual fixed maximizing source along a hypothetical divergent orbit",
+    "physical_first_exit_bound": "D(Y) = O(Y^(H2(log_3 2)/3)/sqrt(log Y))",
+    "full_operator_obstruction": "r(U)^2 >= (3/2)^(1-log_3 2) > 1 for every polynomially comparable counting weight",
+    "unproved": "D(Y)=0 at arbitrarily large integer scales"
+  },
+  "review": "Separate mathematical and source reviews, independent finite oracles, kernel replay and complete cycle reproduction; no external human peer review claimed",
+  "new_directory_file_counts": {
+    "cycle_global": 17,
+    "global_audit": 13,
+    "global_theory": 8,
+    "global_root": 5
+  },
+  "new_source_sha256": {
+    "cycle_global/README.md": "4ad0673a4f3d60c70ca80b390eeb1dba548ced219551cda101e31fc840d83d57",
+    "cycle_global/audit137.py": "e437d997d5a23533291ed417e0f8ef103f267ea5c6281546e208e3c991b7e1c1",
+    "cycle_global/checked_logs/README.md": "369da66f4729bfe7ce657c3436702b9913684a71a5dc48f78d530bddb16c6259",
+    "cycle_global/checked_logs/one_adjacent_high.log.gz": "d7d70d34e8c14bacccbb48fdd3e0a7c0e4ac6be11dff7a258c6fd616ae3abec4",
+    "cycle_global/checked_logs/one_adjacent_medium.log.gz": "ba0ec74fd2b36fd0bf725257633235fe138ce84636f3dcc400c6b9ccdf9690b8",
+    "cycle_global/checked_logs/one_alone.log.gz": "8aa7ea27d7684b99dd9cadeb71666572f78af182e5e307744aa2413bdc1e4f18",
+    "cycle_global/checked_logs/one_span_two.log.gz": "3c31cd0de812da65eb68509c3f71e5d6474c3e7e8350aa749b5b684c8f2fd3ca",
+    "cycle_global/checked_logs/three_alone.log.gz": "7543449c6613beb2f9414e35c5b2a65deb5b827351ea407afcfcb6b10fb0aa14",
+    "cycle_global/checked_logs/two_adjacent.log.gz": "f9ab5e67125810f3fb4dd200b94a9eee1673c89aaf7fc67fbdba6d928dd2c948",
+    "cycle_global/checked_logs/two_alone.log.gz": "74f60382593da5168fe8770261faae424f4d0002822ae37426c5d2da3359167c",
+    "cycle_global/checked_logs/uniform.log.gz": "6f8aa57f719151b2f9310a6df9cad48eff6b2fec7a774c67e55553c79dc2c61a",
+    "cycle_global/cluster_lemma.txt": "9a06bde1e584da1165820346dfd6b3fa810c329e3a5cb19593115f0a9253ee5f",
+    "cycle_global/cycle137_proof.txt": "b792873eee7266da364066b8984249188247b762ef5c533f2db572813c4e56d3",
+    "cycle_global/frontier.py": "724c559b3c962f86b9f953a88822e77e393297cd17d5eb1c8642be4c2a4acc89",
+    "cycle_global/prepare137.py": "853e4ece1566559c84b835d8a5fc944b2b85f546053ddc848656340813c40607",
+    "cycle_global/two_step.py": "c6ccc76055757998707a19c919746a38f1cd5d508885ed07435e94fc05a9c0a1",
+    "cycle_global/verified_137.json": "3214fdaaaaa33274505513505fb6086426a10c8407ddf7f72708ecdd4811b5ed",
+    "global_audit/ClimbShield.lean": "64f303beaaae37c898640ce5c8218c337d5e3b5b9c39c3c873daed9ed1426675",
+    "global_audit/GainLocalization.lean": "6ec9bb47d0e9763c87d986a03ee95c1d0a9d81a0e3dd111f3b9ee60c299b951c",
+    "global_audit/README.md": "44aae95e106f2bf80c1f525f5efa886f363d85786981e7d2bda8f6f9edf60fe5",
+    "global_audit/check_shield.log": "87a796af9cdc086fc3666a3a0042c561a06fa16c19445efbf75f77a79103d220",
+    "global_audit/check_shield.py": "58badeed34379f85675fabebc5bfe34c586a54ae0074b16336ba37a435f5868b",
+    "global_audit/coupled_shield.txt": "333f3e4ba8feda9b6c1b5d46afb37632f8916d7559dcf6f4d37dba8e12594ab6",
+    "global_audit/cycle137_independent_audit.txt": "7ac88618e9158dc1563e116995e4b23be2e23f48e13c32f4cc8eab0572df5be3",
+    "global_audit/gain_independent_audit.txt": "a97a1896b9588a7ae0130b7aeb4ec2ce25e38003bf96f15eb8b97f5c7e5d5a5f",
+    "global_audit/operator_independent_audit.txt": "1512338bf49b4e01ba6f7af3314b9533eb9bc2cfb738b03f054ee250dfbfa5e8",
+    "global_audit/reciprocal_gain.txt": "caffd0e4c2a5da496107309f24a6df1a94afc9aee789f3c341686598382604a7",
+    "global_audit/root_first_exit_audit.txt": "425733f7ce7f8026166b778b7005cb7e8134404a7588f1323c3bcef9f7497407",
+    "global_audit/verify.log": "2cef2cbc5040880d96f22ebb7ea070234b5ff5744833ae1bc562151bb93916c2",
+    "global_audit/verify.sh": "a16b0915be0599fa3991eec5653afb58c554395106154041c865abda038e3fce",
+    "global_root/README.md": "695b43c9e5f209f43792b7502012b7cfab39c461ab55df51bc99b638f1389e96",
+    "global_root/check_first_exit.log": "ffbabe10199d98855275dac3ed80383696a5ed776393c3b988872c682d00a7ca",
+    "global_root/check_first_exit.py": "f23c8f7e14703ed292a6afdff9a9747e00da7d09c2be2f064faa1259015fea5a",
+    "global_root/elementary_record_gain.txt": "070c4a03a01f3f6c5053f92e2a41de8c154177ffaf505b824c1a0b33913824eb",
+    "global_root/first_exit_gain.py": "ae861bf8624f5ea87f0c7dfb472e212b886573a8eb4f0fab05ef349df9563c57",
+    "global_theory/README.md": "e97374b786dfcad032a99990ba093ddb9aafbb96b897f351b45536d59a203f67",
+    "global_theory/check_discrete_gain_operator.log": "1e05d38d26c03d44e50ad834a6da5f6459672609f08bca082b3df167140ff05d",
+    "global_theory/check_discrete_gain_operator.py": "d877b8d2ae5d5a310f0672fcc33897c8afbefe9d86ef2863209ec27d79313563",
+    "global_theory/check_gain_transport.log": "924a772f1ce9921c454418849b022745b77ff3a6c7b5548c34ab833846e3a0c0",
+    "global_theory/check_gain_transport.py": "bd4318321615f63ae9a3bc077bf74f25750712cbfb21cccaaab7008e5cb39dd8",
+    "global_theory/discrete_gain_operator.txt": "7b51ce8bf0ef741c33ac61358467a089ade15ab0751e73fd5937fa81217ae775",
+    "global_theory/gain_transport.txt": "e4b23449927a3785b121827eb0a6c0313552e2b2a47cc8ff9fce2470e665670c",
+    "global_theory/reciprocal_independent_audit.txt": "f69edd5ed4f8e9b2ed4d61f9ea80bc279cc0cb810bbd5576c88467f86746a0cc"
+  }
+}

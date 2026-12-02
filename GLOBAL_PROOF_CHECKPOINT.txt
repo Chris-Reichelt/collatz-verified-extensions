@@ -1,0 +1,245 @@
+Collatz research checkpoint: terminal clusters and the global first-exit gap
+
+Scope. These are checked partial results. They do not prove or disprove
+the Collatz conjecture. This checkpoint builds on companion revision
+9d1efae1305bfe6563ebf62881701e795226fffa. Earlier reports and evidence
+are retained unchanged. The original comparison repository is Brian
+Daley's pinned revision 805ba3ef5342cab52f725ab7944cf4a8d321fac4.
+
+1. What has advanced
+
+The cycle computation now excludes exactly 137 odd local minima under
+the existing analytic and computational inputs. Combined with the
+earlier exclusion through 136, every nontrivial positive cycle must
+have at least 138 local minima. The general step is an exact formula
+for absorbing an arbitrary number of consecutive terminal sequences.
+It also gives a separate certificate concerning every cycle length
+m>=13 when its logarithmic gap and initial minima meet stated bounds.
+
+The investigation of unbounded orbits now has a finite predicate D(Y).
+It counts exits above Y for which the multiplicative gain is at least
+the exit value to the power 2/3. A proof of D(Y)=0 at arbitrarily large
+integer scales would exclude unbounded positive orbits. Every single
+test is finite, and its necessary source cutoff is only a cube root
+of the possible endpoint. That source bound is formalized in Lean.
+
+An independent elementary inverse-word argument uniformly bounds the
+additive correction product on every finite nonrepeating path. This
+strengthens the first-exit implication and removes any need to invoke
+Tao's density theorem for it. The underlying reciprocal summability
+already follows from earlier work of Garcia and Tal; no novelty claim
+is made for that fact. The new package supplies the precise argument
+and links it to the finite test and maximum-gain transport.
+
+The remaining global inference is absent: there is no proof here of
+an unbounded sequence of empty first-exit bands, and larger cycles
+are not all excluded. These are mathematical gaps, not compilation
+or computing-time issues.
+
+2. The finite predicate and a complete conditional proof
+
+Use T(n)=n/2 for even n and (3n+1)/2 for odd n, on positive integers.
+A unit means a positive integer coprime to 3. For a path with j shortcut
+steps and q odd steps call g=3^q/2^j its gain. Its exact ratio is
+
+  endpoint/start = g * product_odd_inputs (1+1/(3*x)).
+
+For an integer Y>=7, let D(Y) count distinct first-exit endpoints
+  Y < H <= floor((3Y+1)/2)
+with a unit source u<=Y and gain g satisfying g^3>=H^2. Stop an
+individual source when it first exits or repeats at or below Y. At most Y
+distinct pre-exit states are possible, so this search always terminates.
+It does not presuppose convergence to 1.
+
+The elementary proof in global_root/elementary_record_gain.txt bounds
+the correction product by Y^(1/9): all odd inputs are distinct units
+at least 5, and their harmonic sum is at most (ln Y)/3. Consequently
+g>=H^(8/9)/u. If a fixed positive unit u had an unbounded orbit, its
+first exit at every Y>=max(7,u^(9/2)) would satisfy g>=H^(2/3).
+It would force D(Y)>=1 at every sufficiently large scale. Therefore
+
+  [D(Y)=0 for arbitrarily large integers Y]
+       implies [every positive orbit is bounded].
+
+Every positive orbit has a unit suffix, so restricting the search to
+units loses no possible unbounded orbit. Boundedness alone does not
+identify the eventual cycle; the nontrivial-cycle problem remains.
+
+The stronger correction theorem in global_audit/reciprocal_gain.txt
+gives an absolute K with product<=K on every simple unit path. Hence
+g>=H/(K*u), and a single empty scale confines every unit satisfying
+K^3*u^3<=Y at or below Y. Eventual emptiness at ALL sufficiently large dyadic
+scales would give a uniform cubic peak bound O(u^3). No optimized
+numerical K or eventual-emptiness theorem is claimed.
+
+3. Why the source search is finite and small
+
+The affine offset is nonnegative, so H>=u*g for every positive path.
+If g^3>=H^2, then H^3>=u^3*g^3>=u^3*H^2, giving u^3<=H. Thus all
+possible witnesses are among the positive units through
+floor(cube_root(floor((3Y+1)/2))). The Lean theorem
+GainLocalization.source_cube_le proves this for actual T-iterates
+and their actual odd-step count, using integer powers and cancellation.
+
+The exact Python implementation shares resolved tails and detects any
+cycle. An independently written oracle scans every unit source <=Y,
+without localization or shared caches, and uses rational step gains.
+They agree in 678 cases for several thresholds; 79 cases are nonempty,
+so the checks exercise successful detections as well as exclusions.
+
+At threshold 2/3, all five illustrative production scales
+10^3, 10^6, 10^9, 10^12 and 10^15 have D(Y)=0. The last scale requires
+76,314 unit sources through 114,471, resolves 122,535 states, and has
+largest visited shortcut state 1,241,055,674. These are certificates
+for the stated first-exit event. They do not enumerate every integer
+through 10^15 and do not extend the known convergence range. Five
+zeros are not an infinite sequence of zeros.
+
+4. Uniform reciprocal control and fixed optimal sources
+
+For fixed j, let M_j(v) be the largest gain over all j-step unit
+inverse paths from v, with value zero on multiples of 3. It is periodic
+modulo 3^(j+1). A specified word with q odd letters is admissible on
+exactly the fraction 3^(-q) of unit ternary residues. Summing the
+3/2 powers of gains over words gives the finite bound
+
+  mean(M_j^(3/2)) <= rho^j,
+  rho=(1+sqrt(3))/sqrt(8)<1.
+
+On a shell R<=x<2R of one nonrepeating path, take
+j=floor(log_6(R/3)). Discarding at most its last j states makes the
+j-step endpoints available and distinct. Their heights are large
+enough relative to the period to apply complete-period averaging.
+The resulting bound is
+
+  sum_shell 1/x <= 18(j+1)*rho^(2j/3)+j/R.
+
+It saves a fixed power of R. Summing over shells proves a uniform
+finite reciprocal sum, hence the uniform product bound used above.
+This argument uses residue counting only within its valid physical
+range. It does not infer behavior from a Haar statement at depths
+beyond the digit length of the integer being counted.
+
+For a unit v, let G(v) be its maximum inverse gain over all lengths.
+The maximum is attained: a gain at least one comes from a source
+u<=v, and the first visit from each source maximizes that source's
+gain; any positive return cycle has net gain less than one. There
+are only finitely many such sources. Attainment is not an effective
+bound on the first hitting time of every candidate source.
+
+Along an actual divergent orbit from u, a competing maximizing source
+at any later point has size at most K*u/G(u). Each source first joins
+that orbit at only one position. There are finitely many candidates,
+so eventually one fixed source realizes the maximum gain at every
+subsequent point. The more detailed transport proof in global_theory/
+gain_transport.txt also gives an exact nonnegative defect budget at
+each edge and injects strict improvements into distinct side sources.
+This stabilization is a necessary structure for a hypothetical
+divergent orbit. It is not a contradiction.
+
+5. Exact compression of the remaining cycle arrangements
+
+Write a cycle as m successive odd minima, with k odd and l even steps
+in each complete sequence. One sequence satisfies
+  2^(k+l)*next = 3^k*start + 3^k-2^k.
+For h consecutive sequences define T_0=K_0=A_0=0 and append each k,l by
+  A_(r+1)=3^k*A_r+(3^k-2^k)*2^T_r,
+  T_(r+1)=T_r+k+l, K_(r+1)=K_r+k.
+Then the entire segment from w to y has
+  2^T_h*y=3^K_h*w+A_h,
+  y=2^(-T_h)*A_h modulo 3^K_h.
+Its logarithmic contribution reduces to the single term
+log(y/(y-A_h/2^T_h)). This handles separated small minima with a
+larger intermediate minimum as well as consecutive clusters.
+
+At 137, the existing 22-row prefix ladder and cycle-specific budgets
+leave only continued-fraction interval 43. The determinant argument
+forces step counts (K+L,K)=a(p,q) for a=1,2,3, with
+  p=325919355854421968365,
+  q=205632218873398596256.
+The small minima occupy at most three consecutive positions. Their
+complete arrangements reduce to seven branches, including a split
+of the adjacent case at a 92-bit predecessor threshold.
+
+The seven searches directly tested 3,394,956,229 candidate starts
+and found no survivor. All 219 finite intervals and the analytic
+infinite tail were included. The full root replay reproduced the
+locked verified_137.json byte for byte. The proof and input generator
+received separate mathematical and source review. The result remains
+conditional on the inherited verification threshold and logarithmic-
+form inputs listed in cycle_global/cycle137_proof.txt.
+
+A separate search tested 147,917,437 candidates and proved a statement
+for every cycle length m>=13. If its logarithmic gap lies in
+[430,431]/2^82, its next six minima exceed the specified 86-, 89-,
+90-, 92-, 92-, and 98-bit floors, and the next six exceed 2^144,
+then the remaining reciprocal mass is greater than 2^(-86).
+This certificate obtains its initial lower bound directly and uses
+no external convergence threshold. The gap interval and local size
+hypotheses are essential; the theorem does not cover every cycle.
+
+6. Lean scope and reproduction
+
+Two new modules are exported together. ClimbShield proves that when
+2^t divides m+1 and 3^d divides m-1, every point i<=t of the initial
+odd climb resists a smaller visiting source with at most i+d odd
+steps. The visiting path may have arbitrarily many even steps.
+Explicit starts satisfying these conditions can land on a power of
+two and reach 1. This tests a real limitation of finite forward and
+inverse searches. GainLocalization proves the cubic source bound.
+
+Lean 4.35.0 compiled the files with warnings treated as errors;
+leanchecker replay passed; con-ron --verified accepted 3,016 exported
+declarations. The reported axioms are propext, Classical.choice and
+Quot.sound. The root independently reran the verification and matched
+its recorded log. No assumed Collatz theorem, sorry, or custom proof
+axiom is used. The analytic and numerical arguments elsewhere in this
+checkpoint are not claimed to be fully formalized in Lean.
+
+From the project root:
+  python3 cycle_global/audit137.py --prior . --repo PATH_TO_PINNED_UPSTREAM --output /tmp/reproduced137.json
+  cmp /tmp/reproduced137.json cycle_global/verified_137.json
+  bash global_audit/verify.sh
+  python3 global_root/check_first_exit.py
+  python3 global_theory/check_gain_transport.py
+  python3 global_theory/check_discrete_gain_operator.py
+
+Use the same compiler, GMP and Lean prerequisites as the README.
+Recorded source hashes and all files are covered by MANIFEST.sha256.
+GLOBAL_VERIFICATION.json identifies the new source and audit hashes.
+
+7. What the next physical counting attempt achieved
+
+The count D(Y) has a proved upper bound
+  D(Y) = O(Y^(h/3)/sqrt(ln Y)),  h=H_2(log_3 2),
+whose power h/3 is approximately 0.31665184. The proof replaces a
+witnessing source by the minimum on its first-exit path, then counts
+the required early parity words within their valid modulus. This
+improves the direct cube-root source count, but still allows D(Y)>=1
+at every large scale. It does not solve the missing integer estimate.
+
+We also tested a functional-analytic route. On positive unit vertices,
+let U f(n)=s(n)f(Tn), with s=3/2 at odd states and 1/2 at even states.
+For any weight satisfying c*n^p<=w(n)<=C*n^p, the spectral radius on
+the corresponding weighted ell^2 space obeys
+  r(U)^2 >= max((3/2)^(2-p), 2^(p-2)(1+3^(1-p)))
+         >= (3/2)^(1-log_3 2)>1.
+The proof combines literal long odd climbs with a finite average over
+inverse-word residues. It includes arbitrary bounded modulation of a
+power weight. Thus the full operator cannot supply a contraction in
+this class. The assertion leaves open an operator restricted to the
+small sources and first exits defining D(Y), or a different class
+of weights.
+
+The operator note gives an exact alternative weight criterion and
+explicitly explains its circularity if weights are constructed from
+assumed bounded orbits. It also relates eventual empty dyadic bands
+to a uniform cubic peak bound, which is stronger than merely proving
+arbitrarily many empty bands. None of these necessary or sufficient
+conditions is represented as an established solution.
+
+The next global proof obligation remains an integer estimate strong
+enough to force D(Y)=0 at arbitrarily large scales. The squared
+ternary Haar gain tail is insufficient without a valid integer error
+term. The spectral and physical-count attempts are documented in
+the accompanying global_theory notes, including their explicit limits.

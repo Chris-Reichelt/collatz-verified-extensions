@@ -1,8 +1,10 @@
 # Collatz cycles and ancestor counts
 
-Any nontrivial positive cycle of the shortcut Collatz map must have **at least 137 local minima**, under the published convergence threshold and logarithmic-form inputs used in the exclusion. A new six-sequence prefix bound and three exhaustive searches exclude the 136-minimum case. Independently, a Lean proof now transfers the **one-fifth ancestor-shell bound to finite deadlines**, with an explicit time allowance. [Current checkpoint](CONTINUATION_CHECKPOINT.txt) · [Verification results](CONTINUATION_VERIFICATION.json) · [Earlier checkpoint through 135](FOLLOWUP_CHECKPOINT.txt)
+Any nontrivial positive cycle of the shortcut Collatz map must have **at least 138 local minima**, under the published convergence threshold and logarithmic-form inputs used in the exclusion. Exact compression of terminal sequences and seven exhaustive searches exclude the 137-minimum case. A separate certificate applies to arbitrary cycle lengths under explicit local and logarithmic-gap hypotheses. [Current checkpoint](GLOBAL_PROOF_CHECKPOINT.txt) · [Verification results](GLOBAL_VERIFICATION.json) · [Earlier checkpoint through 136](CONTINUATION_CHECKPOINT.txt)
 
 The map is `T(n) = n/2` for even inputs and `T(n) = (3n+1)/2` for odd inputs. A unit is a positive integer coprime to 3. An ancestor reaches its target after zero or more steps. General convergence of positive integers remains open. The numerical comparison uses Brian Daley’s pinned baseline. [Earlier report through 133 local minima](REPORT.txt)
+
+The global investigation now has a finite first-exit test: count exits above `Y` whose path gain is at least `H^(2/3)`. **Infinitely many empty scales would exclude unbounded orbits.** Every individual test terminates, and Lean verifies that only starts with `u^3 <= H` can qualify. A self-contained inverse-word argument bounds the correction product on every nonrepeating path. The required infinite sequence of empty scales is unproved; finite examples do not establish it. [Elementary criterion and exact tool](global_root/README.md) · [Uniform correction bound](global_audit/reciprocal_gain.txt) · [Gain transport and remaining gap](global_theory/gain_transport.txt)
 
 If a positive orbit is unbounded, then at every sufficiently large cutoff X, at least $(0.08-o(1))\ln X$ distinct attained orbit minima exceed $(\ln X)^{1.05}$. Each such minimum is attained by at least $X^{0.85}$ unit starts in $(X/2,X]$. The starts can be selected so that no one reaches another. This implication uses the verified inverse-tree bound and elementary parity counting. [High-minimum theorem, §5](collatz_research_density/high_floor_branches.txt) · [Independent audit](collatz_research_lean/high_floor_independent_audit.txt)
 
@@ -10,6 +12,12 @@ If a positive orbit is unbounded, then at every sufficiently large cutoff X, at 
 
 | Result | Scope and evidence |
 | --- | --- |
+| Cycle exclusion through 137 minima | Seven residual branches reject 3,394,956,229 direct candidates. Any number of consecutive terminal runs can be compressed into one affine equation and congruence. [Proof](cycle_global/cycle137_proof.txt) · [Exact result](cycle_global/verified_137.json) · [Independent audit](global_audit/cycle137_independent_audit.txt) |
+| A restriction for arbitrary cycle lengths | An exhaustive certificate forces positive reciprocal mass in the remaining minima for every cycle length `m >= 13` when its logarithmic gap and first twelve minima satisfy explicit bounds. It uses no external convergence threshold. [Theorem and complete hypotheses](cycle_global/cluster_lemma.txt) |
+| Finite first-exit gain certificates | A path with gain at least `H^(2/3)` starts at `u <= H^(1/3)`. The source bound is formalized in Lean. An exact finite search and an independent all-source oracle agree in 678 cases, including 79 nonempty cases. [Proof and finite results](global_root/elementary_record_gain.txt) · [Lean source](global_audit/GainLocalization.lean) · [Independent audit](global_audit/root_first_exit_audit.txt) |
+| Uniform correction product on simple paths | Finite periodic inverse-gain moments imply a power-saving reciprocal tail and a uniform bound on the product of the additive corrections. Reciprocal summability is attributed to prior work; the note gives the argument used in this project. [Proof](global_audit/reciprocal_gain.txt) |
+| A physical count bound and an operator obstruction | The actual first-exit count satisfies `D(Y) = O(Y^(h/3)/sqrt(log Y))`, with `h = H2(log_3 2)`. A full squared-gain operator has spectral radius greater than one in every counting norm whose weight is comparable to a fixed power of the integer. A stopped, source-restricted estimate remains open. [Proofs and precise scope](global_theory/discrete_gain_operator.txt) |
+| A coupled forward and backward limitation | Long odd climbs can resist every smaller visitor within an odd-step budget at every point of the climb, even for explicit starts that reach 1. Even steps are unrestricted. [Lean theorem](global_audit/ClimbShield.lean) · [Statement and convergent examples](global_audit/coupled_shield.txt) |
 | Cycle exclusion through 136 minima | A cycle minimum below 2^86 has at most 108 odd steps in its next six sequences. Two implementations enumerate the same 250,258 exceptional starts, all entering the verified region. Three residual searches reject 194,025,550 direct candidates. [Proof](cycle_next/cycle136_proof.txt) · [Exact result](cycle_next/verified_136.json) · [Independent audit](formal_next/cycle136_independent_audit.txt) · [Second complete enumeration](formal_next/independent_six_method.txt) |
 | One-fifth shell bound with a deadline | If N_t unit starts up to X hit any target set by time t, then at least N_t/5 shell starts hit it by t+k whenever (6/5)^k>X. A floor adds an explicit boundary term. [Lean source](formal_next/ClockShell.lean) · [Theorems and verification](formal_next/README.txt) |
 | Long finite futures after first landing | Many distinct targets have large first-landing fibers and survive for a number of steps proportional to their logarithm, but later descend strictly below themselves. A bounded-clock variant also controls that eventual descent time. [Proof](density_next/logarithmic_false_minima.txt) · [Independent audit](formal_next/logarithmic_landing_audit.txt) |
@@ -54,6 +62,8 @@ python3 collatz_research_135/audit135.py --repo collatz-m130-k23-records --prior
 cmp /tmp/reproduced_135_final.json collatz_research_135/verified_135.json
 python3 cycle_next/audit136.py --repo collatz-m130-k23-records --output /tmp/reproduced_136.json
 cmp /tmp/reproduced_136.json cycle_next/verified_136.json
+python3 cycle_global/audit137.py --repo collatz-m130-k23-records --prior . --output /tmp/reproduced_137.json
+cmp /tmp/reproduced_137.json cycle_global/verified_137.json
 
 python3 collatz_extension/cycle_extension_audit.py \
   --repo collatz-m130-k23-records --logs collatz_followup \
@@ -95,6 +105,10 @@ Put the official Linux Lean 4.35.0 `bin` directory on `PATH`. The verification s
 ```bash
 bash collatz_research_lean/verify.sh
 bash formal_next/verify.sh
+bash global_audit/verify.sh
+python3 global_root/check_first_exit.py
+python3 global_theory/check_gain_transport.py
+python3 global_theory/check_discrete_gain_operator.py
 python3 collatz_research_density/check_excursions.py
 python3 collatz_research_density/check_landing_atoms.py
 python3 collatz_research_density/check_finite_clock.py
@@ -105,6 +119,8 @@ python3 clock_next/check_breadth_independent.py
 ```
 
 The new finite-deadline Lean export has 2,173 declarations, checked with `leanchecker` and `con-ron --verified`. This is a separate export from the 2,251-declaration earlier package. The numerical cycle exclusions and the analytic density notes are not formalized in Lean. The new six-sequence input also has a complete second enumeration, with its [source, method and commands](formal_next/independent_six_method.txt).
+
+The latest Lean export has 3,016 declarations. It verifies the coupled climb theorem and the cubic source bound, with the standard axioms `propext`, `Classical.choice`, and `Quot.sound`. It proves neither general convergence nor infinitely many empty first-exit scales. [Verification log](global_audit/verify.log)
 
 The base level-15 witness check and the narrow-window examples run with the Python standard library. Reconstructing the two bracketing vectors also requires NumPy. Their final inequalities are checked with integer arithmetic. [Density certificate and constants](collatz_followup/density_proof.txt)
 
@@ -121,6 +137,8 @@ Brian Daley’s repository supplies the original 130-minimum exclusion, the pref
 The cycle computation takes the convergence threshold from Bařina’s 2025 verification. Laurent’s Corollary 2 handles the infinite tail. Bennett, Bugeaud and Mignotte’s Theorem 6 supplies the odd-run endpoint estimate. [Bařina](https://doi.org/10.1007/s11227-025-07337-0) · [Laurent](https://doi.org/10.4064/aa133-4-3) · [Bennett, Bugeaud and Mignotte](https://doi.org/10.1017/S0305004112000345)
 
 The finite-level method draws on the difference inequalities of Krasikov and Lagarias. The shrinking-window derivation additionally uses Wu and Wang’s theorem on logarithmic linear forms. Its proof note discusses earlier work on dyadic inverse-tree cuts. [Krasikov and Lagarias](https://arxiv.org/abs/math/0205002) · [Wu and Wang](https://doi.org/10.1016/j.jnt.2014.03.007) · [Earlier dyadic-cut result](https://rstation.ai/problems/collatz/papers/220)
+
+The reciprocal argument is related to García and Tal's quantitative orbit-sparsity theorem. The inverse gain transform and its squared Haar tail have precedents identified in the proof notes. No priority claim is made for these underlying results. [García and Tal](https://doi.org/10.4064/aa-90-3-245-250) · [Earlier inverse-gain and coalescence analysis](https://rstation.ai/problems/collatz/papers/178)
 
 ## Development and review
 
