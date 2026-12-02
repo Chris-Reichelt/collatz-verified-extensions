@@ -1,0 +1,136 @@
+Independent source audit of the m=134 positive-cycle exclusion
+
+Inspected manuscript 31359085fbae140a95fef9318ffcd3c49c6da705eb497edd9c9fc3f5a779c1f2
+(cycle134_proof.txt), generator 4e4c8852d6680dc5c66907f3c17f6840fb83574905adaea06694373aa7352628
+(audit134.py), scanner 49f2dd353b96e7b2fab86bf101394b2e5d62ccde060d2387d6ea115ac73960ea
+(prefix134.cpp), and report 3961454236ed0a280bbd5cf8471f97131468fd32a1941a3afa81492f02e36135
+(verified_134.json). The conclusion concerns local minima, equivalently
+maximal odd/even sequence pairs, in a positive cycle of the shortcut map.
+The earlier 22 ladder rows and their cited arithmetic inputs are premises.
+This audit examines the added m=134 argument; it did not rerun the large
+scans or independently recertify all prior external results.
+
+Reduction to one exact logarithm
+
+The interval pass covers 219 adjacent convergent intervals, with the
+Laurent estimate covering their infinite tail. It uses the same verified
+logarithm enclosures, multiple-small-minimum bounds, terminal 3-adic
+bound, and threshold as the earlier release. At index 43 and m=134
+the surviving mass range is q<=K<=307952045914398171629<2q,
+q=205632218873398596256. The smallest x_0 has x_0<2^81. A hypothetical
+x_j<2^g lets the chain be cut at x_j into lengths j and 134-j. The
+terminal k on each part uses the bits at its end, while the classical
+chain bound uses the bits at its start; audit134.py applies them in
+that direction. Each of the 133 positions forces its stated lower gate.
+The smallest certified q minus the split upper bound is
+11336110432723876782. If x_5<2^91, then log2(x_5+1)<=91, giving
+log2(x_6+1)<91 log2(3)-1+epsilon<144, contrary to x_6>=2^144.
+The integer strictness at the lower endpoints is correct.
+
+The coefficients for ln 2 and ln 3 use the positive atanh series with
+arguments 1/3 and 1/2 respectively: each term is rounded down, and the
+upper endpoint adds the 530 single-term rounding errors and a bound
+for the positive tail. The lower endpoint for p ln2-q ln3 takes p
+times the lower ln2 and subtracts q times the upper ln3. The same
+sign discipline applies to the upper endpoint. For cross-checking,
+a separate 125-digit decimal log calculation gave
+lambda=8.9007552245656391470920e-23, R_1=1.6547651218895285135269e-24,
+determinant upper bound 0.11483896304099911272682<ln2, and
+ceil(1/(lambda-R_1))=11447831636821590943014. These decimals do not
+enter the exclusion. Because the determinant is an integer times ln2,
+its absolute bound and gcd(p_43,q)=1 force K=q and p=p_43 exactly.
+
+Prefix identity and the lower and upper inequalities
+
+At any prefix let u=2^t/3^s and D=u*x_t-x_0. At a minimum x_j,
+combining the prefix multiplier (x_0+D)/x_0 with (1+1/x_j) gives
+1+(D+u)/x_0 exactly. Each later unit logarithmic contribution has
+the paired form ln(1+1/x_i)-ln(1+1/peak_(i-1)) for i>j, and is
+between zero and 1/x_i since peak_(i-1)=2^l_(i-1)*x_i>=2x_i.
+The unpaired negative logarithm is the one from the very last peak;
+the run starting at x_133 increases before its even descent, so this
+peak is >=x_133>=2^144. This proves both bounds on the local-minimum
+log. During an odd step D increases by u/3 and u is multiplied by
+2/3, preserving D+u; during an even step D is constant and u doubles.
+For an even partial run use the next minimum for the lower bound,
+and the pure completed-prefix log ln(1+D/x_0) for the upper bound.
+The remaining odd logarithms then begin at x_(j+1); any unconsumed
+even steps add zero. The final return to x_0 is outside the six runs
+searched. The bounds y/(1+y)<=ln(1+y)<=y give exactly the inverse
+bounds stated in the note, including subtraction of D+u in the lower.
+
+At every viable prefix D>=0, ln(1+D/x_0)<=lambda, and therefore
+D<=x_0 lambda/(1-lambda)<2 by the certified scalar inequality.
+The global-minimum hypothesis independently gives u=(x_0+D)/x_t<2.
+This justifies capping both fixed-point numerator tables at 4F.
+A capped odd increment immediately discards a branch with D>=4,
+so every retained d is a sum of true floors and satisfies
+d/F<=D<=(d+s)/F. The ceiling representation of u lies between
+Fu and Fu+1. Thus d+u_upper-1<=F(D+u), the lower reciprocal
+coefficient is rounded down, and subtracting 5 covers D+u<4.
+For the upper test the numerator bounds H from above and the reciprocal
+coefficient is rounded up. Integer floor followed by +1 rounds outward.
+Remainder table entry j in C++ is based on R_(j+1); signs are correct.
+
+Parity search, omitted branches, and width
+
+The prefix congruence y=r+2^t v gives x_t=z+3^s v. Choosing parity
+e fixes v mod 2 as c=e XOR (z mod 2), since 3^s is odd. The two
+child classes correspond to v=c+2v'. For each child the affine
+coefficient is 3^(s+e), and its representative is T(z+c*3^s).
+This partitions positive integer candidates. The source's ceil and
+floor bounds on v are exact, and intersecting each child with all
+inherited inequalities can only reduce its candidate set correctly.
+A nontrivial positive cycle minimum is odd, justifying the root's
+omitted even bit. The first odd bit increments the run from -1 to 0.
+
+max_state is a bound over the entire parent class, hence a safe upper
+bound for either child. At a change from even to odd, x_t is the new
+local minimum and gate_at(next_run) applies. On an even step x_(t+1)
+is at least the next local minimum; even a state already equal to that
+minimum is handled by the strict comparison. The first five tracked
+minimum thresholds are 81,81,81,81,91. The sixth is 144. With t<=75
+the true trajectory is <2^121 by the shifted one-step bound, so reaching
+the sixth minimum, or taking an even step now known to require a
+subsequent minimum >=2^144, is impossible. Short circuit evaluation
+avoids a shift by 144. The simpler direct GMP filter deliberately
+uses 81 at x_5, which only enlarges its surviving set. It obtains k
+as v2(y+1), then takes the odd part of 3^k*((y+1)/2^k)-1. For positive
+odd input this intermediate is positive and even; scan1 never sees zero.
+Integer bit_length<=g is equivalent to violating x_i>=2^g.
+
+All shifts by 2 use t<=75, or gate 81 or 91 on a reachable shift call.
+For the unrestricted representative r<2^t, one has z+1<=3^t by the
+shifted growth bound. Consequently even a discarded candidate's new
+representative z+c*3^s is <2*3^t and its raw triple-plus-one is less
+than 6*3^t+1<2^122. For a nonempty v range, max_state corresponds to
+a genuine start <=2^74, so max_state<2^121 even before considering any
+cycle hypothesis. All operands are nonnegative; this also bounds the
+intermediate 3^s max_v product. Directly evaluated r+2^t v<=2^74.
+The ceiling numerator for min_v is <2^76; 3^75<2^119. Before discard
+the sum of two capped 60-bit-scale terms is at most 8F<2^64. Each 128-bit
+coefficient product is below (8F+76)*2^46<2^110; the lower coefficient
+is bounded by the positive upper coefficients. Thus fixed arithmetic
+and the direct endpoints have headroom at every traversed node.
+
+Unsigned output-count wrap is also excluded in advance. At t<=11
+(2^74+1)(3/2)^t<2^81, so the first twelve branch bits are forced odd
+unless a direct check terminates first. At depth 73 the entire initial
+range has width smaller than twice the stride, giving at most two
+feasible integers. Hence there are <=12+2^62-1<2^63 nodes; each
+direct node has at most two candidates. All counters fit uint64_t.
+
+Additional independent finite checks
+
+For 24,576 pairs of small starts and prefix horizons (0 to 11),
+literal iteration verified the affine formula by reducing the start
+modulo 2^t. For 1,020 odd starts, including starts near 2^71, 2^74,
+2^81, 2^91 and 2^144, checked 6,120 rational telescoping identities
+at six different run boundaries. For open paths the left side also
+has the factor x_final/x_0, so these checks use no invented cycles.
+All 6,120 accelerated odd-run/odd-part endpoints also agreed with
+literal iteration. These checks supplement the algebra; the final
+large-run observations are taken from verified_134.json. It records
+188,892,260 visited nodes, maximum depth 67, 46,978,771 direct starts
+tested and zero passing the relaxed six-gate test. I found no further
+gap in the extension under its listed external inputs.

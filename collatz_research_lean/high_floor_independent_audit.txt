@@ -1,0 +1,118 @@
+High attained-minimum fibers on a hypothetical divergent orbit
+
+Reviewed high_floor_branches.txt at SHA-256
+748c712b2b1f17408384cb73eecfed95786f83a7b033e113d57a8cd38fcf230c.
+Here a unit is a positive integer coprime to 3. Throughout this argument
+one assumes an unbounded positive orbit. The dyadic fiber counts use the
+stated finite positive inverse-tree certificate.
+
+The disjoint branches and exact label
+
+An unbounded deterministic integer orbit never repeats a state. It visits
+only finitely many values below any fixed bound, so its strict suffix
+minima r_j exist, increase without bound and each occur once. Start the
+spine after its entry to the units; the image of an odd positive multiple
+of 3 is a unit and both branches of T preserve units. At a suffix
+minimum r_j a halving step is impossible. Its even sibling at its next
+spine value is therefore c_j=2T(r_j)=3r_j+1. This c_j is a unit.
+If c_j equaled a spine state, equality of their images would force the
+indices to agree with that of r_j. Their opposite parity rules this
+out. From its first forward step c_j remains on the spine, excluding
+all other c_i. A trajectory can consequently visit at most one of
+these c_j; their full unit inverse basins are disjoint and mutually
+incomparable under forward reachability.
+
+Let b_j be the least positive unit ever reaching c_j. This least value
+exists because c_j itself qualifies. It is off the spine, belongs to its
+own designated basin, and is nonperiodic since it reaches an unbounded
+tail. A unit n reaching b_j has all states from n through c_j in the
+unit basin of c_j. These states are at least b_j and they include b_j.
+Starting one step after c_j its trajectory is precisely the tail just
+after r_j, whose minimum is r_(j+1). Hence the exact global attained
+minimum is m_j=min(b_j,r_(j+1)). In particular, a minimum first attained
+after passage through c_j is explicitly covered. All these m_j are
+distinct: the b_j lie in disjoint off-spine basins; the r_(j+1) are
+individual spine points; the two collections cannot meet. Each m_j is
+a unit permanent first-descent exception because its own forward orbit
+is bounded below by m_j. These claims about all ancestors require the
+unit qualification.
+
+For F>=r_0 let D(F) count permanent unit exceptions at most F. Among
+D(F)+1 records starting with the first above F at least one has m_j>F.
+The immediate forward step shows r_(j+1)+1<=(3/2)(r_j+1). The record
+immediately preceding the first above F is at most F; thus its first
+successor has shifted height at most (3/2)(F+1). The last of the chosen
+D(F)+1 records has shifted height at most (F+1)(3/2)^(D(F)+1).
+Since b_j<=3r_j+1<3(r_j+1), the manuscript's R(F) upper bound follows.
+The chosen pair b,m can be held fixed for all subsequent X. At X>=2R(F)
+the nonperiodic inverse cut with threshold X/2 yields the required shell
+multiplicity, entirely with minimum m>F. Inverting the cut gives (4);
+at smaller X the inequality X<2R(F) alone suffices because gamma<=1
+and ln(max(1,U_F(X)))>=0.
+
+Entropy and scales
+
+The elementary entropy bound in section 3 is valid with its rounding.
+Before the first slope drop all preceding slopes S_i are >=1, so the
+affine correction up to j is at most j/3. The nonzero integer denominator
+2^j-3^s is at least 1. On 2^(t-1)<n<=2^t the chosen
+b=t-ceil(log_2(t+1)) therefore prevents actual survival of a slope drop
+within b steps. Counting parity words with at least pb ones on the full
+period modulo 2^b gives at most 2^(h b) such words by Bernoulli(p)
+mass, since p=ln2/ln3>1/2. There are at most 2^(t-b) shell representatives
+per word. The geometric sum over t gives the displayed D(F) bound.
+In the rational entropy estimate h<=3331/3500<20/21 follows from
+2^100>3^63, ln2<7/10 and the second-derivative lower bound 4. Thus
+F=floor((ln X)^(21/20)) gives D(F)=o(ln X) without the assumed count
+law E. Under E the subpower estimate D(F)<=F^o(1) gives the same for
+every fixed power of ln X. The floor causes no loss in the conclusion
+because the attained minimum is an integer strictly above F.
+
+Once ln R(F)=o(ln X), the exponent difference 0.88124804-0.881248
+absorbs the cost of R(F), including in the frame of shrinking windows
+where the routing cost is exp(-O((ln(X/b))^theta)), 0<theta<1.
+Taking d'>1/5 absorbs the switch from ln(X/b) to ln X. The claimed
+time O(log(2X)) is the time to b; there is no time bound here on the
+subsequent divergent tail. The dyadic argument and the entropy bound
+are independent of transcendence estimates. No fatal gap was found.
+
+A multiplicity refinement
+
+The distinctness above also forces many different high minima to have
+large fibers at the same X. Suppose D(F(X))=o(ln X) and ln(F+1)=o(ln X).
+Fix 0<beta<alpha and any delta with
+  0<delta<(1-beta/alpha)/ln(3/2).
+Take J=floor(delta ln X) consecutive records from the beginning of
+the unit spine. For every chosen j,
+  b_j <= 3(r_0+1)(3/2)^J.
+At most D(F) of these J distinct m_j can lie at or below F. Each other
+index has X>=2b_j eventually and its own inverse cut contributes at
+least gamma (X/(2b_j))^alpha. The upper bound on b_j makes the power
+of X in this lower bound at least alpha(1-delta ln(3/2))>beta.
+For every sufficiently large X there are therefore at least
+(delta-o(1))ln X distinct m>F, each of whose shell fibers contains
+at least X^beta pairwise incomparable unit starts. Across different
+selected fibers these constructed starts are also incomparable since
+their off-spine basins are. The onset may depend on the putative orbit.
+With alpha=0.88124804, beta=0.881248 and delta=4*10^-8 the strict
+exponent condition holds already by alpha<1 and ln(3/2)<1/2.
+The same strict inequality absorbs the shrinking-window routing cost.
+Here ln(X/b_j)>=(1-delta ln(3/2))ln X-O_a(1), so d'>1/5 still suffices
+for the desired window in ln X. No contradiction follows without an
+upper bound on this same population of high-minimum fibers.
+
+Final-revision confirmation
+
+In revision 813e829bb41f512ed69b457d1e14e8d1887a89e103d30f817c58e7f51132c071
+the manuscript incorporates the multiplicity argument as section 5.
+Its weaker hypothesis D(F)=o(ln X) alone suffices for that section,
+since the record upper bound starts at r_0 and does not involve F.
+The second numerical example (beta,delta)=(0.85,0.08) satisfies the
+strict condition, for instance using ln(3/2)<0.42, as follows from
+1+0.42+0.42^2/2>1.5. I checked the updated section against the
+independent argument above.
+
+The distribution copy has SHA-256
+1c9a0ea13c0c2b9eca902df445404f06617079e2562dd63a1eb2df6d4e40fd12.
+I verified that its first 12,352 bytes have the reviewed 813e829b hash.
+The additional 627 bytes contain related-literature notes only.

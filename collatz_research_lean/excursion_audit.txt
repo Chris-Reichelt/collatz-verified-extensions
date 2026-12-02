@@ -1,0 +1,96 @@
+Finite excursion audit and a deterministic cover at short horizons
+
+Reviewed excursion_bridge.txt, SHA-256
+2356b1fc1e4715ab25cdc8e843756dfcc4ba32575155ce9b6fc163ebadd0c9dc.
+The path and count arguments do not assume convergence of any orbit.
+
+For the chosen shortcut map, the exact one-step factors satisfy
+  (v+1)/2 <= T(v)+1 <= (3/2)(v+1),    T(v) >= v/2.
+Take a finite path from a to a visited value H>X. The last occurrence of
+the minimum on the whole path, followed successively by the last minima
+on its remaining suffixes, has strictly increasing integer values.
+It terminates at H even if there are repeated states. Each successor
+minimum is at most the state immediately following the previous minimum.
+
+For a suffix minimum r<=X, put R=(H+1)/(X+1)>1. The number of steps up
+to H is at least P=ceil(log_{3/2}R). No state in that segment is below
+r. If a strict descent below r occurs after H, the shifted endpoint is
+at most r, whereas the shifted endpoint after j steps is at least
+(H+1)/2^j. Hence j>log_2 R and at least Q=floor(log_2 R)+1 steps are
+required. The first descent time is at least P+Q. Infinite first
+descent times satisfy the survival conclusion directly.
+
+With 1<=D<=P and P+Q>=b, the next D iterates are within the segment,
+including the peak when D equals the remaining segment length. Their
+minimum is at least the next suffix minimum. This proves the closed
+interval cover, whose rightmost endpoint is strictly greater than X+1.
+If there are m minima up to X, then X+1 < (3/2)^m(a+1). Consequently
+m >= 1+floor(log_{3/2}((X+1)/(a+1))) even if this logarithm is an
+integer. Strict inequality here also explains why equality suffices in
+the count-test hypothesis. Both endpoints may be real.
+
+The original height H >= (X+1)exp(b/c), c=1/ln(3/2)+1/ln2, guarantees
+survival strictly past b. For survival through the first b-1 steps
+(sigma>=b), it suffices that H+1 >= (X+1)exp((b-1)/c). Then P+Q>b-1.
+The integer bound P>=floor(b ln2/ln3) follows from
+(b-1)ln2/ln3 > floor(b ln2/ln3)-1. For the integer-only variant in
+the manuscript, 2^u(H+1)>=3^u(X+1) gives P>=u, while H>=2^v X makes
+any later strict drop below r require strictly more than v steps.
+Thus D<=u and u+v=b suffice. The time bounds are for shortcut steps.
+
+The infinite-path argument also holds: an unbounded deterministic
+integer orbit has no repeated state and eventually leaves every
+finite set forever. Its infinite suffix minima exist, increase and
+are all permanent first-descent survivors. Distinct nonmeeting
+orbits have disjoint suffix-minimum sets. The stated finite-orbit
+height bound under the uniform count hypothesis follows by taking
+X=(a+1)^(1/(1-kappa ln(3/2))). The log exponent simplifies because
+1/(c ln2)=ln(3/2)/ln3. Boundedness and exclusion of nontrivial cycles
+are separate requirements.
+
+Independent discrete proof formalized in ExcursionCore.lean
+
+For an integer level L between a and X, take the last index t at or
+below L before the peak at index N. Assume any such index has at least
+P steps remaining to N and that the path stays at least X for indices
+N,...,N+Q-1. Then the first D iterates after t all exceed L. Each of
+the first b-1 iterates stays at least z(t): before or at N this follows
+by last crossing, and beyond N its index is less than N+Q because
+t+P<=N and b<=P+Q. This result is checked in Lean for every sequence
+of natural numbers, also when endpoints coincide. For a real shifted
+level y between a+1 and X+1, use L=floor(y-1) and apply the integer
+lemma with cutoff floor(X). Its strict right crossing covers y.
+The real logarithmic estimates and count asymptotics are proved on
+paper; the Lean theorem checks the discrete crossing implication.
+
+Short-horizon obstruction to verifying a count or gap
+
+Let b>=2 and k be the least integer with 3^k>=2^(b-1), equivalently
+k=ceil((b-1)ln2/ln3). Every positive r=2^k t-1, t>=1, survives
+through b-1 steps. For 0<=j<=k its shifted trajectory is exactly
+(3/2)^j(r+1), since each of the first k pre-step states is odd. For
+k<=j<=b-1 its shifted height is at least 3^k(r+1)/2^j>=r+1.
+Both conclusions are finite arithmetic statements.
+
+For every allowed horizon D<=floor(b ln2/ln3)<=k, these starts
+produce the full intervals [2^k t, (3/2)2^k t]. Successive intervals
+overlap for t>=2. If 2^(k+1)<=y<=X+1, choose t=floor(y/2^k)>=2;
+then r<=X and y belongs to that interval. Consequently
+
+    [2^(k+1), X+1] is always covered when nonempty,
+    N(X,b) >= floor((X+1)/2^k).
+
+In particular b(X)<=K log_2 X+O(1), K<log_2 3, forces the survivor
+count to exceed a positive constant times X^(1-K/log_2 3); an O(log X)
+hypothesis is impossible in this regime. The automatic cover concerns
+points above the given height; smaller gaps, or gaps at longer
+horizons, remain possible. It supplies no orbit-boundedness result
+without additional input.
+
+Subsequent revision SHA-256
+a19db0d89f509d24af9a3d451aa713ca46099ea1dd002b23f03bfff53cdfeebc
+adds the short-horizon obstruction above and the X=500 example. Literal
+iteration through step 29 for all 500 starts reproduces all twelve
+survivor intervals for b=30,D=18, the missing point y=447, and the
+integer peak cutoff H=1110635 using u=19,v=11. The count-only test at
+the same threshold covers a<=2, while the gap at 447 covers a<=446.
