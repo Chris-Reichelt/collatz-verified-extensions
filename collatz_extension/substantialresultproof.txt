@@ -1,0 +1,276 @@
+Collatz predecessors in shrinking intervals and a quantitative finite-level obstruction
+
+Definitions and finite hypotheses
+
+T(n)=n/2 for even n, T(n)=(3n+1)/2 for odd n. A unit is a positive
+integer prime to 3 or its class in U=(Z/3^k Z)^*; k>=2. A is the set of
+classes 2,8 modulo 9. For r in A, M(r) is the minimum of H on the three
+lifts of (2r-1)/3 modulo 3^(k-1). For H:U -> (0,infinity), assume
+
+  2^(-alpha)H(2r) + 1_A(r)(3/2)^alpha M(r) >= H(r).            (1)
+
+The odd term is omitted at inactive rows. Write h=max H, h0=min H,
+and suppose 0<alpha<=1. A strict active margin means that the left
+side of (1) is at least (1+eta)H(r) for every r in A, with eta>0.
+A root b is nonperiodic if T^j(b) differs from b for every j>=1.
+
+1. A physical cut and its clock
+
+For any nonperiodic unit b and real Y>=b, grow its inverse unit tree
+until the first vertex greater than Y on each path. Its boundary B is
+a finite antichain of even integers n in (Y,2Y]. All states strictly
+after each n through its first visit to b are <=Y. If w(v)=H(v)v^(-alpha),
+then
+
+  sum over n in B of w(n) >= w(b),
+  |B| >= (H(b)/h)(Y/b)^alpha.                                  (2)
+
+Indeed, each unit v has the child 2v and, exactly in the active classes,
+the additional positive odd unit child (2v-1)/3. Its weight is at least
+H of its class times ((2/3)v)^(-alpha). Thus the child weights sum to
+at least w(v), with relative excess >=eta at an active vertex under the
+strict assumption. A path to b is unique since T is a function and b is
+nonperiodic: reaching b twice would force periodicity of b. Hence all
+vertices are distinct, there are at most floor(Y) interior vertices,
+and summing the weight inequalities cancels all internal edges.
+Only doubling can exceed Y at first crossing. The lower bound follows
+from w(n)<=h Y^(-alpha). The parents n/2 also give as many distinct
+starts in (Y/2,Y] whose paths through b stay <=Y.
+
+If active rows are strict, at least (H(b)/(2h))(Y/b)^alpha boundary
+vertices have depth less than
+
+  D=4 ceil(log(4Yh/h0)/log(1+eta)).                             (3)
+
+Give each edge the transition probability w(child)/sum_child w, with
+probability 1 at the root. The total path probability on B is one.
+Every block of four successive parents contains an active class: at
+an inactive state doubling is the sole unit child, and the mod-9 unit
+doubling cycle is 1,2,4,8,7,5. At depth l each path probability is
+at most (w(n)/w(b))(1+eta)^(-floor(l/4)). Since B contains at most
+2Y integers, b<=Y, and H(b)>=h0, its probability above or at depth
+D is <=2Y(h/h0)(1+eta)^(-D/4)<=1/2. Each remaining path probability
+is <=(h/H(b))(b/Y)^alpha, as claimed.
+
+2. Localization inside a narrow interval by rotation
+
+Write theta=log_2 3, G=32/3. For integer Q>=1, let g(Q) be the largest
+circular gap between successive points of {i theta mod 1:0<=i<=Q}.
+Given X let
+
+  Y=X/(8G^Q),   Delta=g(Q) - log_2(1-1/Y).
+
+Assume Y>=max(2,b) and Delta<1. Then there is an antichain of at least
+
+  (H(b)/h)(Y/b)^alpha                                          (4)
+
+unit starts in [2^(-Delta)X,X]. Every vertex strictly after each start
+through b lies in [1,X/2]. Under a strict active margin, half the count in
+(4) reaches b in at most D+5Q+ceil(log_2(8G^Q)) steps.
+
+Proof. Use n in the boundary (2) as a seed and let n_0=n. Given n_{i-1},
+double j_i times where j_i is the first POSITIVE index for which
+2^j_i n_{i-1} is active. The doubling cycle gives 1<=j_i<=4. Take
+the odd unit child of that active state, so that
+
+  n_i=(2^(j_i+1)n_{i-1}-1)/3.
+
+Write P_i=product_{l=1}^i (2^(j_l+1)/3)=2^{s_i}/3^i, P_0=1.
+All factors lie in [4/3,G]. Direct iteration gives
+
+  n_i=P_i(n-e_i),    e_i=(1/3)sum_{l=1}^i P_l^(-1),   0<=e_i<1,
+
+because (1/3)sum_{l>=1}(3/4)^l=1. Also n_i>=n_{i-1} since n>=1.
+For 0<=i<=Q the maximum before the next operation is controlled:
+n_i<=2YG^Q=X/4, and each intermediate peak 2^j_i n_{i-1}
+=(3n_i+1)/2<=2n_i<=X/2.
+
+Choose i<=Q with the fractional part of log_2(X/n)+i theta in [0,g(Q)].
+Indeed any translate of those Q+1 points has circular gaps at most g(Q),
+so the clockwise distance from zero to the first point has this bound.
+Then
+
+  log_2(X/n_i) = log_2(X/n)+i theta-s_i - log_2(1-e_i/n).
+
+The final correction is in [0,-log_2(1-1/Y)]. Its addition cannot wrap
+past 1 under the stated hypothesis and gives a fractional part <=Delta.
+Set m=2^t n_i with t=floor(log_2(X/n_i)). Then m is in the required
+interval, and t>=2 since n_i<=X/4. The forward segment from m to n_i
+therefore starts at m/2<=X/2 after its first step. Every intermediate
+state on the route to n is <=X/2, and all later states through b are
+<=Y. Distinct boundary seeds n have disjoint descendant trees, hence
+produce pairwise incomparable m. The additional depth is at most 5Q+t,
+and t<=log_2(X/Y) since n_i>=n>Y. This proves the termwise assertion.
+
+For an arbitrary unit target a, choose a nonperiodic unit b reaching a,
+with b<=16a and all vertices b through a at most 16a. To see this,
+let r=2^s a be the first active state under doubling; s<=3. Of the two
+unit parents of r, at most one is periodic: a periodic r has a unique
+predecessor on its cycle, and both parents are nonperiodic if r is.
+Choose the nonperiodic one for b. Then b reaches a in at most four
+steps along the stated bounded path. One can simply take b=a if a is
+nonperiodic. Whenever Y>=16a the uniform form of (4) thus has lower
+bound (h0/h)(Y/(16a))^alpha; for the clock use a further factor 1/2
+and add four steps. The resulting starts are incomparable also under the
+full forward relation: comparability of any two vertices in this
+nonperiodic rooted tree would force one to lie along the other's path
+to b (any later return into that tree would make b periodic).
+
+For an explicit example take Q=11. Normalize the twelve powers 3^i
+for 0<=i<=11 into [1,2) by powers of two. In increasing order their
+exponents are 0,7,2,9,4,11,6,1,8,3,10,5. The largest adjacent ratio,
+including the final point to 2, is 2187/2048. Hence
+2^(-Delta)=(2048/2187)(1-1/Y)>9/10 for Y>=26. Thus X>=
+8(32/3)^11 max(26,16a) suffices for a fully explicit upper-tenth
+bound, with at least (h0/h)[(X/a)/(128(32/3)^11)]^alpha incomparable
+unit ancestors in (9X/10,X], all strictly subsequent vertices through
+a at most X/2. The checked alpha0 instance below gives h0/h>1/1000;
+one may halve the count to include the clock in (3).
+
+3. Asymptotic window sizes and a checked numerical instance
+
+For all integers Q>=2, Dirichlet's pigeonhole argument gives integers
+p,q, 1<=q<=Q, with |q theta-p|<=1/Q. Reduce the fraction if necessary,
+preserving this inequality. For 0<=i<q, the points i theta differ on
+the circle from the 1/q grid i p/q by at most 1/Q. Thus
+
+  g(Q)<=1/q+2/Q.                                               (5)
+
+For instance, any empty arc longer than 1/q+2/Q has a grid point at
+distance >1/Q from both ends, contradicting emptiness. Unique
+factorization separates the distinct integers 3^q and 2^p. As
+2^p<=2*3^q, the mean value theorem for the logarithm gives
+|q theta-p|>=1/(2*3^q). Hence q>=log_3(Q/2), giving without any
+transcendence estimate g(Q)=O(1/log Q).
+
+For the sharper power bound, the only non-elementary input here is
+Wu and Wang, Theorem 1. For every rho>4.1163051 it gives a c_rho>0
+such that ||q theta||>=c_rho q^(-rho) for all q>=1, where ||.|| is
+distance to the nearest integer. Apply their lower bound for
+|p0+p1 ln 2+p2 ln 3| with coefficients 0,-p,q, divide by ln 2,
+and use p=O(q); the finitely many small q have positive separation.
+Then q>=(c_rho Q)^(1/rho), and (5) gives
+
+  g(Q)=O_rho(Q^(-1/rho)).                                      (6)
+
+The constant is effective in principle and is not evaluated here.
+
+Let z=X/a tend to infinity, uniformly over all positive unit targets.
+Fix d with 0<d<1/4.1163051, pick rho>4.1163051 and 0<beta<1 with
+rho*d<beta. Use Q=floor((ln z)^beta). Then Y/a=z/(8G^Q) tends to
+infinity and log(Y/a)=log z-O((log z)^beta). By (6) and the correction
+bound, Delta=o((ln z)^(-d)). Since 1-2^(-Delta)<=Delta ln 2, every
+sufficiently large z gives at least
+
+  (h0/h)(128)^(-alpha) z^alpha exp(-alpha ln(G) (ln z)^beta)
+
+incomparable unit ancestors in the open-left interval
+
+  (X-X/(ln z)^d, X].                                           (7)
+
+Each one halves on its first step and stays <=X/2 through its visit to a.
+With strict active margin, at least half that number qualifies with
+hitting time O_{H,eta}(log(2X)). The onset is uniform in the unit
+target. Under the elementary gap estimate alone the same lower bound
+holds with window width C_beta X/log log z for a sufficiently large
+absolute constant C_beta. Fixed fractional windows follow from (4)
+with Q fixed, retaining the full exponent and a constant factor.
+
+At k=15 the exact rational lower certificate checked in
+../collatz_followup/density_bracket.py and density_bracket.log has
+alpha0=27539/31250=0.881248 and strict reduced row multiplier
+7939681160603619/7939680200000000>1. The witness is positive.
+More explicitly, take alpha1=22031201/25000000=0.88124804 and
+t=alpha1-alpha0=4/10^8. Every reduced coefficient base is at least
+1/16, so every coefficient at alpha1 is at least 2^(-4t) times its
+value at alpha0. Since ln(2)<7/10, this factor is >=1-(28/10)t.
+The certified multiplier times this rational factor minus one equals
+4459958063274667/496230012500000000000000 > 1/200000000.
+The same bound passes through each minimum since its factor is
+common. Lifting the inactive chains at alpha1 makes their rows
+equalities and gives the stated common strict margin on active rows. Consequently
+z^(alpha1-alpha0) absorbs exp(-O((ln z)^beta)). For example d=1/5,
+rho=4.117, beta=5/6 work since 4.117/5<5/6. There exist absolute
+c,C,Z>0 such that for all positive unit a and all real X with X/a>=Z,
+(7) contains at least c (X/a)^0.881248 pairwise incomparable unit
+ancestors of a, each reaching a in at most C log(2X) shortcut steps,
+with every state strictly after the start through that visit <=X/2.
+If a never reaches 1, all these starts never reach 1. If a is the least
+exceptional unit, each has attained forward-orbit minimum exactly a:
+every subsequent state is a bad unit, and the orbit visits a. No
+existence of an exception follows.
+
+4. An explicit exponent ceiling for every fixed level
+
+Even allowing a nonzero NONNEGATIVE H in (1), every feasible
+alpha in (0,1] must satisfy
+
+  alpha <= 1-log_2(1+1/(4*2^k-2)).                             (8)
+
+This bounds the specified finite Bellman criterion, irrespective
+of the size or representation of a witness. It does not bound the
+exponent of the actual predecessor growth.
+
+Proof. On U use the unweighted sum norm ||.||_1 and put S=sum H>0,
+delta=2^(-alpha)-1/2>=0. Define the endpoint defect
+
+  D(r)=H(2r)/2 + 1_A(r)3M(r)/2 - H(r).
+
+By (1) and (3/2)^alpha<=3/2 we have D(r)>=-delta H(2r).
+Let a(y)=(3y+1)/2 modulo 3^k, using the modular inverse of 2.
+The map U -> A sending y to a(y) has fibers of size three, exactly
+the triples defining M. Put e(y)=H(y)-M(a(y))>=0 and E=sum e.
+Summing the rows using the even permutation gives sum D=-E/2.
+In particular, writing D^- for its negative part, sum D^-<=delta S,
+and ||D||_1=2 sum D^- - E/2.
+
+Define the signed linear operator
+  LF(y)=(2F(a(y))-F(2a(y)))/3.
+Then H(y)-LH(y)=e(y)+(2/3)D(a(y)). Consequently
+  ||(I-L)H||_1 <= E + 2 sum_{r in A}|D(r)|
+                 <= E+2||D||_1 <=4 delta S.                   (9)
+
+For every signed F, three-to-one counting gives
+  ||LF||_1<=2 sum_A |F| + sum_{2A}|F| <=2||F||_1,
+since A and 2A are disjoint already modulo 3. If F depends only on
+its class modulo 3^ell, then LF depends only modulo 3^(ell-1),
+because both a(y) and 2a(y) have a coefficient of y divisible by 3.
+Thus L^k F is constant. On a constant, L is multiplication by 1/3.
+It follows by telescoping that the inverse of I-L is
+  R=I+L+...+L^(k-1)+(3/2)L^k.
+Indeed (I-L)R=I+(1/2)L^k-(3/2)L^(k+1)=I; R commutes with L.
+The final application of L in L^k acts on G=L^(k-1)F, which depends
+only on the two unit classes modulo 3. Write u=G(1), v=G(2) for its
+two class values. Since a(y)=2 and 2a(y)=1 modulo 3 for every unit y,
+LG is constant with value (2v-u)/3. The two classes each contain
+3^(k-1) elements, so
+  ||LG||_1=(2/3)3^(k-1)|2v-u| <= (4/3)||G||_1.
+It follows that ||L^k||_1 <= (4/3)2^(k-1) and therefore
+  ||R||_1 <= (2^k-1)+(3/2)(4/3)2^(k-1)=2^(k+1)-1.
+Applying this bound to (9) gives 1 <= 4(2^(k+1)-1)delta.
+Since 2delta=2^(1-alpha)-1, rearrangement gives (8).
+
+Sources and scope
+
+Krasikov and Lagarias, Bounds for the 3x+1 problem using difference
+inequalities, Acta Arith. 109 (2003), 237-258.
+https://arxiv.org/abs/math/0205002
+
+Repository comparison: https://github.com/brian-egra/collatz-m130-k23-records
+The numerical application above uses the locally checked level-15 data.
+
+A logarithmic clock for Krasikov-Lagarias inverse-tree cuts, rStation
+paper 220, Theorem 1, already treats dyadic cuts and short paths; its
+discussion also credits earlier stopped inverse flows. The dyadic cut
+itself should not be treated as a priority claim. The present argument
+routes its leaves into shrinking subintervals and proves (8) separately.
+https://rstation.ai/problems/collatz/papers/220
+
+Q. Wu and L. Wang, On the irrationality measure of log 3, J. Number
+Theory 142 (2014), 264-273, Theorem 1.
+https://doi.org/10.1016/j.jnt.2014.03.007
+
+Results here are mathematical arguments and an application of an existing
+integer certificate. They neither raise the level-23 exponent nor determine
+the fate of any hypothetical exception. No claim of literature priority
+or proof-assistant verification is made for the new deductions.

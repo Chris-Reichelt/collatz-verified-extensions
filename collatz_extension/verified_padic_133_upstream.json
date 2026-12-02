@@ -1,0 +1,133 @@
+{
+  "status": "PASS: conditional cycle exclusion through m=133",
+  "upstream_commit": "805ba3ef5342cab52f725ab7944cf4a8d321fac4",
+  "upstream_auditor_sha256": "e422514e7de2de14d01ce94207d91abc0a0b4bff0b1a10eca061a8c042133081",
+  "upstream_scanner_sha256": "ca09faf39d455aa841ddaf590c8f986d7a0d72a40f37c397e64e378b3e94937f",
+  "prefix_ladder": "B=81 only, 22 rows",
+  "extension_rows": [
+    {
+      "r": 2,
+      "B": 1133058,
+      "M": 1133110,
+      "Bnext": 1795882,
+      "checked": true,
+      "counter": "upstream",
+      "log_sha256": "03e128540b0b2c5a7abbd757592e145ca7e838d4535deebe533a7228d793d746"
+    },
+    {
+      "r": 2,
+      "B": 1795882,
+      "M": 1795934,
+      "Bnext": 2846433,
+      "checked": true,
+      "counter": "upstream",
+      "log_sha256": "7e0a1d8545eeaac9350455489fccd302f4e7e4034cdb4814473dad379172565b"
+    }
+  ],
+  "terminal_3adic_bound": true,
+  "recorded_prefix_completions": [
+    {
+      "row": 1,
+      "sha256": "692f59c7a46cc9a8646790e052c815d9ad87069759ab4efd299a6c4e2e40e5b4"
+    },
+    {
+      "row": 2,
+      "sha256": "5f0e39dd1db9ad734d262c7f3cdc2910add8ac2d706cb4a4246b1a3717035d19"
+    },
+    {
+      "row": 3,
+      "sha256": "44d23530d5c074252e977c04ff130920d9e74537a6a5b39a6d68726431e805a6"
+    },
+    {
+      "row": 4,
+      "sha256": "2b02542f98675c9549015a33a9d43bc93f458af1b9a5b19f1a0c7172d6ddbbba"
+    },
+    {
+      "row": 5,
+      "sha256": "d6060f04046754572b8ddfad116c1e314a896f096dc1c197f8ccb9b7cde981fc"
+    },
+    {
+      "row": 6,
+      "sha256": "ea61ff1ab089055425bf36cd0808723de723081bf3f2389814e398b3d70e7195"
+    },
+    {
+      "row": 7,
+      "sha256": "8743d6d4c2283b2319763306298920dd8474b5664ce7f2db390885fbdec7de55"
+    },
+    {
+      "row": 8,
+      "sha256": "971b3c978ce2d9c8fdf25e632a755702f6b5e2b3b47f393ca519f689850d14b3"
+    },
+    {
+      "row": 9,
+      "sha256": "bece381f0a93790f74f1bee4ae1cc4513d7d736c65adc330e02653e429ce51c9"
+    },
+    {
+      "row": 10,
+      "sha256": "5898b9d0a5310e36fa1a65b4a65f7d8e83834a328c0d0c1cd8914c7a7301fef3"
+    },
+    {
+      "row": 11,
+      "sha256": "4eeaad08e098d7fcafdc5c9738fd7d525ca5c7a9dfd8d39c8ef95b17cf7031f6"
+    },
+    {
+      "row": 12,
+      "sha256": "34cdfb8dfc101999f00f26b306db983254e797874b159feeaa1ea6612b737e12"
+    },
+    {
+      "row": 13,
+      "sha256": "9666530f58258be565227c7b9ccc894b9e2a296914737400af641b588c7d9187"
+    },
+    {
+      "row": 14,
+      "sha256": "48d948b4bb0f42e9458dcb144a787a389a5ca0039c8102e3ad506e8b4e4094f8"
+    },
+    {
+      "row": 15,
+      "sha256": "fca91fdfcf7a1c837f9c7229104ca6a45c63f756022eb2ca7c1d8ea4769bfe35"
+    },
+    {
+      "row": 16,
+      "sha256": "29de0816a7e21bc9e668105dc8b343bad0550659f21f2405fdd818f34025436b"
+    },
+    {
+      "row": 17,
+      "sha256": "3526d29b21cfac4674d486bb96e1beb74d182634a567785b29ce73bf89e0a32b"
+    },
+    {
+      "row": 18,
+      "sha256": "d48dff458d8f0a265e7c52f69f0bd7936e3d494f56570970787fad94331d456b"
+    },
+    {
+      "row": 19,
+      "sha256": "4084257524b7567f1f46f8b9886119d3ca1b3c7e4e72ba8ea86760a07ce0aa52"
+    },
+    {
+      "row": 20,
+      "sha256": "3740d53d615e1d13f9b6f02488b0f15e75e25de6d9ac7bb318eea5ceefbef99c"
+    }
+  ],
+  "finite_intervals": 29127,
+  "threshold_filtered": 5076,
+  "chain_checked": 24051,
+  "tightest": {
+    "m": 133,
+    "convergent_index": 43,
+    "K_upper": 194296108440622271830,
+    "q_lower": 205632218873398596256
+  },
+  "last_convergent_denominator": 51433346272965975580604042578834457882126349073545341789908697193894502873023320168507206013027098965182347459,
+  "tail_power_of_two": 364,
+  "tail_ratio_upper": {
+    "numerator": 60460216716723750364904332481808167253728821248,
+    "denominator": 37576681324381331646231689548629392438010920782533117931316655544515344401833735095419183974156299248510959616
+  },
+  "external_inputs": [
+    "Barina convergence below 2^71",
+    "Laurent 2008 Corollary 2",
+    "cycle product/growth inequalities",
+    "correctness of prefix enumeration",
+    "Bennett, Bugeaud and Mignotte 2012, Theorem 6"
+  ],
+  "formal_lean_verification": false
+}

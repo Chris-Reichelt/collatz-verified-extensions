@@ -1,1 +1,57 @@
+Cycle exclusion from 22 recorded prefix ceilings
 
+Put collatz_extension, collatz_followup and a clean checkout of
+collatz-m130-k23-records at 805ba3ef5342cab52f725ab7944cf4a8d321fac4
+beside one another. Use the following from their parent directory.
+
+1. Compile the fixed-parameter upstream driver and the independent scanner.
+
+gcc -O3 -march=native -fopenmp collatz_extension/fixed_row.c -lgmp -lm -o collatz_extension/fixed_row
+gcc -O3 -march=native -fopenmp collatz_extension/dev/sampled_r2.c -lgmp -o collatz_extension/dev/sampled_r2
+python collatz_extension/dev/check_sampled.py
+
+2. Recreate the added search outputs. Capturing the outputs separately
+allows elapsed times and peak memory to differ from the original measurements.
+
+mkdir -p repeat
+collatz_extension/fixed_row 2 1133058 1133110 4 > repeat/row21.log
+collatz_extension/fixed_row 2 1795882 1795934 4 > repeat/upstream22.log
+collatz_extension/dev/sampled_r2 1133058 1133110 4 > repeat/independent21.log
+collatz_extension/dev/sampled_r2 1795882 1795934 4 > repeat/row22.log
+
+3. Evaluate the finite intervals and infinite tail. For the first 20
+searches use the logs in collatz_followup (the original continuation's
+README supplies instructions to recreate them).
+
+python collatz_extension/cycle_extension_audit.py --repo collatz-m130-k23-records --logs collatz_followup --extension repeat/row21.log --extension repeat/row22.log --max-m 132
+python collatz_extension/cycle_extension_audit.py --repo collatz-m130-k23-records --logs collatz_followup --extension repeat/row21.log --extension repeat/row22.log --max-m 133 --padic
+
+Certificate hierarchy
+
+20 rows, original argument                    m <= 130   (previous audit)
+20 rows, 3-adic endpoint                       m <= 131   base_padic_131.json
+21 rows, original argument                    m <= 131   verified_131.json
+21 rows, 3-adic endpoint                       m <= 132   verified_padic_132.json
+22 rows, original argument                    m <= 132   verified_132.json
+22 rows, 3-adic endpoint                       m <= 133   verified_padic_133.json
+
+m counts local minima in a nontrivial positive cycle of compressed Collatz.
+The last case has 29,127 (m, continued fraction interval) pairs. At m=133,
+interval 43, the upper bound on total odd steps K is 194296108440622271830
+and its lower bound is 205632218873398596256. For K at least the 220th
+convergent denominator, the separate Laurent bound handles all K.
+
+Record the fixed inputs in addition to the source hashes. Both extra rows
+use r=2, M-B=52. The first goes from B=1,133,058 to Bnext=1,795,882.
+The second goes from B=1,795,882 to Bnext=2,846,433. In the new audit,
+each Bnext is calculated from a conservative logarithmic growth bound.
+Minimality of either M is unnecessary.
+
+Row 21 returned zero in both the upstream scan (145.571894 seconds) and
+the independent sampled scan (23.688823 seconds). Row 22 returned zero in the
+independent sampler (57.750751 seconds) and in a subsequent upstream
+scan (343.614518 seconds, peak RSS 17,020 KiB). The original reports use
+the sampled row 22 log. Either completed log gives the same inequalities. These are single
+measurements at four threads with GCC 14.2.0, GMP and OpenMP. The sampler's
+enumeration proof and test coverage are in dev/sampled_method.txt.
+The endpoint proof and primary reference are in padic_endpoint.txt.

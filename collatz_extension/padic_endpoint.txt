@@ -1,0 +1,51 @@
+A bound for the odd run leading back to a small cycle minimum
+
+Let T(x)=x/2 when x is even and T(x)=(3x+1)/2 when x is odd.
+Use the cycle decomposition into maximal odd runs and the following
+maximal even runs. Write K and L for the total odd and even step counts.
+Let x be an odd local minimum with 1 < x < 2^B. In the sequence ending
+at x, let k and l denote the positive odd and even run lengths. Let Q be
+an integer upper bound with K<Q and L<K. Then
+
+    k <= 148 B (max{12, bit_length(Q)+2})^2.                   (1)
+
+Here bit_length(Q) is the smallest nonnegative integer d with Q<2^d.
+For the cycles under consideration, the usual product inequality gives
+(K+L)/K < log_2(3) + m/(K 2^71 ln 2) < 2 since m<=K. Thus L<K.
+
+Proof. For the preceding local minimum y write y+1=2^k d with d odd.
+The exact sequence identity gives 2^l x+1=3^k d. In particular 3
+does not divide x. Factoring 4^l x^2-1 as (2^l x-1)(2^l x+1) gives
+
+    k <= v_3(4^l-x^(-2)),
+
+since x is a 3-adic unit. Apply Bennett, Bugeaud and Mignotte (2012),
+Theorem 6, equation (2.2), to the positive rationals 4 and x^(-2),
+with exponents l and 1. They are multiplicatively independent:
+a multiplicative relation would first have zero exponent at 4 by
+its 2-adic valuation, and then zero exponent at x^(-2) because x>1.
+Both rationals are 1 modulo 3, so the theorem's g=1 and E=1 are valid
+at p=3. Choose log A1=2 and log A2=2B. These dominate the required
+rational logarithmic heights and E log p: log 4<2, log x^2<2B, and
+log 3<2. The theorem's b'=l/(2B)+1/2 is at most l, since l,B>=1.
+The maximum in its bound is at most max{12,bit_length(Q)+2}: indeed
+l<K<Q, log 2<1, 1<log 3<6/5, and log log 3+0.4<1. Finally,
+36.1/(log 3)^4 < 37 and (log A1)(log A2)=4B. This proves (1).
+
+Use in the finite intervals. In [q_i,q_{i+1}) take Q=q_{i+1}.
+The interval's certified lower bound on the positive cycle log form
+gives a local minimum x<2^B through the usual reciprocal sum. Start
+there, bound the odd steps of the first m-1 sequences by the existing
+forward chain bound, and apply (1) to the last sequence, which returns
+to x. The sum bounds K. This extra bound is used only in the finite
+intervals and only when it improves the other valid upper bounds.
+The Laurent estimate for the infinite tail is unchanged in form, with
+2^m in the numerator evaluated at the new maximum m.
+
+Reference.
+M. A. Bennett, Y. Bugeaud and M. Mignotte, Perfect powers with few
+binary digits and related Diophantine problems, II, Math. Proc. Camb.
+Phil. Soc. 153 (2012), 525-540, p. 528, Theorem 6. The authors derive
+the quoted form from Theorem 2 of Y. Bugeaud (1999).
+https://doi.org/10.1017/S0305004112000345
+https://personal.math.ubc.ca/~bennett/BeBuMi-Camb-2012.pdf

@@ -1,0 +1,107 @@
+Semantic audit of the Lean shell theorem and the sampled prefix counter
+
+Lean result and its interpretation
+
+Reviewed UnitAncestorShell.lean (SHA-256
+f4f7caf00147be66bdcbd231a9c6ae1b505ee7d534dbfa320b55f9d04a0e5315)
+against lean/README.txt (SHA-256
+0757b3e8c06c8bab019a7446167003b1cabda0de49dcbabdabed72ce951e0903).
+On natural numbers T uses (3n+1)/2 for odd n and n/2 for even n.
+The odd numerator is even. Iteration at zero steps is the identity,
+and iter(k+1,n) first applies T to n. Anc a n therefore means that
+n visits a after some finite number of forward steps.
+
+Unit n means n>0 and n mod 3 is nonzero. The list members a X
+filters the duplicate-free interval 0,...,X by Unit n and Anc a n.
+Its length nu counts distinct starting integers. An ancestor reaching
+a several times has one list entry. The shell applies the additional
+test X<2n. Hence its integer endpoints are floor(X/2)<n<=X, and the
+proved shellCount_eq_sub computes its exact cardinality by subtraction.
+The proof of the subtraction identity gives a partition, ruling out
+any artifact from truncated subtraction on naturals.
+
+The theorem cumulative_le_seven_shell states nu(a,X)<=7 times this
+cardinality, for every natural a and X. It applies with an empty or
+nonempty ancestor set. For a unit a the root contributes itself at
+time zero if a<=X. Periodic and nonperiodic targets use the same
+reachability definition. The proof makes no tree-disjointness or
+acyclicity assumption. For X=0 the positivity test makes both counts
+zero. For a=0 a positive start cannot reach zero because T preserves
+positivity. For targets divisible by 3 the unit ancestor counts vanish
+because each forward step from a unit remains a unit. These last two
+observations explain the degenerate cases; the theorem itself quantifies
+over all of them.
+
+The four labels are delays j=0,1,2,3. The six unit residues modulo 9
+give a first active doubled value of residue 2 or 8. Passing to its
+odd unit parent w gives 3w<16n. Doubling w into (X/2,X] preserves
+reachability. The shell value determines its odd part w, and j together
+with w determines n via forward iteration. This bounds the number of
+source integers by four times the shell size, even if some inverse
+steps revisit a cycle. Doubling supplies nested shell-size comparisons.
+The three shells above floor(X/8) cost at most three current shell
+sizes, and the remaining cumulative count costs at most four. This
+gives seven. The README's explanation and real-cutoff interpretation
+agree with the definitions. The natural-number inequalities are checked
+in Lean; the stated extension to real cutoffs uses elementary rounding.
+
+I independently ran lean/verify.sh using the existing official Lean
+4.35.0 binaries. Lean and leanchecker succeeded. Con-ron's verified
+mode accepted 2053 declarations. The four printed theorem dependency
+lists were propext, Classical.choice, Quot.sound. Arbitrary reachability
+is used as a classical proposition, without a terminating ancestry
+decision algorithm. The statement concerns shell counts of ancestors;
+it supplies no universal convergence theorem and no density exponent.
+
+Sampled two-/three-run search
+
+Reviewed dev/sampled_r2.c, SHA-256
+ed4b32cfb7aa208217e30bfbb6b868ba6c8f1e5fd0025b5e7017dc0017d07bd0.
+For fixed first odd-run length k, let b=B-k, N=M-k and z=3^-k mod 2^N.
+Every odd start for two or three runs is congruent to -1 mod 2^k.
+Thus k>B is impossible. k=B (b=0) is checked separately with the
+exact test Y=1. In the three-run case s is the even middle-run length,
+1<=s<N, and Y=z(1-2^s) mod 2^N is odd. The start is 2^kY-1, requiring
+Y<2^b for b>=1. Subtracting z<<s from z can borrow zero or one from
+the bottom b bits. Thus its high W bits vanish only if the W-bit
+window of the shifted value equals the high W bits t of z or t-1
+mod 2^W. Both candidates are passed to the full-precision check.
+The all-odd and exactly-two-run words are accounted for separately.
+
+At W=52, C selects a 16-bit sample and a stride of 32. For each
+0<=p=b-s<b, let q be the least multiple of 32 with q>=p. Then
+d=q-p is in 0,...,31, q<=b-1+31, and the sample's last bit at q+15
+is no later than p+46, within the required 52-bit window. The q loop
+visits that multiple. For each target or predecessor pattern the table
+sets bit d at the entry indexed by the pattern's 16 bits starting at
+d, including d=31 in an unsigned 32-bit field. Thus a full match
+is always among the candidates. Its p is considered exactly once,
+since successive multiples have disjoint preceding 32-position groups.
+The start and end checks discard only p outside [0,b-1]. Samples at
+q mod 64 equal to 0 and 32 both lie within the selected limb.
+When s>b, the start position is negative; every such s is visited
+directly with zero-filled low positions. For positive positions the
+full window ends before N, and for negative ones the zero-fill branch
+performs only shifts below the width. The GMP verifier reduces the
+exact difference modulo 2^N. The high unused bits of the final limb
+therefore do not affect the answer. Thread blocks partition k=1,...,B
+and have separate tables and inverse-power states.
+
+The original differential suite has 224 actual prefix parameter pairs,
+including 76 nonzero counts. It covers 48 independent forward-start
+enumerations and 192 independent bitwise-inverse reference counts.
+To exercise positive matches at the actual 52-bit width, I additionally
+ran dev/check_sampled_window.py. Its fixture changes only initialization
+for the first OpenMP block, keeping the actual C window, table,
+candidate, and exact-check loops. These synthetic inverses deliberately
+construct an accepted word. All 128 fixtures matched a direct exhaustive
+modular reference. They cover every one of 32 offsets, both sample
+lanes of a 64-bit limb, both subtraction-borrow states, and cases with
+t=0 to exercise wraparound to 2^52-1. These controlled tests validate
+the implementation; they are separate from actual Collatz-row results.
+
+No semantic issue was found in the Lean source or README or in the
+coverage argument of this scanner. The C search is reviewed and tested
+software outside the Lean theorem. No large prefix computation was
+repeated for this audit. Its scope excludes the rest of the cycle
+exclusion and density arguments.

@@ -1,0 +1,123 @@
+Independent derivation check for the finite-level ceiling and narrow-window count
+
+The reviewed version of substantialresultproof.txt has SHA-256
+4a8dce0ac11322dff02ad3889e6a18a1aacf67e5e0717c5c4c689b4bf843fdfb.
+Its hypotheses are a finite positive Bellman witness and 0<alpha<=1
+for the ancestor estimates, with positive active-row slack additionally
+required only for the path clock. The endpoint ceiling allows any
+nonzero nonnegative witness. The following is a mathematical audit.
+
+Finite-level ceiling
+
+Modulo 3^k the equation a(y)=r, where a(y)=(3y+1)/2 with modular
+division by 2, is equivalent to 3y=2r-1. For r=2 or 8 modulo 9 the
+equation has exactly three unit solutions. Every unit y occurs in a
+fiber, as its image is 2 or 8 modulo 9. Consequently if S=sum H and
+E=sum_y[H(y)-M(a(y))], then 3 sum_A M=S-E. Summing the endpoint
+residual D gives -E/2. The difference between its even coefficient and
+the alpha coefficient is -delta. Its odd coefficient is at least the
+alpha coefficient. Thus D(r)>=-delta H(2r), and
+||D||_1=2 sum D^- -E/2<=2 delta S-E/2.
+
+For L as defined in the note, the identity
+H(y)-LH(y)=H(y)-M(a(y))+(2/3)D(a(y)) follows by substitution.
+Summing absolute values uses the fiber multiplicity three, giving
+||(I-L)H||_1<=E+2 sum_A |D|<=4 delta S. This works at zero entries
+and does not require division by any component of the witness.
+
+For signed F the triangle inequality and the same fiber count give
+||LF||_1<=2 sum_A|F| + sum_{2A}|F|. The sets in these two sums lie
+respectively in classes 2 and 1 modulo 3 and hence are disjoint.
+Therefore ||L||_1<=2. If a function factors modulo 3^ell, then L
+factors it through 3^(ell-1), since each argument of F in LF is
+affine in y with coefficient divisible by 3. In particular L^kF is
+constant and L^(k+1)F=L^kF/3. The polynomial R in the note satisfies
+R(I-L)=I. Its norm bound (5/2)2^k-1 gives 1<=(10*2^k-4)delta.
+As 2delta=2^(1-alpha)-1, this proves exactly the displayed ceiling.
+
+A slightly stronger denominator follows with the same argument. For
+F depending only on the residue modulo 3, put u=F(1), v=F(2).
+The two classes have equal size, and LF is constant (2v-u)/3. Hence
+||LF||_1/||F||_1=2|2v-u|/[3(|u|+|v|)]<=4/3 for nonzero F. Applying
+this improvement to the final step in L^k gives
+||L^k||_1<=(4/3)2^(k-1). It follows that
+||R||_1<=(2^k-1)+(3/2)(4/3)2^(k-1)=2^(k+1)-1. Thus the same
+finite criterion satisfies the stronger inequality
+
+    alpha <= 1-log_2(1+1/(4*2^k-2)).
+
+These ceilings are limits on this family of finite Bellman certificates.
+
+Physical cut, rotation and time bound
+
+A unit ancestor reaches a nonperiodic root at most once. Each reached
+vertex has a unique forward successor, and its depth is therefore
+unique. A first-exit tree has at most floor(Y) interior vertices.
+Every inverse path exits within finitely many steps because an interior
+path cannot revisit a vertex. Only doubling can cross upward; the first
+exterior points have Y<n<=2Y and form an antichain. Cancellation of all
+interior child weights in the finite tree yields the stated boundary
+weight. With normalized edge probabilities, the ratio of the boundary
+weight to the root weight telescopes. Each disjoint block of four parents
+contains an active class, including blocks after an odd choice, because
+all three preceding inactive moves, if present, are forced doublings.
+The resulting probability bound at depth >=D gives <=1/2 for the entire
+deep boundary. This certifies the number of shallow leaves even though
+an individual leaf probability need not be proportional to its weight.
+
+The repeated odd-child construction gives n_i=P_i(n-e_i) by induction.
+The uniform bound e_i<1 uses the geometric series with minimum ratio
+4/3, and (4m-1)/3>=m for m>=1 ensures n_i>=n. The intermediate peak
+(3n_i+1)/2 is <=2n_i and n_i<=2Y G^Q=X/4. Adding the displacement
+-log_2(1-e_i/n) to the chosen circular residue gives a quantity in
+[0,Delta], with Delta<1 preventing wraparound. The final doubling
+provides t>=2 and t<=log_2(X/Y). Thus every vertex after the selected
+start, including seed, is <=X/2 through the root; the total hitting
+time grows by at most 5Q+ceil(log_2(X/Y)). Distinct seed subtrees are
+disjoint and incomparable. A return to another such subtree after
+passing the root would force the root to be periodic. For an arbitrary
+unit a one of the two distinct parents of its first active doubling is
+nonperiodic, giving the bounded attachment b<=16a in at most 4 steps.
+
+The Dirichlet step remains valid upon reducing p/q. Multiplication by
+p then permutes the q grid points; each corresponding orbit point has
+circular displacement at most 1/Q, which gives g(Q)<=1/q+2/Q. The
+published Wu-Wang bound for the integer linear form in 1, ln 2, ln 3
+does yield ||q log_2 3||>=c q^(-rho) for rho>4.1163051. One divides
+by ln 2 and notes that the nearest p is O(q); the finitely many small
+q are nonzero by unique factorization. The arithmetic example has
+4.117/5<5/6. For z=X/a tending to infinity, Q=floor((ln z)^(5/6))
+is o(ln z) and g(Q)=o((ln z)^(-1/5)); the rounding disturbance is at
+most O(1/Y) uniformly in a>=1. The positive alpha surplus 4*10^(-8)
+eventually dominates the sublinear-in-ln z routing cost. This last
+comparison is asymptotic and gives no practical onset. No exceptional
+root is assumed to exist. No fatal gap was found in these consequences.
+
+Source for the linear-form input:
+Q. Wu and L. Wang, On the irrationality measure of log 3, J. Number
+Theory 142 (2014), 264-273, Theorem 1.
+https://doi.org/10.1016/j.jnt.2014.03.007
+
+Computational checks
+
+Rerunning check_narrow_ancestors.py matched 1,740 exact upper-tenth
+routes and the signed descent identities at k=2,...,8. These examples
+exercise the constructions; the uniform conclusions use the proofs.
+The exact marginal multiplier at alpha1=0.88124804 after the common
+coefficient adjustment exceeds 1 by at least
+4459958063274667/496230012500000000000000, exceeding 1/200000000.
+
+Rerunning density_bracket.py on the saved level-15 base witness checked
+3,188,646 active rows and reproduced the exact alpha0 lower ratio
+7939681160603619/7939680200000000. Its reported nonperiodic constant
+0.00105147455759 is a certified lower bound for h0/h at alpha0,
+sufficient for the stated 1/1000 bound.
+
+Final-revision confirmation
+
+The final substantialresultproof.txt has SHA-256
+ba7db0ac274dbc92a412afc13373cb36bb31810e79bedf34dd9f688665abcf46.
+Section 4 now states the stronger denominator 4*2^k-2. I checked its
+final two-class norm calculation, its bound ||R||_1<=2^(k+1)-1, and
+the rearrangement of 1<=4(2^(k+1)-1)delta. The published-form
+inequality (8) agrees with the independent derivation above.

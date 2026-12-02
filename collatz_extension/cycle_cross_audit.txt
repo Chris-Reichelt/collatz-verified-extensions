@@ -1,0 +1,103 @@
+Independent cross-audit of the terminal 3-adic bound
+
+Conclusion. The 3-adic bound is valid for the incoming odd run of a
+nontrivial positive cycle. The cycle can be rotated so the run is
+the last of the m sequences covered by the integer auditor. This
+replacement makes a difference at exactly one pair of m and continued
+fraction interval through m=133 using the 22 supplied prefix rows.
+
+Primary theorem. I checked the rendered page 528 of M. A. Bennett,
+Y. Bugeaud and M. Mignotte, Perfect powers with few binary digits and
+related Diophantine problems, II, Math. Proc. Camb. Phil. Soc. 153
+(2012), 525-540. See Theorem 6, (2.2), and the definitions immediately
+preceding it. The natural logarithms in the theorem are distinct from
+the binary heights used to encode the search.
+https://personal.math.ubc.ca/~bennett/BeBuMi-Camb-2012.pdf#page=5
+https://doi.org/10.1017/S0305004112000345
+
+For independent positive rationals A,C, positive integer exponents b,c
+and odd p, it bounds the normalized valuation of C^c-A^b by
+36.1*g/(E^3 (ln p)^4) times
+max{ln(b')+ln(E ln p)+0.4, 6E ln p, 5}^2 times h_A h_C,
+where b'=b/h_C+c/h_A. Here h_A and h_C are chosen positive upper
+bounds both on the respective absolute logarithmic heights and on
+E ln p. The integer g is the least positive power taking both bases
+to 1 modulo p. The rational valuations of A-1 and C-1 must each
+be >=E>1/(p-1). Theorem 6 imposes no exclusion when p divides b.
+The coprimality condition on the exponents in the separately stated
+Theorem 7 is outside Theorem 6.
+
+Specialization. From preceding odd minimum y through k positive odd
+steps to the even peak, followed by l>=1 even steps ending at the
+chosen odd minimum x, the exact transition is
+   y+1=2^k d,      2^l x+1=3^k d,      d odd.
+This follows by iterating T(z)+1=3(z+1)/2 on the odd run and then
+taking all factors of 2 from its even endpoint. Modulo 3, the second
+identity forces x to be a unit and 2^l x congruent to -1. Therefore
+v3(2^l x-1)=0 and
+   v3(x^(-2)-4^l)=v3(2^l x+1)=k+v3(d)>=k.
+The sign chosen for the rational difference has no effect.
+
+Take A=4, C=x^(-2), b=l, c=1, p=3, g=1, E=1. Since x is odd,
+the 2-adic valuation of 4^u x^(-2v)=1 forces u=0, and x>1 then
+forces v=0. Neither rational equals 1. Both are 1 modulo 3, so
+both valuations required for E are at least 1, and 1>1/(3-1).
+The excluded x=1 belongs to the trivial 1,2 cycle. For x<2^B,
+h(4)=ln 4<2 and h(x^(-2))=2 ln x<2B. The choices h_A=2,h_C=2B
+satisfy the lower requirements since B>=1 and ln 3<2. No monotonic
+ordering of A and C, or of b and c, appears in Theorem 6.
+
+Explicit constants. b'=l/(2B)+1/2<=l for B,l>=1, also when l=1.
+For q_i<=K<Q=q_(i+1), use l<=L<K. The cycle product and all
+local minima >=2^71 imply (K+L)/K<log_2(3)+m/(K 2^71 ln 2)<2
+because m<=K. Writing t=bit_length(Q), thus Q<2^t,
+ln b'<=ln Q<t. Further ln ln 3+0.4<1 and 6 ln 3<12.
+The maximum in (2.2) is bounded by max(12,t+2). The coefficient
+36.1/(ln 3)^4<37 since ln 3>1, and h_A h_C=4B. This yields
+the conservative integer bound 148 B max(12,t+2)^2. The argument
+allows 3|l and d divisible by 3 and handles positive l,B at their
+smallest values.
+
+Endpoint choice and indexing. For the positive linear form Lambda,
+the source product implies Lambda<sum_i 1/x_i<=m/min_i x_i. Thus a
+computed lower bound lambda<=Lambda gives a genuine odd minimum
+x<m/lambda. In the code, integer_argument=ceil(1+m/lambda) and
+bits=ceil(log_2(integer_argument)), including exact powers of two.
+Consequently x+1<2^bits, hence x<2^bits and the original forward
+log_2(x+1) bound also applies. Relabel this x as the initial x_0.
+The first m-1 forward odd runs end at the local minimum x_(m-1)
+after their even runs. The remaining k_(m-1) is exactly the odd run
+whose following even run arrives at x_m=x_0. The code adds
+bound(bits,m-1) and the terminal bound, taking the minimum with the
+other legitimate bounds. At m=1, bound(bits,0)=0; the single run
+returns to the starting minimum after its even part, so it is included
+once. The denominator for the 3-adic estimate is the *next* q,
+matching the strict K<q_(i+1) hypothesis. The final half-infinite
+interval is handled by the existing Laurent calculation, which uses
+no nonexistent next denominator.
+
+Numerical cross-check. On the supplied log files I reran only the
+integer interval arithmetic with diagnostics comparing the original
+forward and pigeonhole estimates against the extra terminal estimate.
+No new prefix enumeration was performed. With 22 recorded rows and
+m=1,...,133 all 29,127 tested pairs passed. The only pair for which
+the other estimates alone failed exclusion was m=133, index 43.
+
+  lower denominator q_i                  205632218873398596256
+  upper denominator Q                   7736332199829210068325
+  B, max(12,bit_length(Q)+2)             81, 75
+  original best K ceiling               307952045914330739129
+  first m-1 runs ceiling                194296108440554839330
+  terminal 148*81*75^2 ceiling                       67432500
+  combined ceiling                      194296108440622271830
+
+The combined ceiling is strictly below q_i. This check establishes
+the role and arithmetic of the new terminal adaptation. Barina's
+threshold, the supplied zero-hit prefix rows and their mathematical
+enumeration, and Laurent's independent tail estimate are inherited
+inputs. This targeted cross-audit does not independently certify
+those inputs or provide a proof-assistant formalization.
+
+Audited source SHA-256:
+40873fa6d6dd03437ae56d0d61c07fd34d3d3cc7d71ba720e8b8abd587608469  cycle_extension_audit.py
+4088648f4544209c09f2d0a6c70ead99720979a89b9878f1e208dc30063e2f02  padic_endpoint.txt
