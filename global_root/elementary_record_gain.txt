@@ -1,0 +1,190 @@
+An elementary first-exit gain criterion, with a finite exact search
+
+Status. This note proves a reduction of absence of unbounded positive
+Collatz orbits to an explicit integer statement. It does not prove that
+statement. It also does not exclude every nontrivial positive cycle.
+The numerical tests are illustrations of the reduction, not an extension
+of the existing range of verified convergence. No priority claim is made.
+
+1. A correction product at an actual first exit
+
+Let T(n)=n/2 for even n and T(n)=(3n+1)/2 for odd n. A unit is a
+positive integer not divisible by 3; T preserves units. Write
+  x_0=u, x_1=T(u), ..., x_j=H,
+where u is a positive unit, u<=Y, every x_i<=Y for i<j, and H>Y,
+with Y>=7. This prefix
+cannot repeat: a repeat would trap all subsequent iterates in a cycle
+at or below Y. Nor can it contain 1 or 2, whose subsequent orbit is {1,2}.
+Thus its odd states are distinct members of {5,7,11,13,17,19,...}.
+The first exit is an odd step, and
+  Y < H <= floor((3Y+1)/2).
+If q is the number of odd steps and g=3^q/2^j, the exact product
+of the actual step ratios gives
+  H = u*g*P,     P = product_(i<j, x_i odd) (1+1/(3*x_i)).       (1)
+
+For a=5,7, decreasing integral comparison gives
+  sum_(k>=0, a+6k<=Y) 1/(a+6k)
+    <= 1/a + (ln Y-ln a)/6.
+Their sum is at most (ln Y)/3 because
+  1/5+1/7-(ln 35)/6 < 0.
+For a fully elementary verification of the sign, use
+  ln 5 >= 2(5-1)/(5+1)=4/3,
+  ln 7 >= 2(7-1)/(7+1)=3/2,
+and 17/6 > 72/35. Therefore ln(1+z)<=z in (1) gives
+
+                  P <= Y^(1/9),
+          g >= H/(u*Y^(1/9)) >= H^(8/9)/u.                    (2)
+
+The second inequality uses H>Y. No distribution of parity bits, no
+3-adic equidistribution, and no asymptotic density result is used.
+This estimate applies to every unit first-exit prefix, including
+prefixes belonging to trajectories that later converge.
+
+2. The exact missing integer statement
+
+For an integer Y>=7 let D(Y) be the number of distinct H in
+  (Y, floor((3Y+1)/2)]
+for which some positive unit u<=Y first exits [1,Y] at H with
+
+                      g^3 >= H^2.                              (3)
+
+This is a finite, decidable predicate at each Y. A trajectory is
+stopped when it exits or repeats; it cannot contain more than Y
+distinct states before the exit. It is not necessary to know whether
+the source ultimately reaches 1, and an arbitrary detected cycle is
+a valid no-exit certificate.
+
+THEOREM. If D(Y)=0 for arbitrarily large integers Y, every positive
+Collatz orbit is bounded.
+
+Proof. An unbounded positive orbit eventually reaches a unit: divide
+out initial factors of 2, and if the resulting odd value is a multiple
+of 3, its next shortcut image is a unit. Fix this unit u on the orbit.
+For every Y>=u it must first exit [1,Y]. When Y>=max(7,u^(9/2)),
+equation (2) gives
+  g >= H^(8/9)/u >= H^(2/3),
+since H>Y and H^(2/9)>=u. Thus D(Y)>=1 for every sufficiently large
+integer Y, contradicting the asserted unbounded sequence of zeros.
+
+The same reasoning gives an effective finite consequence:
+  D(Y)=0  ==> no unit u with u^9<=Y^2 can ever exceed Y.
+This conclusion concerns boundedness, not convergence to 1. The
+remaining bounded orbit eventually enters a cycle; excluding every
+nontrivial cycle is a separate task.
+
+The stronger linear record estimate g>=H/(K*u), with an absolute K,
+is proved by finite periodic inverse-word moments in ../global_audit/
+reciprocal_gain.txt and applied in ../global_theory/gain_transport.txt.
+The fixed exponent 2/3 criterion here already follows from (2).
+Neither implication needs Tao's almost-bounded-minimum theorem.
+
+UNPROVED STATEMENT: D(Y)=0 for arbitrarily large integer Y.
+Neither the examples below nor the ternary Haar tail proves it.
+
+3. Why only cube-root-sized sources need to be checked
+
+Every positive path of gain g obeys H>=u*g, either by (1) or by its
+affine formula with nonnegative intercept. If (3) holds, cubing gives
+  H^3 >= u^3*g^3 >= u^3*H^2,
+so u^3<=H. Therefore every possible witness is among
+
+  1<=u<=floor(cube_root(floor((3Y+1)/2))),  3 does not divide u.  (4)
+
+The full search need not examine all Y starts. Importantly, its
+finite deadline is still Y, not a heuristic logarithmic time cutoff.
+The Lean theorem GainLocalization.source_cube_le verifies (4) for
+actual iterates and their actual number of odd steps, using only
+integer powers. It assumes neither the eventual behavior of those
+iterates nor an unproved Collatz statement. The source code and
+independent kernel replay are in ../global_audit/.
+
+The implementation first_exit_gain.py follows every source in (4)
+until exit or a repeated state. It shares already resolved tails.
+An exact comparison 3^(3q)>=H^2*2^(3j) decides (3). All arithmetic
+uses Python integers. It stores an exact witness for each qualifying
+exit and a hash of the resolved finite state table. Its optional
+exponent a/b uses the analogous necessary condition
+  u^b <= H^(b-a),  0<a<b.
+The general optional exponent is not claimed to have its own Lean
+formalization; the independent tests include several such exponents
+so that both empty and nonempty searches are exercised.
+
+4. What was actually checked
+
+Run from the repository root:
+  python3 global_root/check_first_exit.py
+
+An independent oracle scans ALL unit starts <=Y without localization
+or shared caches, follows literal trajectories and multiplies exact
+rational step gains. It agrees with the localized tool in 678 cases,
+including 79 nonempty cases. The integer-root routine also passes
+2,121 exact boundary checks, including large perfect powers minus one.
+
+For the exponent 2/3 the recorded first-exit searches give:
+
+  Y          largest source    unit sources    distinct high-gain exits
+  10^3                 11                8                  0
+  10^6                114               76                  0
+  10^9              1,144              763                  0
+  10^12            11,447            7,632                  0
+  10^15           114,471           76,314                  0
+
+At the last cutoff the cached search resolves 122,535 states. All
+tested sources reach the known 1<->2 cycle, and their largest visited
+shortcut state is 1,241,055,674, below the cutoff. The output does NOT
+say that every start through 10^15 was enumerated, or that a new
+Collatz convergence range was established. These are exact examples
+of a different, source-localized first-exit certificate. The interval
+size is much larger than the number of necessary source checks.
+
+5. Why the probabilistic calculation is still insufficient
+
+For unit ternary Haar roots the inverse gain maximum G satisfies
+  Pr(G>=R)<=R^-2.
+The stopped-word proof and its earlier-source attribution are given
+in ../global_theory/gain_transport.txt. Formally inserting R=Y^(2/3)
+in a uniform model would give an expected count O(Y^(-1/3)) in the
+exit band. Actual integer endpoints need a theorem of their own.
+The accepted reverse words can have length far beyond the binary
+digit length of the endpoint, so counting complete residue periods
+does not supply an error smaller than one. In particular, the
+finite source reduction (4) is not an independence assertion.
+
+One useful target for future proof is a rigorously controlled average
+of D(2^k) that rules out D(2^k)>=1 eventually. No such bound is
+established here. A single divergent source would affect every later
+scale, so a density-zero exceptional set of sources would still leave
+exactly the obstruction that matters.
+
+Independent review. The elementary harmonic bound, the exponent 8/9,
+the effective threshold u^9<=Y^2 and the source localization were
+reviewed separately from the computation. The compiled Lean result
+certifies source localization only; neither the harmonic integral
+argument nor the unbounded-sequence-of-zeros assertion is advertised
+as a Lean theorem.
+
+6. A stronger bound obtained during the same investigation
+
+The self-contained proof in ../global_audit/reciprocal_gain.txt gives
+an absolute constant K such that the product P in (1) is at most K
+on EVERY finite nonrepeating unit path, independent of its endpoints
+and length. It uses the following exact finite-depth majorant. If
+M_j(v) is the largest gain over j-step unit inverse paths from v,
+then M_j is periodic modulo 3^(j+1), and
+  mean(M_j^(3/2)) <= ((1+sqrt(3))/sqrt(8))^j.
+On a shell of real integer states, select j small enough that the
+image intervals contain complete periods. Distinct states of one
+simple path have distinct j-step images, so this mean applies to
+their reciprocal sum. Summing the resulting power saving over shells
+proves the uniform product bound.
+
+Consequently D(Y)=0 also implies that every unit u with K^3*u^3<=Y
+stays at or below Y. If D(2^k)=0 eventually, every positive orbit has a
+uniform cubic peak bound O(u^3). The note provides an explicit shell
+bound, but no optimized numerical value of K is claimed.
+
+Reciprocal summability is prior mathematics: Garcia and Tal's 1999
+quantitative orbit-sparsity result already implies it. Our note
+includes that attribution and supplies the finite moment proof needed
+here. Removing the dependence on a deep density theorem simplifies
+our criterion; it does not establish its unproved integer hypothesis.
