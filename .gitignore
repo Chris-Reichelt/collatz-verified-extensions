@@ -1,0 +1,11 @@
+/collatz-m130-k23-records/
+/repeat/
+/collatz_followup/reproduced_logs/
+/collatz_followup/cycle_driver
+/collatz_followup/cycle_crosscheck
+/collatz_extension/fixed_row
+/collatz_extension/dev/sampled_r2
+__pycache__/
+*.py[cod]
+*.olean
+*.ilean
